@@ -1,5 +1,5 @@
-import { initializeApp, getApps, type FirebaseOptions } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import type { FirebaseOptions } from 'firebase/app';
+import type { Firestore } from 'firebase/firestore';
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -16,8 +16,17 @@ export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
 );
 
-export const firebaseApp = isFirebaseConfigured
-  ? getApps()[0] ?? initializeApp(firebaseConfig)
-  : null;
+let dbPromise: Promise<Firestore | null> | null = null;
 
-export const db = firebaseApp ? getFirestore(firebaseApp) : null;
+/**
+ * Loads the Firebase SDK on first use, so it stays out of the initial bundle
+ * and never competes with the hero for the main thread.
+ */
+export const getDb = (): Promise<Firestore | null> => {
+  if (!isFirebaseConfigured) return Promise.resolve(null);
+  dbPromise ??= Promise.all([import('firebase/app'), import('firebase/firestore')]).then(
+    ([{ initializeApp, getApps }, { getFirestore }]) =>
+      getFirestore(getApps()[0] ?? initializeApp(firebaseConfig))
+  );
+  return dbPromise;
+};
