@@ -28,7 +28,7 @@ export const HealthcareLogin: React.FC = () => {
         <label className="block text-xs font-medium text-slate-500 mb-1">Email</label>
         <input
           readOnly
-          value="jordan.davis@careme.health"
+          value="jordan.davis@vitalcare.demo"
           className="w-full mb-4 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-sm focus:outline-none"
         />
 
