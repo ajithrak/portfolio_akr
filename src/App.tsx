@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useSearchParams } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useSearchParams } from 'react-router-dom';
 import { useTheme } from './hooks/useTheme';
 import { recordVisit } from './lib/counters';
 import { Navbar } from './components/Navbar';
@@ -23,6 +23,7 @@ const DemoFashionPage = lazy(() => import('./pages/DemoFashionPage'));
 const DemoVoltEdgePage = lazy(() => import('./pages/DemoVoltEdgePage'));
 const DemoStyleoPage = lazy(() => import('./pages/DemoStyleoPage'));
 const DemoRevivyPage = lazy(() => import('./pages/DemoRevivyPage'));
+const BadgePreviewPage = lazy(() => import('./pages/BadgePreviewPage'));
 
 const AppRoutes = () => (
   <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
@@ -46,6 +47,7 @@ const AppRoutes = () => (
     <Route path="/demo/voltedge" element={<DemoVoltEdgePage />} />
     <Route path="/demo/styleo" element={<DemoStyleoPage />} />
     <Route path="/demo/revivy" element={<DemoRevivyPage />} />
+    <Route path="/preview/badge" element={<BadgePreviewPage />} />
   </Routes>
   </Suspense>
 );
@@ -53,6 +55,7 @@ const AppRoutes = () => (
 const AppShell: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const [searchParams] = useSearchParams();
+  const location = useLocation();
 
   useEffect(() => {
     // Record the visit after the page is idle so analytics never delays first paint.
@@ -63,7 +66,7 @@ const AppShell: React.FC = () => {
   }, []);
 
   // Bare layout for capturing clean, chrome-free screenshots of the demo templates.
-  if (searchParams.get('embed') === '1') {
+  if (searchParams.get('embed') === '1' || location.pathname.startsWith('/preview/')) {
     return <AppRoutes />;
   }
 
