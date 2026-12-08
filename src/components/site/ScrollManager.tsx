@@ -6,6 +6,14 @@ import { useLocation } from 'react-router-dom';
  * "/#contact"), and back to the top on plain route changes. Moves focus to the
  * target so keyboard and screen-reader users land where the page scrolled.
  */
+// Section ids from the old single-page portfolio, mapped to their new homes.
+const HASH_ALIASES: Record<string, string> = {
+  projects: 'work',
+  templates: 'demos',
+  experience: 'about',
+  skills: 'about',
+};
+
 export function ScrollManager() {
   const { pathname, hash } = useLocation();
 
@@ -17,7 +25,8 @@ export function ScrollManager() {
     let tries = 0;
     let frame = 0;
     const scrollToTarget = () => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      const id = decodeURIComponent(hash.slice(1));
+      const el = document.getElementById(HASH_ALIASES[id] ?? id);
       if (el) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });

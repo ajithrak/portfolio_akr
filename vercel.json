@@ -1,5 +1,96 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/healthcare",
+      "destination": "/work/careme-health",
+      "permanent": true
+    },
+    {
+      "source": "/tnfoodsafety",
+      "destination": "/work/tn-food-safety",
+      "permanent": true
+    },
+    {
+      "source": "/ford-parts",
+      "destination": "/work/auto-parts-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/fintech",
+      "destination": "/work/banking-platform",
+      "permanent": true
+    },
+    {
+      "source": "/api-state-management",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/form-builder",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/preview/badge",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/resume.pdf",
+      "destination": "/about",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/demo/fintech",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/aura",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/healthcare",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/ecommerce",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/edtech",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/career",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/gilmore",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/cleaning",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/fashion",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/voltedge",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/styleo",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo/revivy",
+      "destination": "/app.html"
+    }
   ]
 }
