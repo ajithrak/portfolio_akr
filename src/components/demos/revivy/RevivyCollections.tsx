@@ -15,7 +15,7 @@ export const RevivyCollections: React.FC = () => {
     {
       name: 'Hydra Mist',
       price: '$28',
-      image: 'https://images.unsplash.com/photo-1608248597359-467b7f14b301?q=80&w=400&auto=format&fit=crop',
+      image: '/demos/revivy/hydra-mist.webp',
     },
   ];
 

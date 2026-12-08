@@ -4,7 +4,7 @@ export const RevivySelection: React.FC = () => {
   const selections = [
     {
       title: 'Botanical Care',
-      image: 'https://images.unsplash.com/photo-1608248597359-467b7f14b301?q=80&w=600&auto=format&fit=crop',
+      image: '/demos/revivy/botanical-care.webp',
     },
     {
       title: 'Daily Essentials',

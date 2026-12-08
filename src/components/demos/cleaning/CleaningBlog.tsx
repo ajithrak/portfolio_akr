@@ -3,7 +3,7 @@ import React from 'react';
 export const CleaningBlog: React.FC = () => {
   const articles = [
     { title: 'Things to know choosing a cleaning service.', date: 'May 2, 2026', image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600&auto=format&fit=crop' },
-    { title: 'Tips to keep your bedroom fresh and clean.', date: 'May 5, 2026', image: 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef7?q=80&w=600&auto=format&fit=crop' },
+    { title: 'Tips to keep your bedroom fresh and clean.', date: 'May 5, 2026', image: '/demos/cleaning/fresh-bedroom.webp' },
     { title: 'Step by step guide to clean your carpets.', date: 'May 10, 2026', image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=600&auto=format&fit=crop' },
   ];
 
