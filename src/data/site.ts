@@ -84,6 +84,13 @@ export interface CaseStudy {
   built: string[];
   stack: StackGroup[];
   outcome: string;
+  /**
+   * Real screenshots only, supplied by Ajith (put files in public/work/<slug>/).
+   * Never generated or mocked app screens.
+   */
+  screenshots?: { src: string; alt: string; width: number; height: number }[];
+  /** 'catalog' draws the abstract graphic used for the parts marketplace. */
+  visual?: 'catalog';
   /** Verified, sourced figures only. */
   proof?: { label: string; source: string }[];
   links?: { label: string; href: string }[];
@@ -188,6 +195,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     outcome: 'Still in development, so there are no results to share yet.',
+    visual: 'catalog',
     featured: true,
   },
   {
@@ -204,13 +212,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     built: [
       'Banking portals for high-traffic financial workflows, with server-side rendering.',
       'Data fetching and caching with RTK Query, to cut redundant API calls and keep state predictable.',
-      'Supporting REST APIs in Node.js, keeping the frontend and backend cleanly separated.',
       'Code-splitting and lazy loading on major routes.',
     ],
     stack: [
       {
         label: 'Stack',
-        items: ['React', 'Next.js', 'RTK Query', 'Redux Toolkit', 'Node.js', 'REST APIs', 'TypeScript'],
+        items: ['React', 'Next.js', 'RTK Query', 'Redux Toolkit', 'REST APIs', 'TypeScript'],
       },
     ],
     outcome: "The client is confidential, so I can't share screenshots or figures.",
@@ -219,3 +226,64 @@ export const CASE_STUDIES: CaseStudy[] = [
 ];
 
 export const FEATURED_WORK = CASE_STUDIES.filter((c) => c.featured);
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  points: string[];
+}
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    role: 'Senior Frontend Developer',
+    company: 'AI and e-commerce company',
+    period: 'Jul 2026 – present',
+    points: [
+      'Building the customer-facing frontend of an automotive parts marketplace: search, filtering and discovery across a large catalog.',
+      'Integrating AI-driven features into customer-facing screens as the requirements develop.',
+      'Building responsive, reusable UI components in React.',
+      'Turning business requirements into shipped features with a cross-functional team.',
+    ],
+  },
+  {
+    role: 'Senior Software Engineer',
+    company: 'Photon Interactive, working for a large global bank',
+    period: 'Apr 2025 – Jul 2026',
+    points: [
+      'Built banking portals for high-traffic financial workflows, with server-side rendering.',
+      'Set up data fetching and caching with RTK Query, to cut redundant API calls and keep state predictable.',
+    ],
+  },
+  {
+    role: 'Front-End Developer',
+    company: 'CareMe Health',
+    period: 'Sep 2020 – Mar 2025',
+    points: [
+      'Designed and built appointment-booking screens for web and mobile.',
+      'Built the CareMe Health React Native app from scratch and released it on the App Store and Google Play.',
+      'Contributed to Electronic Health Records (EHR) integrations, in line with healthcare regulatory requirements.',
+      'Built real-time video calling, in-app chat and push notifications across web and mobile.',
+    ],
+  },
+  {
+    role: 'Technical Support Trainee',
+    company: 'Satvat Infosol',
+    period: 'Jul 2018 – May 2020',
+    points: [
+      'Supported infrastructure for a high-traffic online examination platform during peak load.',
+      'Mentored junior support engineers on network diagnostics.',
+    ],
+  },
+];
+
+export const SKILLS: { category: string; skills: string[] }[] = [
+  { category: 'Frontend', skills: ['React', 'Next.js', 'React Native', 'JavaScript (ES6+)', 'TypeScript', 'HTML', 'CSS'] },
+  { category: 'State and data', skills: ['Redux', 'Redux Toolkit', 'RTK Query', 'REST APIs'] },
+  { category: 'Styling and UI', skills: ['Tailwind CSS', 'Bootstrap', 'Responsive design', 'Figma'] },
+  { category: 'Services and tooling', skills: ['Firebase', 'Sentry', 'Jest', 'Vite'] },
+  { category: 'Architecture', skills: ['Performance optimization', 'Server-side rendering', 'Cross-browser compatibility', 'Secure data exchange'] },
+];
+
+/** Demo templates shown on the homepage, by TEMPLATES_DATA slug. The rest are listed as "more demos". */
+export const FEATURED_DEMO_SLUGS = ['fintech', 'healthcare', 'ecommerce', 'cleaning'] as const;
