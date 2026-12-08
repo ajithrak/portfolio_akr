@@ -1,34 +1,73 @@
 import React from 'react';
-import { SOCIAL_LINKS } from '../data/portfolioData';
-import { VisitorStats } from './VisitorStats';
+import { Link } from 'react-router-dom';
+import { NAV_LINKS, SITE } from '../data/site';
+import { Wordmark } from './site/Logo';
 
-export const Footer: React.FC = () => {
-  return (
-    <footer className="border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-zinc-400">
-        <div className="flex flex-col gap-1 items-center sm:items-start">
-          <p>&copy; {new Date().getFullYear()} Ajithkumar. All rights reserved.</p>
-          <VisitorStats />
+const LINK = 'inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-fg';
+
+export const Footer: React.FC = () => (
+  <footer className="border-t border-line bg-ink">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div>
+          <Link to="/" aria-label="frontend.layer, home" className="inline-flex min-h-11 items-center">
+            <Wordmark />
+          </Link>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
+            Web and mobile apps, designed and built by one senior engineer.
+          </p>
         </div>
-        <div className="flex space-x-6">
-          <a
-            href={SOCIAL_LINKS.linkedIn}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-indigo-500 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={SOCIAL_LINKS.gitHub}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-indigo-500 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-          >
-            GitHub
-          </a>
+
+        <div className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
+          <nav aria-label="Footer">
+            <ul>
+              {NAV_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.href} className={LINK}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ul>
+            <li>
+              <Link to="/work" className={LINK}>
+                Case studies
+              </Link>
+            </li>
+            <li>
+              <Link to="/#demos" className={LINK}>
+                Demos
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className={LINK}>
+                Experience
+              </Link>
+            </li>
+          </ul>
+          <ul>
+            <li>
+              <a href={`mailto:${SITE.email}`} className={LINK}>
+                Email
+              </a>
+            </li>
+            <li>
+              <a href={SITE.linkedInUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href={SITE.gitHubUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+                GitHub<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <p className="mt-10 border-t border-line pt-6 text-sm text-subtle">© 2026 frontend.layer</p>
+    </div>
+  </footer>
+);
