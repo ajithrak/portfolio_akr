@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TEMPLATES_DATA } from '../../data/templatesData';
 import { FEATURED_DEMO_SLUGS } from '../../data/site';
@@ -13,9 +13,11 @@ export const DemoLabel: React.FC = () => (
   </span>
 );
 
-export const DemosSection: React.FC = () => (
+export const DemosSection: React.FC = () => {
+  const [showMore, setShowMore] = useState(false);
+  return (
   <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink-raised/40">
-    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
       <Reveal className="max-w-2xl">
         <SectionLabel>Demos</SectionLabel>
         <h2 id="demos-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
@@ -27,14 +29,15 @@ export const DemosSection: React.FC = () => (
         </p>
       </Reveal>
 
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+      {/* Phones get compact horizontal cards; the full card returns from sm up. */}
+      <ul className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-6">
         {featured.map((demo, i) => (
           <Reveal as="li" key={demo.slug} delay={(i % 2) * 0.05}>
             <Link
               to={demo.href}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl bg-ink ring-1 ring-inset ring-line transition-colors hover:ring-accent/40"
+              className="group flex h-full overflow-hidden rounded-xl bg-ink ring-1 ring-inset ring-line transition-colors hover:ring-accent/40 sm:flex-col sm:rounded-2xl"
             >
-              <div className="relative aspect-video overflow-hidden border-b border-line bg-ink-high">
+              <div className="relative w-28 shrink-0 overflow-hidden border-r border-line bg-ink-high sm:aspect-video sm:w-auto sm:border-b sm:border-r-0">
                 <img
                   src={`/demos/${demo.slug}.webp`}
                   alt={`${demo.name} demo: ${demo.title.toLowerCase()} template screen`}
@@ -45,13 +48,13 @@ export const DemosSection: React.FC = () => (
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:justify-start sm:p-6">
                 <DemoLabel />
-                <h3 className="mt-4 text-xl font-semibold tracking-tight text-fg">
+                <h3 className="mt-2 text-base font-semibold tracking-tight text-fg sm:mt-4 sm:text-xl">
                   {demo.name} <span className="font-normal text-muted">· {demo.title}</span>
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{demo.description}</p>
-                <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-soft">
+                <p className="mt-2 hidden flex-1 text-sm leading-relaxed text-muted sm:block">{demo.description}</p>
+                <span className="mt-5 hidden min-h-11 items-center gap-2 text-sm font-semibold text-accent-soft sm:inline-flex">
                   Open demo <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
                 </span>
               </div>
@@ -60,10 +63,24 @@ export const DemosSection: React.FC = () => (
         ))}
       </ul>
 
-      <Reveal className="mt-12 border-t border-line pt-8">
-        <h3 className="text-sm font-semibold text-fg">More demos</h3>
-        <p className="mt-1 text-sm text-muted">Also demo projects, not client work.</p>
-        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal className="mt-8 border-t border-line pt-6 sm:mt-12 sm:pt-8">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h3 className="text-sm font-semibold text-fg">More demos</h3>
+            <p className="mt-1 text-sm text-muted">Also demo projects, not client work.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowMore((v) => !v)}
+            aria-expanded={showMore}
+            aria-controls="more-demos"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-fg ring-1 ring-inset ring-line-strong sm:hidden"
+          >
+            {showMore ? 'Hide' : `Show ${more.length}`}
+            <span aria-hidden="true" className={`transition-transform motion-reduce:transition-none ${showMore ? 'rotate-180' : ''}`}>↓</span>
+          </button>
+        </div>
+        <ul id="more-demos" className={`mt-4 gap-x-8 sm:grid sm:grid-cols-2 lg:grid-cols-4 ${showMore ? 'grid' : 'hidden'}`}>
           {more.map((demo) => (
             <li key={demo.slug}>
               <Link
@@ -81,4 +98,5 @@ export const DemosSection: React.FC = () => (
       </Reveal>
     </div>
   </section>
-);
+  );
+};

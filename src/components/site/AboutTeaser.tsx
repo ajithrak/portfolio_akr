@@ -5,7 +5,7 @@ import { Reveal, SectionLabel } from './Reveal';
 
 export const AboutTeaser: React.FC = () => (
   <section id="about" aria-labelledby="about-title" className="border-t border-line">
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
       <Reveal className="lg:col-span-4">
         <SectionLabel>About</SectionLabel>
         <h2 id="about-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">

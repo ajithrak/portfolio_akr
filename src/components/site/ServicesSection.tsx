@@ -7,7 +7,7 @@ const ICONS = [FiMonitor, FiSmartphone, FiFigma, FiZap];
 
 export const ServicesSection: React.FC = () => (
   <section id="services" aria-labelledby="services-title" className="border-t border-line">
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 sm:py-20 sm:gap-12 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
       <Reveal className="lg:col-span-4">
         <div className="lg:sticky lg:top-28">
           <SectionLabel>Services</SectionLabel>
