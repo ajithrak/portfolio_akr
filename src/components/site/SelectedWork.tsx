@@ -67,7 +67,7 @@ export const WorkCard: React.FC<{ study: CaseStudy; index: number; headingLevel?
 
 export const SelectedWork: React.FC = () => (
   <section id="work" aria-labelledby="work-title" className="border-t border-line bg-ink-raised/40">
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
       <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <h2 id="work-title" className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
           Selected work
@@ -77,7 +77,7 @@ export const SelectedWork: React.FC = () => (
         </Link>
       </Reveal>
 
-      <ol className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+      <ol className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {FEATURED_WORK.map((study, i) => (
           <Reveal as="li" key={study.slug} delay={i * 0.05}>
             <WorkCard study={study} index={i} />

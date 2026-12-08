@@ -4,7 +4,7 @@ import { Reveal, SectionLabel } from './Reveal';
 
 export const ProcessSection: React.FC = () => (
   <section id="process" aria-labelledby="process-title" className="border-t border-line">
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
       <Reveal className="max-w-2xl">
         <SectionLabel>How I work</SectionLabel>
         <h2 id="process-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
@@ -13,7 +13,7 @@ export const ProcessSection: React.FC = () => (
       </Reveal>
 
       {/* A timeline: vertical with a rail on mobile, horizontal with a connecting line on desktop. */}
-      <ol className="relative mt-8 grid gap-8 border-l border-line pl-8 sm:mt-12 sm:gap-10 md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-10">
+      <ol className="relative mt-8 grid gap-8 border-l border-line pl-8 sm:mt-8 sm:gap-10 md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
         {PROCESS.map((step, i) => (
           <Reveal as="li" key={step.title} delay={i * 0.06} className="relative">
             <span
