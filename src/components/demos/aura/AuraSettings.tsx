@@ -106,7 +106,7 @@ export const AuraSettings: React.FC = () => {
 
           <div className="space-y-3 pt-2">
             {[
-              { name: 'J.P. Morgan Chase Primary Clearing', acct: '••••4102', status: 'Connected', balance: '$210,400.00' },
+              { name: 'Meridian Trust Primary Clearing', acct: '••••4102', status: 'Connected', balance: '$210,400.00' },
               { name: 'Silicon Valley Bank Reserve', acct: '••••9920', status: 'Connected', balance: '$632,510.42' },
             ].map((bank, i) => (
               <div key={i} className="flex items-center justify-between p-3.5 bg-slate-950 border border-slate-800 rounded-lg">
