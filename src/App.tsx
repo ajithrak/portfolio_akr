@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useSearchParams } from 'react-router-dom';
-import { useTheme } from './hooks/useTheme';
+import { MotionConfig } from 'framer-motion';
 import { recordVisit } from './lib/counters';
-import { Navbar } from './components/Navbar';
+import { SiteHeader } from './components/site/SiteHeader';
+import { ScrollManager } from './components/site/ScrollManager';
 import { Footer } from './components/Footer';
 import HomePage from './pages/HomePage';
 import FintechPage from './pages/FintechPage';
@@ -49,7 +50,6 @@ const AppRoutes = () => (
 );
 
 const AppShell: React.FC = () => {
-  const { theme, toggleTheme } = useTheme();
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -62,18 +62,11 @@ const AppShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-gray-900 dark:text-zinc-50 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <main className="relative overflow-hidden">
-        {/* Ambient background styling */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none z-0 overflow-hidden opacity-40 dark:opacity-20">
-          <div className="absolute top-[-10%] left-[-20%] w-[600px] h-[600px] bg-indigo-400 blur-[150px] rounded-full" />
-          <div className="absolute top-[40%] right-[-20%] w-[500px] h-[500px] bg-purple-400 blur-[130px] rounded-full" />
-        </div>
-
-        <div className="relative z-10">
-          <AppRoutes />
-        </div>
+    <div className="min-h-screen bg-ink text-fg antialiased">
+      <ScrollManager />
+      <SiteHeader />
+      <main id="main">
+        <AppRoutes />
       </main>
       <Footer />
     </div>
@@ -82,7 +75,9 @@ const AppShell: React.FC = () => {
 
 const App: React.FC = () => (
   <BrowserRouter>
-    <AppShell />
+    <MotionConfig reducedMotion="user">
+      <AppShell />
+    </MotionConfig>
   </BrowserRouter>
 );
 

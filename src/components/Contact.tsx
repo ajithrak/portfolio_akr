@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { recordContactSubmission } from '../lib/counters';
+import { SITE } from '../data/site';
 
 interface ToastState {
   show: boolean;
@@ -32,9 +33,9 @@ export const Contact: React.FC = () => {
     const name = formData.get('user_name')?.toString() ?? '';
     const email = formData.get('user_email')?.toString() ?? '';
     const message = formData.get('message')?.toString() ?? '';
-    const subject = `Portfolio inquiry from ${name || 'website visitor'}`;
+    const subject = `Project inquiry from ${name || 'website visitor'}`;
     const body = `${message}\n\n---\nFrom: ${name}\nEmail: ${email}`;
-    window.location.href = `mailto:ajithrak22@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     recordContactSubmission();
 
     setLoading(true);
@@ -102,26 +103,16 @@ export const Contact: React.FC = () => {
         <div className="md:col-span-2 space-y-4">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Get In Touch</h2>
           <p className="text-gray-600 dark:text-zinc-400 leading-relaxed">
-            I'm currently accepting selective freelance consulting workflows or core pipeline contracts. Drop me an inquiry if you want to collaborate!
+            Tell me what you want to build. I'll reply with questions or a next step.
           </p>
           <div className="pt-4 space-y-2 text-sm text-gray-600 dark:text-zinc-400">
-            <p>📍 Location: Remote / Global Hybrid</p>
-            <p>✉ Email: ajithrak22@gmail.com</p>
-            <p>📱 Phone: +91 63824 93969</p>
+            <p>
+              Email: <a href={`mailto:${SITE.email}`} className="text-accent-soft hover:text-fg">{SITE.email}</a>
+            </p>
           </div>
           <div className="flex flex-wrap gap-3 mt-2">
             <a
-              href="/resume.pdf"
-              download
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700 hover:border-indigo-500 dark:hover:border-indigo-500 text-gray-900 dark:text-white font-medium rounded-lg shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download Resume
-            </a>
-            <a
-              href={`https://wa.me/916382493969?text=${encodeURIComponent("Hi Ajithkumar, I saw your portfolio and wanted to connect.")}`}
+              href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium rounded-lg shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
