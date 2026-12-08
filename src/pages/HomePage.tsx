@@ -2,16 +2,20 @@ import React from 'react';
 import { HeroSection } from '../components/site/HeroSection';
 import { ServicesSection } from '../components/site/ServicesSection';
 import { SelectedWork } from '../components/site/SelectedWork';
-import { Contact } from '../components/Contact';
+import { ProcessSection } from '../components/site/ProcessSection';
+import { DemosSection } from '../components/site/DemosSection';
+import { AboutTeaser } from '../components/site/AboutTeaser';
+import { ContactSection } from '../components/site/ContactSection';
 
-// Phase 1: header, hero, services and selected work. How I work, Demos and About
-// come in phase 2; Contact is the existing form until it is restyled.
 const HomePage: React.FC = () => (
   <>
     <HeroSection />
     <ServicesSection />
     <SelectedWork />
-    <Contact />
+    <ProcessSection />
+    <DemosSection />
+    <AboutTeaser />
+    <ContactSection />
   </>
 );
 
