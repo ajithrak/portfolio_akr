@@ -12,13 +12,15 @@ export const ProcessSection: React.FC = () => (
         </h2>
       </Reveal>
 
-      {/* A timeline: vertical with a rail on mobile, horizontal with a connecting line on desktop. */}
-      <ol className="relative mt-8 grid gap-8 border-l border-line pl-8 sm:mt-8 sm:gap-10 md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
+      {/* A timeline: vertical with a rail on mobile, horizontal with a connecting line on desktop.
+          Each dot is placed from the rail itself (the list's 2rem padding plus half the 1px line)
+          and centred on it with a translate, so it stays on the line if the spacing changes. */}
+      <ol className="relative mt-10 grid gap-8 border-l border-line pl-8 sm:mt-12 sm:gap-10 md:mt-14 md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
         {PROCESS.map((step, i) => (
           <Reveal as="li" key={step.title} delay={i * 0.06} className="relative">
             <span
               aria-hidden="true"
-              className="absolute -left-[37px] top-1 grid h-[17px] w-[17px] place-items-center rounded-full bg-ink ring-1 ring-accent/60 md:-top-[49px] md:left-0"
+              className="absolute left-[calc(-2rem_-_0.5px)] top-0.5 grid h-[17px] w-[17px] -translate-x-1/2 place-items-center rounded-full bg-ink ring-1 ring-accent/60 md:left-0 md:top-[calc(-2rem_-_0.5px)] md:translate-x-0 md:-translate-y-1/2"
             >
               <span className="h-[7px] w-[7px] rounded-full bg-accent" />
             </span>
