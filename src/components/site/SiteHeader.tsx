@@ -30,7 +30,7 @@ export const SiteHeader: React.FC = () => {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Link to="/" aria-label="frontend.layer, home" className="shrink-0">
+        <Link to="/" aria-label="frontend.layer, home" className="inline-flex min-h-11 shrink-0 items-center">
           <Wordmark />
         </Link>
 
@@ -59,7 +59,7 @@ export const SiteHeader: React.FC = () => {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="-mr-2 grid h-10 w-10 place-items-center rounded-md text-muted hover:text-fg md:hidden"
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-md text-muted hover:text-fg md:hidden"
           >
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
