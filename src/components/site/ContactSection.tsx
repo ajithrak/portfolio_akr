@@ -14,11 +14,19 @@ import {
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa';
 import { recordContactSubmission } from '../../lib/counters';
+import {
+  HONEYPOT_FIELD,
+  isSpam,
+  mailtoFor,
+  readContactForm,
+  withTimeout,
+  type ContactParams,
+} from '../../lib/contact';
 import { SITE } from '../../data/site';
 import { Reveal, SectionLabel } from './Reveal';
 
-// EmailJS setup is unchanged from the live site (public by design). Field names
-// user_name, user_email, project_type and message must stay as they are.
+// EmailJS setup is unchanged from the live site (public by design). The template
+// params user_name, user_email, project_type and message must match the template.
 const SERVICE_ID = 'service_myqre92';
 const TEMPLATE_ID = 'template_s188s8l';
 const PUBLIC_KEY = 'k4fRrwGq2tKDX2ZC5';
@@ -34,7 +42,9 @@ const LABEL = 'mb-2 block text-sm font-medium text-fg';
 
 export const ContactSection: React.FC = () => {
   const formRef = useRef<HTMLFormElement>(null);
+  const inFlight = useRef(false);
   const [status, setStatus] = useState<Status>('idle');
+  const [lastParams, setLastParams] = useState<ContactParams | null>(null);
   const [projectType, setProjectType] = useState('');
   const [messageLength, setMessageLength] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -50,34 +60,37 @@ export const ContactSection: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formRef.current) return;
+    const form = formRef.current;
+    if (!form || inFlight.current) return;
 
-    // Open the visitor's mail app with the same message pre-filled, as a visible
-    // backup in case the EmailJS dispatch below fails or is blocked.
-    const formData = new FormData(formRef.current);
-    const name = formData.get('user_name')?.toString() ?? '';
-    const email = formData.get('user_email')?.toString() ?? '';
-    const message = formData.get('message')?.toString() ?? '';
-    const subject = `Project inquiry from ${name || 'website visitor'}${projectType ? ` (${projectType})` : ''}`;
-    const body = `${message}\n\n---\nFrom: ${name}\nEmail: ${email}${projectType ? `\nProject type: ${projectType}` : ''}`;
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    recordContactSubmission();
+    // Read the values before the fields are disabled: disabled fields drop out of FormData.
+    const params = readContactForm(form, projectType);
+    setLastParams(params);
 
+    // Honeypot filled: almost certainly a bot. Show success and send nothing.
+    if (isSpam(form)) {
+      setStatus('sent');
+      return;
+    }
+
+    inFlight.current = true;
     setStatus('sending');
-    emailjs
-      .sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, { publicKey: PUBLIC_KEY })
-      .then(() => {
-        setStatus('sent');
-        formRef.current?.reset();
-        setProjectType('');
-        setMessageLength(0);
-      })
-      .catch((error) => {
-        console.error('EmailJS Dispatch Failure:', error);
-        setStatus('error');
-      });
+    try {
+      await withTimeout(emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY }));
+      setStatus('sent');
+      form.reset();
+      setProjectType('');
+      setMessageLength(0);
+      recordContactSubmission();
+    } catch (error) {
+      // Keep everything the visitor typed; the fallback offers email and WhatsApp.
+      console.error('Contact form: EmailJS send failed', error);
+      setStatus('error');
+    } finally {
+      inFlight.current = false;
+    }
   };
 
   return (
@@ -189,7 +202,7 @@ export const ContactSection: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+              <form ref={formRef} onSubmit={handleSubmit} className="relative space-y-6">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className={LABEL}>
@@ -274,19 +287,38 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
-                {status === 'error' && (
+                {/* Honeypot: hidden from people and screen readers; bots that fill every field trip it. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input id="contact-website" type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+                </div>
+
+                {status === 'error' && lastParams && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-lg bg-rose-400/10 p-3 text-sm text-rose-200 ring-1 ring-inset ring-rose-400/25"
+                    className="rounded-lg bg-rose-400/10 p-4 text-sm text-rose-100 ring-1 ring-inset ring-rose-400/25"
                   >
-                    <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>
-                      The message couldn't be sent. Please try again, or email me at{' '}
-                      <a href={`mailto:${SITE.email}`} className="font-medium underline">
-                        {SITE.email}
+                    <p className="flex items-start gap-2.5 font-medium">
+                      <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                      That didn't send. Please email me instead.
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2 pl-6">
+                      <a
+                        href={mailtoFor(lastParams)}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-fg px-4 font-semibold text-ink transition-colors hover:bg-white/85"
+                      >
+                        <LuMail className="h-4 w-4" aria-hidden="true" /> Email me your message
                       </a>
-                      .
-                    </span>
+                      <a
+                        href={SITE.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-semibold text-fg ring-1 ring-inset ring-line-strong transition-colors hover:ring-emerald-400/50"
+                      >
+                        <FaWhatsapp className="h-4 w-4 text-[#25D366]" aria-hidden="true" /> WhatsApp
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -294,11 +326,12 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={sending}
+                  aria-busy={sending}
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-ink transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sending ? (
                     <>
-                      <LuLoaderCircle className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" /> Sending…
+                      <LuLoaderCircle className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" /> Sending...
                     </>
                   ) : (
                     <>
