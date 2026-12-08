@@ -1,4 +1,5 @@
 import { CASE_STUDIES, SITE } from './site';
+import { TEMPLATES_DATA } from './templatesData';
 
 export interface PageMeta {
   path: string;
@@ -42,16 +43,36 @@ export const PAGES: PageMeta[] = [
   },
 ];
 
-export const DEMO_META: PageMeta = {
-  path: '/demo',
-  title: 'Demo project, not client work | frontend.layer',
-  description: 'A clickable demo template built by frontend.layer. This is a demo project, not client work.',
+/** Page title subject per demo slug, e.g. "Revivy skincare store demo". */
+const DEMO_SUBJECTS: Record<string, string> = {
+  fintech: 'Nexus Bank banking app demo',
+  aura: 'Aura Vault wealth management demo',
+  healthcare: 'VitalCare healthcare app demo',
+  ecommerce: 'Urban Cart online store demo',
+  edtech: 'Learnly online learning demo',
+  career: 'Robert Alison career coaching site demo',
+  gilmore: 'Gilmore Marketing agency site demo',
+  cleaning: 'PureShine cleaning services site demo',
+  fashion: 'Impeccify fashion store demo',
+  voltedge: 'VoltEdge electrical services site demo',
+  styleo: 'Styleo boutique fashion store demo',
+  revivy: 'Revivy skincare store demo',
 };
+
+/** Every demo page. The build writes a client-rendered shell per entry with these head tags. */
+export const DEMO_PAGES: PageMeta[] = TEMPLATES_DATA.map((t) => ({
+  path: t.href,
+  title: `${DEMO_SUBJECTS[t.slug] ?? `${t.name} demo`} | frontend.layer`,
+  description: `${t.name}: a clickable ${t.title.toLowerCase()} demo template built by frontend.layer. This is a demo project, not client work.`,
+}));
 
 export const metaFor = (pathname: string): PageMeta => {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean.startsWith('/demo/')) return { ...DEMO_META, path: clean };
-  return PAGES.find((p) => p.path === clean) ?? PAGES.find((p) => p.path === '/404')!;
+  return (
+    PAGES.find((p) => p.path === clean) ??
+    DEMO_PAGES.find((p) => p.path === clean) ??
+    PAGES.find((p) => p.path === '/404')!
+  );
 };
 
 export const absoluteUrl = (path: string) => `${SITE.url}${path === '/' ? '/' : path}`;

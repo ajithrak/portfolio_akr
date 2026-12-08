@@ -47,12 +47,12 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({
       <div>
         <Link
           to={backHref}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-fg mb-6 transition-colors"
+          className="mb-6 flex w-fit min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-fg"
         >
           <span aria-hidden="true">←</span> {backLabel}
         </Link>
 
-        <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25">
+        <p className="mb-4 flex w-fit items-center gap-2 rounded-full bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25">
           {eyebrow}
         </p>
         <h1 className="text-3xl sm:text-4xl font-semibold text-fg tracking-[-0.025em] mb-3">

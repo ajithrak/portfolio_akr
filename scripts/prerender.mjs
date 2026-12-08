@@ -1,5 +1,5 @@
 // Writes a static HTML file for every site page, with its own head tags, plus
-// 404.html, app.html (empty shell for client-rendered demo pages), sitemap.xml.
+// 404.html, one client-rendered shell per demo page (demo/<slug>.html), sitemap.xml.
 // Run after `vite build` and `vite build --ssr`; see the "build" script.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrEntry = pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href;
 
-const { render, PAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES } = await import(ssrEntry);
+const { render, PAGES, DEMO_PAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES } = await import(ssrEntry);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -81,14 +81,14 @@ const outFile = (path) => {
   return join(dist, `${path.slice(1)}.html`);
 };
 
-// 1. Empty shell for the client-rendered demo pages (vercel.json rewrites /demo/* here).
-// No canonical here: one shell serves every demo URL, and HeadManager sets the right one in the browser.
-const shell = headFor(template, {
-  path: '/demo',
-  title: 'Demo project, not client work | frontend.layer',
-  description: 'A clickable demo template built by frontend.layer. This is a demo project, not client work.',
-}).replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '');
-await writeFile(join(dist, 'app.html'), shell);
+// 1. Demo pages render in the browser, but each gets its own shell file so its
+// title, description and canonical are right before JavaScript runs.
+for (const page of DEMO_PAGES) {
+  const file = outFile(page.path);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, headFor(template, page));
+}
+console.log(`demo shells: ${DEMO_PAGES.length} -> demo/*.html`);
 
 // 2. Prerender every site page.
 const routeFor = (page) => (page.path === '/404' ? '/this-page-does-not-exist' : page.path);
