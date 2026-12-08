@@ -37,7 +37,7 @@ export const HealthcareProfile: React.FC = () => {
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-slate-500">Email</dt>
-              <dd className="text-slate-700">jordan.davis@careme.health</dd>
+              <dd className="text-slate-700">jordan.davis@vitalcare.demo</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Date of birth</dt>

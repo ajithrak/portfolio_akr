@@ -1,31 +1,33 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useSearchParams } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, useSearchParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { recordVisit } from './lib/counters';
 import { SiteHeader } from './components/site/SiteHeader';
 import { ScrollManager } from './components/site/ScrollManager';
 import { Footer } from './components/Footer';
 import HomePage from './pages/HomePage';
-import FintechPage from './pages/FintechPage';
-import HealthcarePage from './pages/HealthcarePage';
-import TNFoodsafetyPage from './pages/TNFoodsafetyPage';
-import FordPartsPage from './pages/FordPartsPage';
-import ApiStateManagementPage from './pages/ApiStateManagementPage';
-import FormBuilderPage from './pages/FormBuilderPage';
-import DemoFintechPage from './pages/DemoFintechPage';
-import DemoHealthcarePage from './pages/DemoHealthcarePage';
-import DemoEcommercePage from './pages/DemoEcommercePage';
-import DemoEdtechPage from './pages/DemoEdtechPage';
-import DemoAuraPage from './pages/DemoAuraPage';
-import DemoCareerPage from './pages/DemoCareerPage';
-import DemoGilmorePage from './pages/DemoGilmorePage';
-import DemoCleaningPage from './pages/DemoCleaningPage';
-import DemoFashionPage from './pages/DemoFashionPage';
-import DemoVoltEdgePage from './pages/DemoVoltEdgePage';
-import DemoStyleoPage from './pages/DemoStyleoPage';
-import DemoRevivyPage from './pages/DemoRevivyPage';
+const FintechPage = lazy(() => import('./pages/FintechPage'));
+const HealthcarePage = lazy(() => import('./pages/HealthcarePage'));
+const TNFoodsafetyPage = lazy(() => import('./pages/TNFoodsafetyPage'));
+const FordPartsPage = lazy(() => import('./pages/FordPartsPage'));
+const ApiStateManagementPage = lazy(() => import('./pages/ApiStateManagementPage'));
+const FormBuilderPage = lazy(() => import('./pages/FormBuilderPage'));
+const DemoFintechPage = lazy(() => import('./pages/DemoFintechPage'));
+const DemoHealthcarePage = lazy(() => import('./pages/DemoHealthcarePage'));
+const DemoEcommercePage = lazy(() => import('./pages/DemoEcommercePage'));
+const DemoEdtechPage = lazy(() => import('./pages/DemoEdtechPage'));
+const DemoAuraPage = lazy(() => import('./pages/DemoAuraPage'));
+const DemoCareerPage = lazy(() => import('./pages/DemoCareerPage'));
+const DemoGilmorePage = lazy(() => import('./pages/DemoGilmorePage'));
+const DemoCleaningPage = lazy(() => import('./pages/DemoCleaningPage'));
+const DemoFashionPage = lazy(() => import('./pages/DemoFashionPage'));
+const DemoVoltEdgePage = lazy(() => import('./pages/DemoVoltEdgePage'));
+const DemoStyleoPage = lazy(() => import('./pages/DemoStyleoPage'));
+const DemoRevivyPage = lazy(() => import('./pages/DemoRevivyPage'));
+const BadgePreviewPage = lazy(() => import('./pages/BadgePreviewPage'));
 
 const AppRoutes = () => (
+  <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
   <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/fintech" element={<FintechPage />} />
@@ -46,18 +48,25 @@ const AppRoutes = () => (
     <Route path="/demo/voltedge" element={<DemoVoltEdgePage />} />
     <Route path="/demo/styleo" element={<DemoStyleoPage />} />
     <Route path="/demo/revivy" element={<DemoRevivyPage />} />
+    <Route path="/preview/badge" element={<BadgePreviewPage />} />
   </Routes>
+  </Suspense>
 );
 
 const AppShell: React.FC = () => {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
 
   useEffect(() => {
-    recordVisit();
+    // Record the visit after the page is idle so analytics never delays first paint.
+    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000));
+    const cic = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = ric(() => recordVisit());
+    return () => cic(id);
   }, []);
 
   // Bare layout for capturing clean, chrome-free screenshots of the demo templates.
-  if (searchParams.get('embed') === '1') {
+  if (searchParams.get('embed') === '1' || location.pathname.startsWith('/preview/')) {
     return <AppRoutes />;
   }
 

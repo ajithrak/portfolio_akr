@@ -59,8 +59,8 @@ export const SKILLS_DATA: SkillCategory[] = [
     skills: ["TailwindCSS", "Bootstrap", "Responsive Design", "UI/UX Optimization"],
   },
   {
-    category: "Backend & Cloud Services",
-    skills: ["Node.js", "Firebase"],
+    category: "Services & Tooling",
+    skills: ["Firebase", "Sentry", "Jest", "Figma"],
   },
   {
     category: "Architecture & Optimization",
@@ -78,7 +78,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     title: "Enterprise Banking Web Application",
     description: "Built a secure banking application for JPMorgan Chase that handles complex financial workflows at high traffic volumes. Used code-splitting, lazy loading, and SSR to keep initial load times fast under heavy concurrent use.",
-    techStack: ["React.js", "Next.js", "RTK Query", "Node.js", "REST APIs"],
+    techStack: ["React.js", "Next.js", "RTK Query", "REST APIs"],
     platform: "web"
   },
   {
@@ -131,8 +131,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: "Apr 2025 - Jul 2026",
     achievements: [
       "Built secure, scalable banking portals for high-traffic financial workflows, using SSR to reduce load times.",
-      "Implemented RTK Query for data-fetching and caching, keeping application state predictable and cutting down redundant API calls.",
-      "Built supporting REST APIs in Node.js to keep the frontend and backend cleanly decoupled."
+      "Implemented RTK Query for data-fetching and caching, keeping application state predictable and cutting down redundant API calls."
     ],
   },
   {

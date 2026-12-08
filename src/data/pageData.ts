@@ -26,10 +26,9 @@ export const FINTECH_DATA: CaseStudyData = {
   responsibilities: [
     "Built secure, scalable banking portals for high-traffic financial workflows, using SSR to reduce load times.",
     "Implemented RTK Query for data-fetching and caching, keeping application state predictable and cutting down redundant API calls.",
-    "Built supporting REST APIs in Node.js to keep the frontend and backend cleanly decoupled.",
     "Applied code-splitting and lazy loading across major routes to reduce initial bundle size and time-to-interactive.",
   ],
-  techStack: ["React.js", "Next.js", "RTK Query", "Redux Toolkit", "Node.js", "REST APIs", "TypeScript"],
+  techStack: ["React.js", "Next.js", "RTK Query", "Redux Toolkit", "REST APIs", "TypeScript"],
   highlights: [
     {
       title: "Performance at scale",
