@@ -4,7 +4,7 @@ import { EXPERIENCE, SITE, SKILLS } from '../data/site';
 import { ButtonLink } from '../components/site/Button';
 
 const AboutPage: React.FC = () => (
-  <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+  <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
     <header className="grid gap-8 lg:grid-cols-12">
       <div className="lg:col-span-8">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">About</p>

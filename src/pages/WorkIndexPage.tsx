@@ -1,10 +1,10 @@
 import React from 'react';
 import { CASE_STUDIES } from '../data/site';
-import { WorkRow } from '../components/site/SelectedWork';
+import { WorkCard } from '../components/site/SelectedWork';
 import { ButtonLink } from '../components/site/Button';
 
 const WorkIndexPage: React.FC = () => (
-  <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+  <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
     <header className="max-w-3xl">
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Work</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl">Case studies</h1>
@@ -14,15 +14,15 @@ const WorkIndexPage: React.FC = () => (
       </p>
     </header>
 
-    <ol className="mt-10 divide-y divide-line border-y border-line">
+    <ol className="mt-10 grid gap-x-10 sm:grid-cols-2">
       {CASE_STUDIES.map((study, i) => (
         <li key={study.slug}>
-          <WorkRow study={study} index={i} headingLevel="h2" />
+          <WorkCard study={study} index={i} headingLevel="h2" />
         </li>
       ))}
     </ol>
 
-    <div className="mt-16 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-lg text-fg">Have something similar in mind?</p>
       <ButtonLink to="/#contact">Start a project</ButtonLink>
     </div>
