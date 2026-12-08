@@ -287,3 +287,6 @@ export const SKILLS: { category: string; skills: string[] }[] = [
 
 /** Demo templates shown on the homepage, by TEMPLATES_DATA slug. The rest are listed as "more demos". */
 export const FEATURED_DEMO_SLUGS = ['fintech', 'healthcare', 'ecommerce', 'cleaning'] as const;
+
+/** True when a case study has something real to show: screenshots, or a designed abstract graphic. */
+export const hasWorkVisual = (study: CaseStudy) => Boolean(study.screenshots?.length || study.visual);

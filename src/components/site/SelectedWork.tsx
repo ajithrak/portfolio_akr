@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FEATURED_WORK, type CaseStudy } from '../../data/site';
+import { FEATURED_WORK, hasWorkVisual, type CaseStudy } from '../../data/site';
 import { Reveal } from './Reveal';
 import { WorkVisual } from './WorkVisual';
 
@@ -10,14 +10,15 @@ export const WorkRow: React.FC<{ study: CaseStudy; index: number; headingLevel?:
   headingLevel = 'h3',
 }) => {
   const Heading = headingLevel;
+  const visual = hasWorkVisual(study);
   return (
     <Link
       to={`/work/${study.slug}`}
-      className="group grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-10"
+      className={`group grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10 ${visual ? 'py-10 sm:py-12' : 'py-8 sm:py-10'}`}
     >
-      <WorkVisual study={study} className="aspect-[16/10] lg:col-span-5" />
+      {visual && <WorkVisual study={study} className="aspect-[16/10] lg:col-span-5" />}
 
-      <div className="lg:col-span-7">
+      <div className={visual ? 'lg:col-span-7' : 'lg:col-span-12'}>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           <span className="font-mono text-subtle">0{index + 1}</span>
           <span aria-hidden="true" className="text-subtle">·</span>
@@ -67,7 +68,7 @@ export const WorkRow: React.FC<{ study: CaseStudy; index: number; headingLevel?:
 
 export const SelectedWork: React.FC = () => (
   <section id="work" aria-labelledby="work-title" className="border-t border-line bg-ink-raised/40">
-    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
       <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <h2 id="work-title" className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
           Selected work

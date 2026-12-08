@@ -4,8 +4,8 @@ import { BoltMark } from './Logo';
 
 /**
  * Visual for a case study. Rules: real screenshots only (supplied by Ajith),
- * never generated app screens. Projects without screenshots get a typographic
- * panel; the parts marketplace gets an abstract graphic by design.
+ * never generated app screens. The parts marketplace gets an abstract graphic
+ * by design. Anything else renders nothing, and callers use a compact layout.
  */
 export const WorkVisual: React.FC<{ study: CaseStudy; className?: string; priority?: boolean }> = ({
   study,
@@ -35,29 +35,7 @@ export const WorkVisual: React.FC<{ study: CaseStudy; className?: string; priori
 
   if (study.visual === 'catalog') return <CatalogGraphic className={frame} />;
 
-  return (
-    <div className={`${frame} flex flex-col justify-between p-6 sm:p-8`} aria-hidden="true">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.12) 1px, transparent 0)',
-          backgroundSize: '18px 18px',
-        }}
-      />
-      <span className="relative font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">{study.kind}</span>
-      <div className="relative">
-        <p className="text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl">{study.title}</p>
-        <p className="mt-3 flex flex-wrap gap-2">
-          {study.platforms.split(/,| and /).map((p) => p.trim()).filter(Boolean).map((p) => (
-            <span key={p} className="rounded-full bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-muted ring-1 ring-inset ring-line">
-              {p}
-            </span>
-          ))}
-        </p>
-      </div>
-    </div>
-  );
+  return null;
 };
 
 /** Abstract "catalog + filter" graphic: a grid of parts with a filtered subset highlighted. */

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CASE_STUDIES } from '../data/site';
+import { CASE_STUDIES, hasWorkVisual } from '../data/site';
 import { WorkVisual } from '../components/site/WorkVisual';
 import { ButtonLink } from '../components/site/Button';
 import NotFoundPage from './NotFoundPage';
@@ -36,7 +36,7 @@ const CaseStudyPage: React.FC = () => {
       </nav>
 
       <header className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <div className="lg:col-span-7">
+        <div className={hasWorkVisual(study) ? 'lg:col-span-7' : 'lg:col-span-10'}>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             <span>{study.kind}</span>
             <span aria-hidden="true" className="text-subtle">·</span>
@@ -69,7 +69,9 @@ const CaseStudyPage: React.FC = () => {
             </ul>
           )}
         </div>
-        <WorkVisual study={study} priority className="aspect-[16/10] lg:col-span-5" />
+        {hasWorkVisual(study) && (
+          <WorkVisual study={study} priority className="aspect-[16/10] lg:col-span-5" />
+        )}
       </header>
 
       <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
