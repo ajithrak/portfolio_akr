@@ -20,7 +20,7 @@ const CaseStudyPage: React.FC = () => {
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+    <article className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <li>

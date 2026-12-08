@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => (
       className="pointer-events-none absolute -top-40 left-[-10%] -z-10 h-[480px] w-[640px] rounded-full bg-accent/20 blur-[140px]"
     />
 
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-24 lg:pt-16 xl:pt-20">
+    <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-20 lg:pt-16 xl:pt-20">
       <div className="lg:col-span-8">
         <p className="rise-in font-mono text-xs uppercase tracking-[0.18em] text-muted">
           <span className="text-accent">frontend.layer</span> · Freelance web and mobile development

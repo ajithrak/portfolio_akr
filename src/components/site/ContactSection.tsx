@@ -82,7 +82,7 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 sm:py-20 sm:gap-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 sm:py-16 sm:gap-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
         {/* Left: pitch and direct channels */}
         <Reveal className="flex flex-col lg:col-span-5">
           <SectionLabel>Contact</SectionLabel>

@@ -4,7 +4,7 @@ import { Reveal, SectionLabel } from './Reveal';
 
 export const ProcessSection: React.FC = () => (
   <section id="process" aria-labelledby="process-title" className="border-t border-line">
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <Reveal className="max-w-2xl">
         <SectionLabel>How I work</SectionLabel>
         <h2 id="process-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">

@@ -17,7 +17,7 @@ export const DemosSection: React.FC = () => {
   const [showMore, setShowMore] = useState(false);
   return (
   <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink-raised/40">
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <Reveal className="max-w-2xl">
         <SectionLabel>Demos</SectionLabel>
         <h2 id="demos-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
