@@ -167,10 +167,6 @@ export const Contact: React.FC = () => {
             </li>
           </ul>
 
-          <div className="hidden md:flex mt-8 p-5 justify-center">
-            <img src="/images/contact-illustration.png" alt="" width={427} height={350} loading="lazy" className="w-full max-w-xs h-auto" />
-          </div>
-
           <dl className="mt-6 space-y-2 text-sm text-gray-600 dark:text-zinc-400">
             <div className="flex items-center gap-2">
               <LuMapPin className="w-4 h-4 text-gray-400 dark:text-zinc-500" />
