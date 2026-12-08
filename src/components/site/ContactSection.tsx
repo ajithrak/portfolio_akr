@@ -27,7 +27,7 @@ import { Reveal, SectionLabel } from './Reveal';
 
 // EmailJS setup is unchanged from the live site (public by design). The template
 // params user_name, user_email, project_type and message must match the template.
-const SERVICE_ID = 'service_myqre92';
+const SERVICE_ID = 'service_7zjgmmg';
 const TEMPLATE_ID = 'template_s188s8l';
 const PUBLIC_KEY = 'k4fRrwGq2tKDX2ZC5';
 
