@@ -51,9 +51,9 @@ export const RevivyHero: React.FC = () => {
             <div className="relative w-full max-w-lg aspect-square flex items-center justify-center">
               <div className="absolute inset-0 bg-gradient-to-tr from-purple-100/60 to-transparent rounded-full blur-2xl" />
               <img
-                src="https://images.unsplash.com/photo-1608248597359-467b7f14b301?q=80&w=900&auto=format&fit=crop"
-                alt="Lavender skincare bottles with fresh organic lavender stems"
-                className="relative z-10 w-full h-full object-contain drop-shadow-xl"
+                src="/demos/revivy/hero-serum.webp"
+                alt="White serum dropper bottle on a marble tray"
+                className="relative z-10 w-full h-full rounded-[2rem] object-cover shadow-xl"
               />
               <span className="absolute bottom-2 right-4 text-[10px] tracking-widest text-slate-400 font-mono">
                 01

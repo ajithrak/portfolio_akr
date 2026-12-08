@@ -45,7 +45,7 @@ export const EcommerceProfile: React.FC = () => (
           </div>
           <div className="flex justify-between">
             <dt className="text-slate-500">Payout account</dt>
-            <dd className="text-slate-700">Chase ••6621</dd>
+            <dd className="text-slate-700">Visa ••6621</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-slate-500">Payout schedule</dt>

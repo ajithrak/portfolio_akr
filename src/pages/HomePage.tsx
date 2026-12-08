@@ -1,40 +1,22 @@
-import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Hero } from '../components/Hero';
-import { About } from '../components/About';
-import { Skills } from '../components/Skills';
-import { Projects } from '../components/Projects';
-import { Templates } from '../components/Templates';
-import { Experience } from '../components/Experience';
-import { Testimonials } from '../components/Testimonials';
-import { Contact } from '../components/Contact';
+import React from 'react';
+import { HeroSection } from '../components/site/HeroSection';
+import { ServicesSection } from '../components/site/ServicesSection';
+import { SelectedWork } from '../components/site/SelectedWork';
+import { ProcessSection } from '../components/site/ProcessSection';
+import { DemosSection } from '../components/site/DemosSection';
+import { AboutTeaser } from '../components/site/AboutTeaser';
+import { ContactSection } from '../components/site/ContactSection';
 
-const HomePage: React.FC = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    const state = location.state as { scrollTo?: string } | null;
-    if (state?.scrollTo) {
-      // Wait a tick for the DOM to paint before scrolling
-      const id = requestAnimationFrame(() => {
-        document.getElementById(state.scrollTo!)?.scrollIntoView({ behavior: 'smooth' });
-      });
-      return () => cancelAnimationFrame(id);
-    }
-  }, [location.state]);
-
-  return (
-    <>
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Templates />
-      <Experience />
-      <Testimonials />
-      <Contact />
-    </>
-  );
-};
+const HomePage: React.FC = () => (
+  <>
+    <HeroSection />
+    <ServicesSection />
+    <SelectedWork />
+    <ProcessSection />
+    <DemosSection />
+    <AboutTeaser />
+    <ContactSection />
+  </>
+);
 
 export default HomePage;

@@ -49,14 +49,14 @@ const PAGES: DemoPageDef[] = [
 
 const DemoAuraPage: React.FC = () => (
   <DemoShowcase
-    eyebrow="Live Demo"
+    eyebrow="Demo project, not client work"
     title="Aura Vault — Institutional Banking Template"
     description="A ready-to-use institutional banking template: 2FA-secured login, treasury dashboard, audit-ready transaction ledger, KYC-verified profile, and compliance settings."
-    backHref="/"
-    backLabel="Back to portfolio"
+    backHref="/#demos"
+    backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-slate-950"
-    idleTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-gray-100 dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+    idleTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-ink-raised text-muted ring-1 ring-inset ring-line hover:text-fg transition-colors"
     frameChromeClassName="bg-slate-800"
   />
 );

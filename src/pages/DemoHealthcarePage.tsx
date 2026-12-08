@@ -49,14 +49,14 @@ const PAGES: DemoPageDef[] = [
 
 const DemoHealthcarePage: React.FC = () => (
   <DemoShowcase
-    eyebrow="Live Demo"
+    eyebrow="Demo project, not client work"
     title="VitalCare — Healthcare Template"
     description="A ready-to-use patient portal template: login, appointment booking, dashboard, and settings, reflecting the patterns built for a mental health appointment platform."
-    backHref="/healthcare"
-    backLabel="Back to case study"
+    backHref="/#demos"
+    backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white"
-    idleTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-gray-100 dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+    idleTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-ink-raised text-muted ring-1 ring-inset ring-line hover:text-fg transition-colors"
     frameChromeClassName="bg-slate-800"
   />
 );

@@ -25,8 +25,8 @@ export const RevivyOfferBanner: React.FC = () => {
 
           <div className="w-full max-w-xs aspect-[4/3] overflow-hidden rounded-sm">
             <img
-              src="https://images.unsplash.com/photo-1608248597359-467b7f14b301?q=80&w=600&auto=format&fit=crop"
-              alt="Special Lavender bundle"
+              src="/demos/revivy/lavender-bundle.webp"
+              alt="Dried lavender stems on a white surface"
               className="w-full h-full object-cover"
             />
           </div>

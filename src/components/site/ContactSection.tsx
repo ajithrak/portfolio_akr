@@ -1,0 +1,316 @@
+import React, { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
+import {
+  LuMail,
+  LuCopy,
+  LuCheck,
+  LuLinkedin,
+  LuMapPin,
+  LuClock,
+  LuSend,
+  LuLoaderCircle,
+  LuCircleCheck,
+  LuCircleAlert,
+} from 'react-icons/lu';
+import { FaWhatsapp } from 'react-icons/fa';
+import { recordContactSubmission } from '../../lib/counters';
+import { SITE } from '../../data/site';
+import { Reveal, SectionLabel } from './Reveal';
+
+// EmailJS setup is unchanged from the live site (public by design). Field names
+// user_name, user_email, project_type and message must stay as they are.
+const SERVICE_ID = 'service_myqre92';
+const TEMPLATE_ID = 'template_s188s8l';
+const PUBLIC_KEY = 'k4fRrwGq2tKDX2ZC5';
+
+const PROJECT_TYPES = ['Web app', 'Mobile app', 'Landing page', 'Performance audit', 'Something else'] as const;
+const MESSAGE_MAX = 1000;
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const INPUT =
+  'w-full min-h-12 rounded-lg border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-subtle transition-colors hover:border-white/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
+const LABEL = 'mb-2 block text-sm font-medium text-fg';
+
+export const ContactSection: React.FC = () => {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<Status>('idle');
+  const [projectType, setProjectType] = useState('');
+  const [messageLength, setMessageLength] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const sending = status === 'sending';
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${SITE.email}`;
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!formRef.current) return;
+
+    // Open the visitor's mail app with the same message pre-filled, as a visible
+    // backup in case the EmailJS dispatch below fails or is blocked.
+    const formData = new FormData(formRef.current);
+    const name = formData.get('user_name')?.toString() ?? '';
+    const email = formData.get('user_email')?.toString() ?? '';
+    const message = formData.get('message')?.toString() ?? '';
+    const subject = `Project inquiry from ${name || 'website visitor'}${projectType ? ` (${projectType})` : ''}`;
+    const body = `${message}\n\n---\nFrom: ${name}\nEmail: ${email}${projectType ? `\nProject type: ${projectType}` : ''}`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    recordContactSubmission();
+
+    setStatus('sending');
+    emailjs
+      .sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, { publicKey: PUBLIC_KEY })
+      .then(() => {
+        setStatus('sent');
+        formRef.current?.reset();
+        setProjectType('');
+        setMessageLength(0);
+      })
+      .catch((error) => {
+        console.error('EmailJS Dispatch Failure:', error);
+        setStatus('error');
+      });
+  };
+
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 sm:py-20 sm:gap-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-28">
+        {/* Left: pitch and direct channels */}
+        <Reveal className="flex flex-col lg:col-span-5">
+          <SectionLabel>Contact</SectionLabel>
+          <h2 id="contact-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
+            Tell me about your project
+          </h2>
+          <p className="mt-4 max-w-md leading-relaxed text-muted">
+            A few lines on what you're building and when you need it is enough. I'll reply with questions or a next
+            step.
+          </p>
+
+          <p className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-400/25">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Available for new projects
+          </p>
+
+          <ul className="mt-8 space-y-3">
+            <li>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label={`Copy email address ${SITE.email}`}
+                className="group flex w-full items-center gap-3 rounded-xl bg-ink-raised p-3 text-left ring-1 ring-inset ring-line transition-colors hover:ring-accent/40"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+                  <LuMail className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-subtle">Email</span>
+                  <span className="block truncate text-sm font-medium text-fg">{SITE.email}</span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted group-hover:text-fg" aria-live="polite">
+                  {copied ? (
+                    <>
+                      <LuCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <LuCopy className="h-4 w-4" aria-hidden="true" /> Copy
+                    </>
+                  )}
+                </span>
+              </button>
+            </li>
+            <li className="grid grid-cols-2 gap-3">
+              <a
+                href={SITE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center gap-2.5 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-emerald-400/40"
+              >
+                <FaWhatsapp className="h-5 w-5 shrink-0 text-[#25D366]" aria-hidden="true" />
+                <span className="text-sm font-medium text-fg">WhatsApp</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a
+                href={SITE.linkedInUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center gap-2.5 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-sky-400/40"
+              >
+                <LuLinkedin className="h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                <span className="text-sm font-medium text-fg">LinkedIn</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+
+          <dl className="mt-6 space-y-2 text-sm text-muted">
+            <div className="flex items-center gap-2">
+              <LuMapPin className="h-4 w-4 text-subtle" aria-hidden="true" />
+              <dt className="sr-only">Location</dt>
+              <dd>Remote</dd>
+            </div>
+            <div className="flex items-center gap-2">
+              <LuClock className="h-4 w-4 text-subtle" aria-hidden="true" />
+              <dt className="sr-only">Time zone</dt>
+              <dd>IST (UTC+5:30)</dd>
+            </div>
+          </dl>
+        </Reveal>
+
+        {/* Right: form */}
+        <Reveal delay={0.05} className="lg:col-span-7">
+          <div className="rounded-2xl bg-ink-raised p-6 ring-1 ring-inset ring-line sm:p-8">
+            {status === 'sent' ? (
+              <div className="flex flex-col items-center py-12 text-center" role="status">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald-400/10">
+                  <LuCircleCheck className="h-7 w-7 text-emerald-400" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-xl font-semibold text-fg">Message sent</h3>
+                <p className="mt-2 max-w-sm text-sm text-muted">
+                  Thanks for getting in touch. I'll reply to the email address you gave.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus('idle')}
+                  className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-accent-soft hover:text-fg"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className={LABEL}>
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      name="user_name"
+                      required
+                      autoComplete="name"
+                      placeholder="Jane Doe"
+                      disabled={sending}
+                      className={INPUT}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className={LABEL}>
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="user_email"
+                      required
+                      autoComplete="email"
+                      placeholder="jane@company.com"
+                      disabled={sending}
+                      className={INPUT}
+                    />
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend className={LABEL}>
+                    What do you need? <span className="font-normal text-subtle">(optional)</span>
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PROJECT_TYPES.map((type) => {
+                      const active = projectType === type;
+                      return (
+                        <button
+                          key={type}
+                          type="button"
+                          aria-pressed={active}
+                          disabled={sending}
+                          onClick={() => setProjectType(active ? '' : type)}
+                          className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 ring-inset transition-colors ${
+                            active
+                              ? 'bg-accent text-ink ring-accent'
+                              : 'text-muted ring-line-strong hover:text-fg hover:ring-accent/50'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <input type="hidden" name="project_type" value={projectType} />
+                </fieldset>
+
+                <div>
+                  <div className="flex items-baseline justify-between">
+                    <label htmlFor="contact-message" className={LABEL}>
+                      Project details
+                    </label>
+                    <span id="contact-message-count" className="text-xs tabular-nums text-subtle" aria-live="polite">
+                      {messageLength}/{MESSAGE_MAX}
+                    </span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    required
+                    maxLength={MESSAGE_MAX}
+                    aria-describedby="contact-message-count"
+                    placeholder="What you're building, your timeline, and where you need help."
+                    disabled={sending}
+                    onChange={(e) => setMessageLength(e.target.value.length)}
+                    className={`${INPUT} resize-none`}
+                  />
+                </div>
+
+                {status === 'error' && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-lg bg-rose-400/10 p-3 text-sm text-rose-200 ring-1 ring-inset ring-rose-400/25"
+                  >
+                    <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      The message couldn't be sent. Please try again, or email me at{' '}
+                      <a href={`mailto:${SITE.email}`} className="font-medium underline">
+                        {SITE.email}
+                      </a>
+                      .
+                    </span>
+                  </div>
+                )}
+
+                {/* Ink text on the accent: 4.9:1 contrast. */}
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-ink transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {sending ? (
+                    <>
+                      <LuLoaderCircle className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      Send message <LuSend className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
