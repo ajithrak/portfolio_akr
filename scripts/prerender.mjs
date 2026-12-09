@@ -93,6 +93,23 @@ const caseStudyGraph = (study, page) => [
 /** The JSON-LD graph for a page, or null if it has none. */
 const graphFor = (page) => {
   if (page.path === '/') return homeGraph();
+  if (page.path === '/about') {
+    return [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${absoluteUrl(page.path)}#page`,
+        url: absoluteUrl(page.path),
+        name: page.title,
+        // The Person node lives on the homepage; refer to it by @id rather than repeat it.
+        mainEntity: { '@id': PERSON_ID },
+        dateModified: LASTMOD[page.path],
+      },
+      breadcrumbs([
+        ['Home', '/'],
+        ['About', '/about'],
+      ]),
+    ];
+  }
   if (page.path === '/work') {
     return [
       breadcrumbs([
