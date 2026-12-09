@@ -38,7 +38,7 @@ export const GilmoreTeam: React.FC = () => {
           {members.map((m, i) => (
             <div key={i} className="bg-white rounded-2xl p-4 border border-neutral-200/70 shadow-sm text-center">
               <div className="aspect-[4/5] rounded-xl overflow-hidden mb-3">
-                <img src={m.image} alt={m.name} className="w-full h-full object-cover" />
+                <img src={m.image} alt="" className="w-full h-full object-cover" />
               </div>
               <h3 className="text-sm font-bold text-neutral-900">{m.name}</h3>
               <p className="text-xs text-neutral-500">{m.role}</p>

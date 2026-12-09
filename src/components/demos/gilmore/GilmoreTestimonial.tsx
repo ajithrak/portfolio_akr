@@ -26,7 +26,7 @@ export const GilmoreTestimonial: React.FC = () => {
             <div className="aspect-[4/4] rounded-3xl overflow-hidden shadow-md max-w-md mx-auto">
               <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop"
-                alt="Client Portrait"
+                alt=""
                 className="w-full h-full object-cover"
               />
             </div>

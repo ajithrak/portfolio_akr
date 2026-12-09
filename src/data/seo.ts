@@ -5,7 +5,7 @@ export interface PageMeta {
   path: string;
   title: string;
   description: string;
-  /** Excluded from the sitemap and marked noindex. */
+  /** Excluded from the sitemap and marked `noindex, follow`, with no canonical. */
   noindex?: boolean;
 }
 
@@ -33,7 +33,7 @@ export const PAGES: PageMeta[] = [
   {
     path: '/about',
     title: 'About Ajith: experience and skills | frontend.layer',
-    description: `Senior frontend engineer with ${SITE.experience}. Experience across fintech, healthcare, government and e-commerce, in React, Next.js and React Native.`,
+    description: `Senior frontend engineer, ${SITE.experience}. Fintech, healthcare, government and e-commerce work in React, Next.js and React Native.`,
   },
   {
     path: '/404',
@@ -64,6 +64,8 @@ export const DEMO_PAGES: PageMeta[] = TEMPLATES_DATA.map((t) => ({
   path: t.href,
   title: `${DEMO_SUBJECTS[t.slug] ?? `${t.name} demo`} | frontend.layer`,
   description: `${t.name}: a clickable ${t.title.toLowerCase()} demo template built by frontend.layer. This is a demo project, not client work.`,
+  // Demos are sample templates, not client work: kept out of search results and the sitemap.
+  noindex: true,
 }));
 
 export const metaFor = (pathname: string): PageMeta => {

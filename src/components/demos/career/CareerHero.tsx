@@ -49,16 +49,16 @@ export const CareerHero: React.FC = () => {
               <div className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-neutral-800 shadow-2xl border border-neutral-700/40">
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=900&auto=format&fit=crop"
-                  alt="Robert Alison - Career Coach"
+                  alt="Robert Alison, career coach"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
 
               <div className="absolute top-8 -right-4 sm:-right-6 bg-neutral-900/90 backdrop-blur-md border border-neutral-700 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3">
                 <div className="flex -space-x-2">
-                  <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" />
-                  <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" alt="Avatar" />
-                  <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Avatar" />
+                  <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="" />
+                  <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" alt="" />
+                  <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="" />
                 </div>
                 <div>
                   <p className="text-xs font-bold text-white leading-tight">10K+ Careers Transformed</p>

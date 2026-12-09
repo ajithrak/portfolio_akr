@@ -32,7 +32,7 @@ export const RevivyStories: React.FC = () => {
               <div className="aspect-[4/3] rounded-sm overflow-hidden bg-slate-100">
                 <img
                   src={story.image}
-                  alt={story.author}
+                  alt=""
                   className="w-full h-full object-cover"
                 />
               </div>

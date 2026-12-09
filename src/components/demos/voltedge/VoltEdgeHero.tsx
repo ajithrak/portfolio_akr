@@ -7,7 +7,7 @@ export const VoltEdgeHero: React.FC = () => {
       <div className="absolute inset-0 opacity-40 lg:opacity-30">
         <img
           src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop"
-          alt="Electrician at work"
+          alt=""
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/90 to-transparent" />

@@ -28,7 +28,7 @@ export const GilmoreProjects: React.FC = () => {
             <div className="aspect-[16/10] overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop"
-                alt="Luma Skincare"
+                alt="Makeup palette and compacts from the Luma Skincare campaign"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -44,7 +44,7 @@ export const GilmoreProjects: React.FC = () => {
             <div className="aspect-[16/10] overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
-                alt="NovaTech"
+                alt="Analytics dashboard on a laptop from the NovaTech project"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>

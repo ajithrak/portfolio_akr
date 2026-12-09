@@ -38,7 +38,7 @@ export const CareerOfferings: React.FC = () => {
             <div className="w-full max-w-sm aspect-[4/5] rounded-3xl overflow-hidden bg-neutral-800">
               <img
                 src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop"
-                alt="Robert Coaching Session"
+                alt="Robert Alison in a knit sweater"
                 className="w-full h-full object-cover object-top"
               />
             </div>
