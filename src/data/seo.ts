@@ -9,7 +9,7 @@ export interface PageMeta {
   noindex?: boolean;
 }
 
-const HOME_TITLE = 'frontend.layer: web and mobile apps by Ajith, senior frontend engineer';
+const HOME_TITLE = 'frontend.layer: web and mobile apps by Ajith';
 
 /** Every prerendered page. The build script writes one static HTML file per entry. */
 export const PAGES: PageMeta[] = [
@@ -17,7 +17,7 @@ export const PAGES: PageMeta[] = [
     path: '/',
     title: HOME_TITLE,
     description:
-      "I'm Ajith, a senior engineer who designs and builds web and mobile apps for startups and growing businesses, from Figma to a fast, working product in React, Next.js and React Native.",
+      "Senior engineer who designs and builds web and mobile apps, from Figma to a fast product in React, Next.js and React Native.",
   },
   {
     path: '/work',
