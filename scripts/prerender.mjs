@@ -51,9 +51,24 @@ const structuredData = () =>
     ],
   }).replace(/</g, '\\u003c');
 
+// Pages with their own social preview image; every other page keeps og-image.png from index.html.
+const SOCIAL_IMAGES = {
+  '/work': {
+    file: 'og-work.png',
+    alt: 'frontend.layer case studies: healthtech, e-commerce and enterprise fintech.',
+  },
+};
+
 const headFor = (html, page) => {
   const url = absoluteUrl(page.path);
   let out = html;
+  const social = SOCIAL_IMAGES[page.path];
+  if (social) {
+    const image = `${SITE.url}/${social.file}`;
+    out = setTag(out, /(<meta property="og:image" content=")[^"]*(")/, `$1${image}$2`, 'og:image');
+    out = setTag(out, /(<meta property="og:image:alt" content=")[^"]*(")/, `$1${esc(social.alt)}$2`, 'og:image:alt');
+    out = setTag(out, /(<meta name="twitter:image" content=")[^"]*(")/, `$1${image}$2`, 'twitter:image');
+  }
   out = setTag(out, /<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`, '<title>');
   out = setTag(out, /(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(page.description)}$2`, 'meta description');
   out = setTag(out, /(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`, 'canonical');
