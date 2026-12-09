@@ -7,7 +7,7 @@ export const CleaningSanitizationBanner: React.FC = () => {
       <div className="absolute inset-0 opacity-25">
         <img
           src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=1200&auto=format&fit=crop"
-          alt="Sanitization"
+          alt=""
           className="w-full h-full object-cover"
         />
       </div>

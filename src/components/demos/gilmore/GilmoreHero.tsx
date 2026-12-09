@@ -7,7 +7,7 @@ export const GilmoreHero: React.FC = () => {
       <div className="absolute inset-0 z-0 opacity-25">
         <img
           src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop"
-          alt="Creative Office"
+          alt=""
           className="w-full h-full object-cover mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#211b36] via-[#2a2245]/90 to-transparent" />
@@ -37,9 +37,9 @@ export const GilmoreHero: React.FC = () => {
 
             <div className="pt-6 flex items-center gap-3">
               <div className="flex -space-x-2">
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" />
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Avatar" />
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Avatar" />
+                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="" />
+                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="" />
+                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="" />
               </div>
               <div>
                 <div className="flex items-center gap-1 text-amber-400">
@@ -57,7 +57,7 @@ export const GilmoreHero: React.FC = () => {
             <div className="relative w-full max-w-sm aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
               <img
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop"
-                alt="Creative Strategist"
+                alt="Strategist in a grey blazer by an office window"
                 className="w-full h-full object-cover"
               />
             </div>

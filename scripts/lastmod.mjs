@@ -1,0 +1,124 @@
+// Works out each sitemap page's <lastmod>: the date of the last commit that changed
+// the page's own source (its page/section components and its part of src/data/site.ts),
+// not the build date. Shared layout (header, footer) is left out on purpose.
+//
+// Vercel builds from a shallow clone, where `git log` can't see far enough back, so the
+// dates are written to scripts/lastmod.json and committed. The build reads that file.
+// After changing page content, run `npm run lastmod` and commit the result.
+// Uncommitted changes count as today.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const LASTMOD_FILE = join(root, 'scripts', 'lastmod.json');
+
+const SITE_TS = 'src/data/site.ts';
+const SECTION = 'src/components/site';
+
+/**
+ * A region of src/data/site.ts: from the first line matching `start` to the next line
+ * matching `end`. The patterns go to both JavaScript and `git log -L` (POSIX basic
+ * regex), so they use only syntax the two read the same way: no escapes or braces.
+ */
+const region = (start, end) => ({ start, end });
+const REGIONS = {
+  site: region('^export const SITE = ', '^} as const;'),
+  services: region('^export const SERVICES', '^];'),
+  process: region('^export const PROCESS', '^];'),
+  caseStudies: region('^export const CASE_STUDIES', '^];'),
+  experience: region('^export const EXPERIENCE', '^];'),
+  skills: region('^export const SKILLS', '^];'),
+  featuredDemos: region('^export const FEATURED_DEMO_SLUGS', ';$'),
+  study: (slug) => region(`slug: '${slug}'`, 'featured:'),
+};
+
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const today = () => new Date().toISOString().slice(0, 10);
+
+const caseStudySlugs = () =>
+  [...readFileSync(join(root, SITE_TS), 'utf8').matchAll(/^\s{4}slug: '([^']+)'/gm)].map((m) => m[1]);
+
+/** Source files and site.ts regions that make up each sitemap page. */
+export const pageSources = () => {
+  const pages = {
+    '/': {
+      files: [
+        'src/pages/HomePage.tsx',
+        `${SECTION}/HeroSection.tsx`,
+        `${SECTION}/ServicesSection.tsx`,
+        `${SECTION}/SelectedWork.tsx`,
+        `${SECTION}/ProcessSection.tsx`,
+        `${SECTION}/DemosSection.tsx`,
+        `${SECTION}/AboutTeaser.tsx`,
+        `${SECTION}/ContactSection.tsx`,
+        'src/data/templatesData.ts',
+      ],
+      regions: [REGIONS.site, REGIONS.services, REGIONS.process, REGIONS.caseStudies, REGIONS.featuredDemos],
+    },
+    '/work': {
+      files: ['src/pages/WorkIndexPage.tsx', `${SECTION}/SelectedWork.tsx`],
+      regions: [REGIONS.caseStudies],
+    },
+  };
+  for (const slug of caseStudySlugs()) {
+    pages[`/work/${slug}`] = {
+      files: ['src/pages/CaseStudyPage.tsx', `${SECTION}/WorkVisual.tsx`, `public/work/${slug}`],
+      regions: [REGIONS.study(slug)],
+    };
+  }
+  pages['/about'] = {
+    files: ['src/pages/AboutPage.tsx'],
+    regions: [REGIONS.site, REGIONS.experience, REGIONS.skills],
+  };
+  return pages;
+};
+
+const extract = (text, { start, end }) => {
+  const lines = text.split(/\r?\n/);
+  const from = lines.findIndex((l) => new RegExp(start).test(l));
+  if (from === -1) throw new Error(`lastmod: /${start}/ not found in ${SITE_TS}`);
+  const to = lines.findIndex((l, i) => i > from && new RegExp(end).test(l));
+  return lines.slice(from, to === -1 ? undefined : to + 1).join('\n');
+};
+
+const fileDate = (path) => {
+  if (!existsSync(join(root, path))) return null;
+  const dirty = git('status', '--porcelain', '--', path) !== '';
+  if (dirty) return today();
+  return git('log', '-1', '--no-merges', '--format=%cs', '--', path) || null;
+};
+
+const regionDate = (r) => {
+  const working = readFileSync(join(root, SITE_TS), 'utf8');
+  const committed = git('show', `HEAD:${SITE_TS}`);
+  if (extract(working, r) !== extract(committed, r)) return today();
+  return git('log', '-1', '--no-merges', '-s', '--format=%cs', '-L', `/${r.start}/,/${r.end}/:${SITE_TS}`);
+};
+
+/** True for a shallow clone, or when there's no git history at all (e.g. a CLI deploy). */
+export const isShallow = () => {
+  try {
+    return git('rev-parse', '--is-shallow-repository') !== 'false';
+  } catch {
+    return true;
+  }
+};
+
+export const computeLastmod = () => {
+  const out = {};
+  for (const [path, { files, regions }] of Object.entries(pageSources())) {
+    const dates = [...files.map(fileDate), ...regions.map(regionDate)].filter(Boolean);
+    if (!dates.length) throw new Error(`lastmod: no git history for ${path}`);
+    out[path] = dates.sort().at(-1);
+  }
+  return out;
+};
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (isShallow()) throw new Error('lastmod: this clone is shallow; run `git fetch --unshallow` first');
+  const dates = computeLastmod();
+  writeFileSync(LASTMOD_FILE, `${JSON.stringify(dates, null, 2)}\n`);
+  for (const [path, date] of Object.entries(dates)) console.log(`${date}  ${path}`);
+}

@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { LASTMOD_FILE, computeLastmod, isShallow } from './lastmod.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -23,35 +24,129 @@ const setTag = (html, pattern, replacement, label) => {
   return html.replace(pattern, replacement);
 };
 
-const structuredData = () =>
-  JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'ProfessionalService',
-        '@id': `${SITE.url}/#business`,
-        name: SITE.name,
-        url: `${SITE.url}/`,
-        email: SITE.email,
-        image: `${SITE.url}/og-image.png`,
-        description: PAGES[0].description,
-        founder: { '@id': `${SITE.url}/#person` },
-        makesOffer: SERVICES.map((s) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.title, description: s.description },
-        })),
-      },
-      {
-        '@type': 'Person',
-        '@id': `${SITE.url}/#person`,
-        name: SITE.owner,
-        jobTitle: 'Senior Frontend Engineer',
-        url: `${SITE.url}/about`,
-        sameAs: [SITE.linkedInUrl, SITE.gitHubUrl],
-        knowsAbout: ['React', 'Next.js', 'React Native'],
-      },
-    ],
-  }).replace(/</g, '\\u003c');
+// --- Structured data (JSON-LD) ---------------------------------------------------
+const BUSINESS_ID = `${SITE.url}/#business`;
+const PERSON_ID = `${SITE.url}/#person`;
+
+const personRef = () => ({ '@type': 'Person', '@id': PERSON_ID, name: SITE.fullName, url: `${SITE.url}/about` });
+
+const homeGraph = () => [
+  {
+    '@type': 'ProfessionalService',
+    '@id': BUSINESS_ID,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    email: SITE.email,
+    image: `${SITE.url}/og-image.png`,
+    description: PAGES[0].description,
+    areaServed: 'Worldwide',
+    founder: { '@id': PERSON_ID },
+    makesOffer: SERVICES.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.description },
+    })),
+  },
+  {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: SITE.fullName,
+    alternateName: SITE.owner,
+    jobTitle: 'Senior Frontend Engineer',
+    url: `${SITE.url}/about`,
+    email: SITE.email,
+    brand: { '@id': BUSINESS_ID },
+    worksFor: { '@id': BUSINESS_ID },
+    sameAs: [SITE.linkedInUrl, SITE.gitHubUrl],
+    knowsAbout: ['React', 'Next.js', 'React Native'],
+  },
+];
+
+const breadcrumbs = (trail) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: absoluteUrl(path),
+  })),
+});
+
+const caseStudyGraph = (study, page) => [
+  {
+    '@type': 'CreativeWork',
+    '@id': `${absoluteUrl(page.path)}#work`,
+    name: study.title,
+    description: page.description,
+    url: absoluteUrl(page.path),
+    image: `${SITE.url}/og-${study.slug}.png`,
+    genre: study.kind,
+    author: personRef(),
+    dateModified: LASTMOD[page.path],
+  },
+  breadcrumbs([
+    ['Home', '/'],
+    ['Case studies', '/work'],
+    [study.title, page.path],
+  ]),
+];
+
+/** The JSON-LD graph for a page, or null if it has none. */
+const graphFor = (page) => {
+  if (page.path === '/') return homeGraph();
+  if (page.path === '/work') {
+    return [
+      breadcrumbs([
+        ['Home', '/'],
+        ['Case studies', '/work'],
+      ]),
+    ];
+  }
+  const study = CASE_STUDIES.find((c) => page.path === `/work/${c.slug}`);
+  return study ? caseStudyGraph(study, page) : null;
+};
+
+const jsonLdScript = (graph) => {
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  // Round-trip to prove the output is valid JSON, and that nothing went missing on the way.
+  if (JSON.stringify(JSON.parse(json)) !== json) throw new Error('prerender: JSON-LD did not round-trip');
+  if (json.includes('null')) throw new Error(`prerender: JSON-LD has an empty value: ${json}`);
+  return `<script type="application/ld+json">${json.replace(/</g, '\\u003c')}</script>`;
+};
+
+// --- Sitemap dates ----------------------------------------------------------------
+// From scripts/lastmod.json (see scripts/lastmod.mjs). Checked against git when the
+// clone has full history, i.e. locally; Vercel's shallow clone just uses the file.
+const LASTMOD = JSON.parse(await readFile(LASTMOD_FILE, 'utf8'));
+for (const page of PAGES.filter((p) => !p.noindex)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(LASTMOD[page.path] ?? '')) {
+    throw new Error(`prerender: no lastmod for ${page.path} in scripts/lastmod.json; run npm run lastmod`);
+  }
+}
+if (!isShallow()) {
+  const fresh = computeLastmod();
+  const stale = Object.keys(fresh).filter((p) => fresh[p] !== LASTMOD[p]);
+  if (stale.length) {
+    console.warn(`prerender: lastmod.json is out of date for ${stale.join(', ')}; run npm run lastmod and commit it`);
+  }
+}
+
+// --- Head tag limits --------------------------------------------------------------
+// Indexed pages other than the homepage need a unique title under 60 characters and a
+// unique description under 155, so search results show them in full.
+{
+  const checked = PAGES.filter((p) => !p.noindex && p.path !== '/');
+  for (const page of checked) {
+    if (page.title.length >= 60) throw new Error(`prerender: title for ${page.path} is ${page.title.length} chars (max 59)`);
+    if (page.description.length >= 155) {
+      throw new Error(`prerender: description for ${page.path} is ${page.description.length} chars (max 154)`);
+    }
+  }
+  const indexed = PAGES.filter((p) => !p.noindex);
+  for (const key of ['title', 'description']) {
+    const seen = new Set(indexed.map((p) => p[key]));
+    if (seen.size !== indexed.length) throw new Error(`prerender: two indexed pages share a ${key}`);
+  }
+}
 
 // Pages with their own social preview image; every other page keeps og-image.png from index.html.
 // Case study images (og-<slug>.png) come from scripts/og-case-studies.mjs.
@@ -95,12 +190,11 @@ const headFor = (html, page) => {
 
   let extra = '';
   if (page.noindex) {
-    extra += '\n    <meta name="robots" content="noindex" />';
+    extra += '\n    <meta name="robots" content="noindex, follow" />';
     out = out.replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '');
   }
-  if (page.path === '/') {
-    extra += `\n    <script type="application/ld+json">${structuredData()}</script>`;
-  }
+  const graph = graphFor(page);
+  if (graph) extra += `\n    ${jsonLdScript(graph)}`;
   return out.replace('</head>', `${extra}\n  </head>`);
 };
 
@@ -143,8 +237,9 @@ for (const page of PAGES) {
 }
 
 // 3. Sitemap.
+// Built from the indexed site pages only; demo pages and 404 are noindex and stay out.
 const urls = PAGES.filter((p) => !p.noindex)
-  .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc></url>`)
+  .map((p) => `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${LASTMOD[p.path]}</lastmod>\n  </url>`)
   .join('\n');
 await writeFile(
   join(dist, 'sitemap.xml'),

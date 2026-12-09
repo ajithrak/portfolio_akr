@@ -53,7 +53,7 @@ export const GilmoreQuoteForm: React.FC = () => {
             <div className="w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=900&auto=format&fit=crop"
-                alt="Strategy session"
+                alt="Three people laughing while working on laptops at a table"
                 className="w-full h-full object-cover"
               />
             </div>

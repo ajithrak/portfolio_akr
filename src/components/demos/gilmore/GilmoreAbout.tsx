@@ -16,7 +16,7 @@ export const GilmoreAbout: React.FC = () => {
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-md">
                 <img
                   src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&auto=format&fit=crop"
-                  alt="Team collaboration"
+                  alt="Two colleagues talking across a desk with a laptop"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -24,7 +24,7 @@ export const GilmoreAbout: React.FC = () => {
                 <div className="aspect-[4/4] rounded-2xl overflow-hidden shadow-md">
                   <img
                     src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=600&auto=format&fit=crop"
-                    alt="Agency meeting"
+                    alt="Smiling team member in a striped top"
                     className="w-full h-full object-cover"
                   />
                 </div>

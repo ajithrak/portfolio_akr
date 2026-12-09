@@ -29,7 +29,7 @@ export const CleaningHero: React.FC = () => {
             <div className="w-full max-w-lg rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-slate-100">
               <img
                 src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=900&auto=format&fit=crop"
-                alt="Cleaning Team"
+                alt="Cleaner in gloves and a mask wiping down a window"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FEATURED_WORK, type CaseStudy } from '../../data/site';
+import { CASE_STUDIES, FEATURED_WORK, type CaseStudy } from '../../data/site';
 import { Reveal } from './Reveal';
 
 /**
@@ -65,6 +65,8 @@ export const WorkCard: React.FC<{ study: CaseStudy; index: number; headingLevel?
   );
 };
 
+const MORE_WORK = CASE_STUDIES.filter((c) => !c.featured);
+
 export const SelectedWork: React.FC = () => (
   <section id="work" aria-labelledby="work-title" className="border-t border-line bg-ink-raised/40">
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
@@ -84,6 +86,24 @@ export const SelectedWork: React.FC = () => (
           </Reveal>
         ))}
       </ol>
+
+      {MORE_WORK.length > 0 && (
+        <p className="mt-4 text-muted">
+          Also:{' '}
+          {MORE_WORK.map((study, i) => (
+            <React.Fragment key={study.slug}>
+              {i > 0 && ', '}
+              <Link
+                to={`/work/${study.slug}`}
+                className="font-medium text-accent-soft underline-offset-4 hover:text-fg hover:underline"
+              >
+                {study.title}
+              </Link>{' '}
+              <span className="text-subtle">({study.kind.toLowerCase()})</span>
+            </React.Fragment>
+          ))}
+        </p>
+      )}
     </div>
   </section>
 );

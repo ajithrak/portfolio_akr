@@ -24,7 +24,7 @@ export const VoltEdgeTestimonials: React.FC = () => {
           <div className="pt-2 flex items-center justify-center gap-3">
             <img
               src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80"
-              alt="Rashid M."
+              alt=""
               className="w-10 h-10 rounded-full object-cover"
             />
             <div className="text-left">

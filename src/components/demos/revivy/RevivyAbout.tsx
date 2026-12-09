@@ -6,7 +6,7 @@ export const RevivyAbout: React.FC = () => {
       <div className="absolute top-0 left-0 -translate-x-12 opacity-40 pointer-events-none w-64 h-96">
         <img
           src="https://images.unsplash.com/photo-1528183429752-a97d0bf99b5a?q=80&w=400&auto=format&fit=crop"
-          alt="Lavender branch botanical"
+          alt=""
           className="w-full h-full object-contain"
         />
       </div>

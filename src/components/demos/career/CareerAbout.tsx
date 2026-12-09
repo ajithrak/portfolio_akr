@@ -32,7 +32,7 @@ export const CareerAbout: React.FC = () => {
             <div className="w-full max-w-md aspect-[4/4] rounded-3xl overflow-hidden bg-neutral-200 shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900&auto=format&fit=crop"
-                alt="Robert Alison Smiling"
+                alt="Robert Alison smiling"
                 className="w-full h-full object-cover"
               />
             </div>

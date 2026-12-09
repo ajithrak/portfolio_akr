@@ -64,14 +64,14 @@ export const GilmoreConsultingAndStats: React.FC = () => {
                 <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-md">
                   <img
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop"
-                    alt="Consultant"
+                    alt="Consultant portrait in blue and violet light"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-md mt-6">
                   <img
                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop"
-                    alt="Managing Director"
+                    alt="Smiling managing director"
                     className="w-full h-full object-cover"
                   />
                 </div>
