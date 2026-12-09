@@ -1,6 +1,7 @@
 // Writes a static HTML file for every site page, with its own head tags, plus
 // 404.html, one client-rendered shell per demo page (demo/<slug>.html), sitemap.xml.
 // Run after `vite build` and `vite build --ssr`; see the "build" script.
+import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -9,7 +10,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrEntry = pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href;
 
-const { render, PAGES, DEMO_PAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES } = await import(ssrEntry);
+const { render, PAGES, DEMO_PAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES, CASE_STUDIES } =
+  await import(ssrEntry);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -52,12 +54,25 @@ const structuredData = () =>
   }).replace(/</g, '\\u003c');
 
 // Pages with their own social preview image; every other page keeps og-image.png from index.html.
+// Case study images (og-<slug>.png) come from scripts/og-case-studies.mjs.
 const SOCIAL_IMAGES = {
   '/work': {
     file: 'og-work.png',
     alt: 'frontend.layer case studies: healthtech, e-commerce and enterprise fintech.',
   },
+  ...Object.fromEntries(
+    CASE_STUDIES.map((study) => [
+      `/work/${study.slug}`,
+      { file: `og-${study.slug}.png`, alt: `${study.title} case study (${study.kind}; ${study.platforms})` },
+    ]),
+  ),
 };
+
+for (const { file } of Object.values(SOCIAL_IMAGES)) {
+  if (!existsSync(join(root, 'public', file))) {
+    throw new Error(`prerender: public/${file} is missing; run scripts/og-case-studies.mjs`);
+  }
+}
 
 const headFor = (html, page) => {
   const url = absoluteUrl(page.path);
