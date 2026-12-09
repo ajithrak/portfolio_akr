@@ -11,7 +11,7 @@ export const SITE = {
   whatsappUrl: `https://wa.me/916382493969?text=${encodeURIComponent(
     'Hi Ajith, I found frontend.layer and would like to talk about a project.',
   )}`,
-  linkedInUrl: 'https://www.linkedin.com/in/ajith-kumar-6080b8152/',
+  linkedInUrl: 'https://www.linkedin.com/in/ajithkumar-ravichandhiran-6080b8152/',
   gitHubUrl: 'https://github.com/ajithrak',
   experience: '8 years in tech, 6 in frontend',
 } as const;
