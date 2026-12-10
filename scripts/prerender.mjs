@@ -30,6 +30,18 @@ const PERSON_ID = `${SITE.url}/#person`;
 
 const personRef = () => ({ '@type': 'Person', '@id': PERSON_ID, name: SITE.fullName, url: `${SITE.url}/about` });
 
+/** The Person's own details, shared by the homepage graph and the /about ProfilePage. */
+const personCore = () => ({
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: SITE.fullName,
+  alternateName: SITE.owner,
+  jobTitle: 'Senior Frontend Engineer',
+  url: `${SITE.url}/about`,
+  image: `${SITE.url}/og-image.png`,
+  sameAs: [SITE.linkedInUrl, SITE.gitHubUrl],
+});
+
 const homeGraph = () => [
   {
     '@type': 'ProfessionalService',
@@ -47,16 +59,10 @@ const homeGraph = () => [
     })),
   },
   {
-    '@type': 'Person',
-    '@id': PERSON_ID,
-    name: SITE.fullName,
-    alternateName: SITE.owner,
-    jobTitle: 'Senior Frontend Engineer',
-    url: `${SITE.url}/about`,
+    ...personCore(),
     email: SITE.email,
     brand: { '@id': BUSINESS_ID },
     worksFor: { '@id': BUSINESS_ID },
-    sameAs: [SITE.linkedInUrl, SITE.gitHubUrl],
     knowsAbout: ['React', 'Next.js', 'React Native'],
   },
 ];
@@ -100,8 +106,8 @@ const graphFor = (page) => {
         '@id': `${absoluteUrl(page.path)}#page`,
         url: absoluteUrl(page.path),
         name: page.title,
-        // The Person node lives on the homepage; refer to it by @id rather than repeat it.
-        mainEntity: { '@id': PERSON_ID },
+        // Google's Profile page check wants the Person in full here, not just an @id.
+        mainEntity: personCore(),
         dateModified: LASTMOD[page.path],
       },
       breadcrumbs([
@@ -135,7 +141,8 @@ const jsonLdScript = (graph) => {
 // clone has full history, i.e. locally; Vercel's shallow clone just uses the file.
 const LASTMOD = JSON.parse(await readFile(LASTMOD_FILE, 'utf8'));
 for (const page of PAGES.filter((p) => !p.noindex)) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(LASTMOD[page.path] ?? '')) {
+  // Full ISO 8601 datetimes with a UTC offset, as Google wants for dateModified.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(LASTMOD[page.path] ?? '')) {
     throw new Error(`prerender: no lastmod for ${page.path} in scripts/lastmod.json; run npm run lastmod`);
   }
 }
@@ -256,7 +263,7 @@ for (const page of PAGES) {
 // 3. Sitemap.
 // Built from the indexed site pages only; demo pages and 404 are noindex and stay out.
 const urls = PAGES.filter((p) => !p.noindex)
-  .map((p) => `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${LASTMOD[p.path]}</lastmod>\n  </url>`)
+  .map((p) => `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${LASTMOD[p.path].slice(0, 10)}</lastmod>\n  </url>`)
   .join('\n');
 await writeFile(
   join(dist, 'sitemap.xml'),

@@ -5,7 +5,7 @@
 // Vercel builds from a shallow clone, where `git log` can't see far enough back, so the
 // dates are written to scripts/lastmod.json and committed. The build reads that file.
 // After changing page content, run `npm run lastmod` and commit the result.
-// Uncommitted changes count as today.
+// Dates are full ISO 8601 commit times with offset; uncommitted changes count as now.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -35,7 +35,14 @@ const REGIONS = {
 };
 
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-const today = () => new Date().toISOString().slice(0, 10);
+/** Now, as an ISO 8601 datetime in local time with its UTC offset, like git's %cI. */
+const now = () => {
+  const d = new Date();
+  const off = -d.getTimezoneOffset();
+  const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+  const local = new Date(d.getTime() + off * 60000).toISOString().slice(0, 19);
+  return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
+};
 
 const caseStudySlugs = () =>
   [...readFileSync(join(root, SITE_TS), 'utf8').matchAll(/^\s{4}slug: '([^']+)'/gm)].map((m) => m[1]);
@@ -86,15 +93,15 @@ const extract = (text, { start, end }) => {
 const fileDate = (path) => {
   if (!existsSync(join(root, path))) return null;
   const dirty = git('status', '--porcelain', '--', path) !== '';
-  if (dirty) return today();
-  return git('log', '-1', '--no-merges', '--format=%cs', '--', path) || null;
+  if (dirty) return now();
+  return git('log', '-1', '--no-merges', '--format=%cI', '--', path) || null;
 };
 
 const regionDate = (r) => {
   const working = readFileSync(join(root, SITE_TS), 'utf8');
   const committed = git('show', `HEAD:${SITE_TS}`);
-  if (extract(working, r) !== extract(committed, r)) return today();
-  return git('log', '-1', '--no-merges', '-s', '--format=%cs', '-L', `/${r.start}/,/${r.end}/:${SITE_TS}`);
+  if (extract(working, r) !== extract(committed, r)) return now();
+  return git('log', '-1', '--no-merges', '-s', '--format=%cI', '-L', `/${r.start}/,/${r.end}/:${SITE_TS}`);
 };
 
 /** True for a shallow clone, or when there's no git history at all (e.g. a CLI deploy). */
@@ -111,7 +118,7 @@ export const computeLastmod = () => {
   for (const [path, { files, regions }] of Object.entries(pageSources())) {
     const dates = [...files.map(fileDate), ...regions.map(regionDate)].filter(Boolean);
     if (!dates.length) throw new Error(`lastmod: no git history for ${path}`);
-    out[path] = dates.sort().at(-1);
+    out[path] = dates.sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
   }
   return out;
 };
