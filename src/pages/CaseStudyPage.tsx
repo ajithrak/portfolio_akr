@@ -85,7 +85,7 @@ const CaseStudyPage: React.FC = () => {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-md bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-fg ring-1 ring-inset ring-line"
+                      className="rounded-md bg-fg/[0.04] px-2.5 py-1 font-mono text-xs text-fg ring-1 ring-inset ring-line"
                     >
                       {item}
                     </li>

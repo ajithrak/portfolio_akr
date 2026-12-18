@@ -37,7 +37,7 @@ const MESSAGE_MAX = 1000;
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const INPUT =
-  'w-full min-h-12 rounded-lg border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-subtle transition-colors hover:border-white/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
+  'w-full min-h-12 rounded-lg border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-subtle transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
 const LABEL = 'mb-2 block text-sm font-medium text-fg';
 
 export const ContactSection: React.FC = () => {
@@ -107,7 +107,7 @@ export const ContactSection: React.FC = () => {
             step.
           </p>
 
-          <p className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-400/25">
+          <p className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-400/25 light:bg-emerald-50 light:text-emerald-800 light:ring-emerald-700/25">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -133,7 +133,7 @@ export const ContactSection: React.FC = () => {
                 <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted group-hover:text-fg" aria-live="polite">
                   {copied ? (
                     <>
-                      <LuCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" /> Copied
+                      <LuCheck className="h-4 w-4 text-emerald-400 light:text-emerald-700" aria-hidden="true" /> Copied
                     </>
                   ) : (
                     <>
@@ -160,7 +160,7 @@ export const ContactSection: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex min-h-12 items-center gap-2.5 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-sky-400/40"
               >
-                <LuLinkedin className="h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                <LuLinkedin className="h-5 w-5 shrink-0 text-sky-400 light:text-sky-700" aria-hidden="true" />
                 <span className="text-sm font-medium text-fg">LinkedIn</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -187,7 +187,7 @@ export const ContactSection: React.FC = () => {
             {status === 'sent' ? (
               <div className="flex flex-col items-center py-12 text-center" role="status">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald-400/10">
-                  <LuCircleCheck className="h-7 w-7 text-emerald-400" aria-hidden="true" />
+                  <LuCircleCheck className="h-7 w-7 text-emerald-400 light:text-emerald-700" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-fg">Message sent</h3>
                 <p className="mt-2 max-w-sm text-sm text-muted">
@@ -252,7 +252,7 @@ export const ContactSection: React.FC = () => {
                           onClick={() => setProjectType(active ? '' : type)}
                           className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 ring-inset transition-colors ${
                             active
-                              ? 'bg-accent text-ink ring-accent'
+                              ? 'bg-accent text-on-accent ring-accent'
                               : 'text-muted ring-line-strong hover:text-fg hover:ring-accent/50'
                           }`}
                         >
@@ -296,16 +296,16 @@ export const ContactSection: React.FC = () => {
                 {status === 'error' && lastParams && (
                   <div
                     role="alert"
-                    className="rounded-lg bg-rose-400/10 p-4 text-sm text-rose-100 ring-1 ring-inset ring-rose-400/25"
+                    className="rounded-lg bg-rose-400/10 p-4 text-sm text-rose-100 ring-1 ring-inset ring-rose-400/25 light:bg-rose-50 light:text-rose-900 light:ring-rose-700/25"
                   >
                     <p className="flex items-start gap-2.5 font-medium">
-                      <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                      <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300 light:text-rose-700" aria-hidden="true" />
                       That didn't send. Please email me instead.
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2 pl-6">
                       <a
                         href={mailtoFor(lastParams)}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-fg px-4 font-semibold text-ink transition-colors hover:bg-white/85"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-fg px-4 font-semibold text-ink transition-colors hover:bg-fg/85"
                       >
                         <LuMail className="h-4 w-4" aria-hidden="true" /> Email me your message
                       </a>
@@ -327,7 +327,7 @@ export const ContactSection: React.FC = () => {
                   type="submit"
                   disabled={sending}
                   aria-busy={sending}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-ink transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sending ? (
                     <>

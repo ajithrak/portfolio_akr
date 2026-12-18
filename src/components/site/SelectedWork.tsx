@@ -42,7 +42,7 @@ export const WorkCard: React.FC<{ study: CaseStudy; index: number; headingLevel?
             {study.proof.map((p) => (
               <li
                 key={p.label}
-                className="rounded-md bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-fg ring-1 ring-inset ring-line"
+                className="rounded-md bg-fg/[0.04] px-2.5 py-1 text-xs font-medium text-fg ring-1 ring-inset ring-line"
               >
                 {p.label}
               </li>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { NAV_LINKS } from '../../data/site';
 import { Wordmark } from './Logo';
 import { ButtonLink } from './Button';
+import { ThemeToggle } from './ThemeToggle';
 
 export const SiteHeader: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -25,7 +26,7 @@ export const SiteHeader: React.FC = () => {
     <header className="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-md supports-[backdrop-filter]:bg-ink/70">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent"
       >
         Skip to content
       </a>
@@ -50,6 +51,10 @@ export const SiteHeader: React.FC = () => {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* On phones the toggle lives in the menu, so the bar fits 375px. */}
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
           <ButtonLink to="/#contact" size="sm">
             Start a project
           </ButtonLink>
@@ -87,6 +92,12 @@ export const SiteHeader: React.FC = () => {
                 </Link>
               </li>
             ))}
+            <li className="mt-2 flex items-center justify-between border-t border-line pt-2">
+              <span className="text-base font-medium text-muted" aria-hidden="true">
+                Dark theme
+              </span>
+              <ThemeToggle />
+            </li>
           </ul>
         </nav>
       )}

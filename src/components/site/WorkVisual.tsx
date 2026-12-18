@@ -46,9 +46,9 @@ const CatalogGraphic: React.FC<{ className: string }> = ({ className }) => {
   return (
     <div className={`${className} p-6 sm:p-8`} aria-hidden="true">
       <div className="flex items-center gap-2">
-        <div className="flex h-8 flex-1 items-center gap-2 rounded-lg bg-white/[0.04] px-3 ring-1 ring-inset ring-line">
+        <div className="flex h-8 flex-1 items-center gap-2 rounded-lg bg-fg/[0.04] px-3 ring-1 ring-inset ring-line">
           <span className="h-3 w-3 rounded-full ring-2 ring-subtle/70" />
-          <span className="h-1.5 w-24 rounded-full bg-white/15" />
+          <span className="h-1.5 w-24 rounded-full bg-fg/15" />
         </div>
         <span className="flex h-8 items-center gap-1.5 rounded-lg bg-accent/15 px-3 text-accent ring-1 ring-inset ring-accent/30">
           <BoltMark className="h-3.5 w-3.5" />
@@ -60,7 +60,7 @@ const CatalogGraphic: React.FC<{ className: string }> = ({ className }) => {
           <span
             key={i}
             className={`aspect-square rounded-md ${
-              lit.has(i) ? 'bg-accent/70 shadow-[0_0_18px_-2px_rgb(124_111_247/0.7)]' : 'bg-white/[0.05] ring-1 ring-inset ring-line'
+              lit.has(i) ? 'bg-accent/70 shadow-[0_0_18px_-2px_rgb(124_111_247/0.7)]' : 'bg-fg/[0.05] ring-1 ring-inset ring-line'
             }`}
           />
         ))}

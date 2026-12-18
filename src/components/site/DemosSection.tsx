@@ -8,7 +8,7 @@ const featured = FEATURED_DEMO_SLUGS.map((slug) => TEMPLATES_DATA.find((t) => t.
 const more = TEMPLATES_DATA.filter((t) => !(FEATURED_DEMO_SLUGS as readonly string[]).includes(t.slug));
 
 export const DemoLabel: React.FC = () => (
-  <span className="inline-flex self-start items-center rounded-full bg-amber-300/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25">
+  <span className="inline-flex self-start items-center rounded-full bg-amber-300/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25 light:bg-amber-100 light:text-amber-900 light:ring-amber-700/25">
     Demo project, not client work
   </span>
 );
