@@ -18,7 +18,7 @@ export const HeroSection: React.FC = () => (
       className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_20%,black,transparent)]"
       style={{
         backgroundImage:
-          'linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px)',
+          'linear-gradient(to right, color-mix(in srgb, var(--color-fg) 4.5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-fg) 4.5%, transparent) 1px, transparent 1px)',
         backgroundSize: '56px 56px',
       }}
     />

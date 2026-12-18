@@ -4,10 +4,11 @@ import { Link, type LinkProps } from 'react-router-dom';
 type Variant = 'primary' | 'secondary';
 type Size = 'sm' | 'md';
 
-// Primary uses ink text on the accent: 4.9:1 contrast (white on #7C6FF7 would be 3.8:1 and fail AA).
+// Primary text uses --color-on-accent: ink on the dark accent (4.9:1; white would be 3.8:1 and fail AA),
+// white on the darker light-theme accent (5.8:1).
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-accent text-ink hover:bg-accent-soft',
-  secondary: 'border border-line-strong text-fg hover:border-accent/60 hover:bg-white/[0.03]',
+  primary: 'bg-accent text-on-accent hover:bg-accent-soft',
+  secondary: 'border border-line-strong text-fg hover:border-accent/60 hover:bg-fg/[0.03]',
 };
 
 const SIZES: Record<Size, string> = {

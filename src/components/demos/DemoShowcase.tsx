@@ -52,7 +52,7 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({
           <span aria-hidden="true">←</span> {backLabel}
         </Link>
 
-        <p className="mb-4 flex w-fit items-center gap-2 rounded-full bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25">
+        <p className="mb-4 flex w-fit items-center gap-2 rounded-full bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25 light:bg-amber-100 light:text-amber-900 light:ring-amber-700/25">
           {eyebrow}
         </p>
         <h1 className="text-3xl sm:text-4xl font-semibold text-fg tracking-[-0.025em] mb-3">
