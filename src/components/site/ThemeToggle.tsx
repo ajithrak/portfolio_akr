@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { chooseTheme, currentTheme, storedTheme, systemTheme, applyTheme, type Theme } from '../../lib/theme';
+import { THEME_EVENT, applyTheme, chooseTheme, currentTheme, storedTheme, systemTheme, type Theme } from '../../lib/theme';
 
 /**
  * Switches the site between light and dark. Until the visitor picks one, the site
@@ -12,22 +12,24 @@ export const ThemeToggle: React.FC = () => {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    setTheme(currentTheme());
+    const sync = () => setTheme(currentTheme());
+    sync();
+    // Another toggle (header or mobile menu) or a system change may switch the theme.
+    window.addEventListener(THEME_EVENT, sync);
     const media = window.matchMedia('(prefers-color-scheme: light)');
     const onSystemChange = () => {
-      if (storedTheme()) return;
-      const next = systemTheme();
-      applyTheme(next);
-      setTheme(next);
+      if (!storedTheme()) applyTheme(systemTheme());
     };
     media.addEventListener('change', onSystemChange);
-    return () => media.removeEventListener('change', onSystemChange);
+    return () => {
+      window.removeEventListener(THEME_EVENT, sync);
+      media.removeEventListener('change', onSystemChange);
+    };
   }, []);
 
   const toggle = () => {
     const next: Theme = currentTheme() === 'light' ? 'dark' : 'light';
     chooseTheme(next);
-    setTheme(next);
   };
 
   return (

@@ -51,7 +51,10 @@ export const SiteHeader: React.FC = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          {/* On phones the toggle lives in the menu, so the bar fits 375px. */}
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
           <ButtonLink to="/#contact" size="sm">
             Start a project
           </ButtonLink>
@@ -89,6 +92,12 @@ export const SiteHeader: React.FC = () => {
                 </Link>
               </li>
             ))}
+            <li className="mt-2 flex items-center justify-between border-t border-line pt-2">
+              <span className="text-base font-medium text-muted" aria-hidden="true">
+                Dark theme
+              </span>
+              <ThemeToggle />
+            </li>
           </ul>
         </nav>
       )}

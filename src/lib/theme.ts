@@ -4,6 +4,9 @@
 export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
+/** Fired on window whenever the theme changes, so every toggle stays in step. */
+export const THEME_EVENT = 'themechange';
+
 const THEME_COLOR: Record<Theme, string> = { dark: '#12111A', light: '#FAFAFC' };
 
 export const currentTheme = (): Theme =>
@@ -24,6 +27,7 @@ export const storedTheme = (): Theme | null => {
 export const applyTheme = (theme: Theme) => {
   document.documentElement.setAttribute('data-theme', theme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+  window.dispatchEvent(new Event(THEME_EVENT));
 };
 
 /** Apply a theme the visitor picked, and remember it. */
