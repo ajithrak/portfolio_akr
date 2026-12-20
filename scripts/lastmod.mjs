@@ -112,6 +112,8 @@ const fileDate = (path) => {
 const regionDate = (r) => {
   const working = readFileSync(join(root, SITE_TS), 'utf8');
   const committed = git('show', `HEAD:${SITE_TS}`);
+  // A region that isn't committed yet (e.g. a new case study) counts as changed now.
+  if (!committed.split(/\r?\n/).some((l) => new RegExp(r.start).test(l))) return now();
   if (extract(working, r) !== extract(committed, r)) return now();
   return git('log', '-1', '--no-merges', '-s', '--format=%cI', '-L', `/${r.start}/,/${r.end}/:${SITE_TS}`);
 };

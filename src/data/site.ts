@@ -203,6 +203,30 @@ export const CASE_STUDIES: CaseStudy[] = [
     featured: true,
   },
   {
+    slug: 'trawelmart',
+    title: 'Trawelmart',
+    kind: 'Travel and tourism',
+    platforms: 'Web',
+    summary:
+      'The complete website for Trawelmart, a Bengaluru tour company: package search, itineraries, comparison, offers and careers, in Next.js.',
+    problem:
+      'Trawelmart sells tour packages to destinations around the world. Travellers needed to find the right trip among many packages, by destination, purpose and season, and compare options before they enquire.',
+    role:
+      'Senior frontend developer at CareMe Health, Oct 2024 to Apr 2025. I built the Trawelmart website end to end.',
+    built: [
+      'The complete, working website in Next.js, from the homepage to every package page.',
+      'A search page with multiple filters to narrow down tour packages.',
+      'Detailed itinerary pages for each package.',
+      'Side-by-side comparison of tour packages.',
+      'An offers page for current deals and a careers page for hiring.',
+      'Responsive layouts with Tailwind CSS.',
+    ],
+    stack: [{ label: 'Stack', items: ['Next.js', 'React', 'Tailwind CSS'] }],
+    outcome: 'The site is live at trawelmart.com.',
+    links: [{ label: 'Visit trawelmart.com', href: 'https://trawelmart.com/' }],
+    featured: true,
+  },
+  {
     slug: 'auto-parts-marketplace',
     title: 'Automotive parts marketplace',
     kind: 'E-commerce',
