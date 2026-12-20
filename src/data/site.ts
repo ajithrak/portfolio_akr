@@ -212,7 +212,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       'Trawelmart sells tour packages to destinations around the world. Travellers needed to find the right trip among many packages, by destination, purpose and season, and compare options before they enquire.',
     role:
-      'Senior frontend developer at CareMe Health, Oct 2024 to Apr 2025. I built the Trawelmart website end to end.',
+      'Senior frontend developer at CareMe Health, Oct 2024 to Mar 2025. I built the Trawelmart website end to end.',
     built: [
       'The complete, working website in Next.js, from the homepage to every package page.',
       'A search page with multiple filters to narrow down tour packages.',
