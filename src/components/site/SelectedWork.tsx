@@ -84,7 +84,10 @@ export const SelectedWork: React.FC = () => (
         </Link>
       </Reveal>
 
-      <ol className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Three across for 3 or 6 studies; two across otherwise, so no card sits alone on a row. */}
+      <ol
+        className={`mt-6 grid gap-x-10 sm:grid-cols-2 ${FEATURED_WORK.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}
+      >
         {FEATURED_WORK.map((study, i) => (
           <Reveal as="li" key={study.slug} delay={i * 0.05}>
             <WorkCard study={study} index={i} />
