@@ -12,7 +12,7 @@ export const EcommerceProducts: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="text-xl font-bold text-slate-900">Products</h1>
+        <h2 className="text-xl font-bold text-slate-900">Products</h2>
         <div className="flex gap-1.5 bg-white border border-slate-200 rounded-lg p-1">
           {FILTERS.map((f) => (
             <button

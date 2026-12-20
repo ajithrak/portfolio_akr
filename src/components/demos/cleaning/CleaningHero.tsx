@@ -9,9 +9,9 @@ export const CleaningHero: React.FC = () => {
             <span className="text-[11px] font-bold tracking-widest text-sky-600 uppercase bg-sky-100/60 px-3 py-1 rounded-full">
               Professional Cleaning Services You Can Count On
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
               Reliable Cleaning Services You Can Trust.
-            </h1>
+            </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">
               PureShine delivers spotless results with every visit — whether it's your home, office, or commercial space. Quick, affordable, and handled with care.
             </p>

@@ -1,0 +1,21 @@
+{
+  "name": "frontend.layer",
+  "short_name": "frontend.layer",
+  "description": "Web and mobile apps, designed and built by one senior engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12111a",
+  "theme_color": "#12111a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

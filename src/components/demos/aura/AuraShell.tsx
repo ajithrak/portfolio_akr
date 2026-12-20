@@ -54,7 +54,7 @@ export const AuraShell: React.FC<AuraShellProps> = ({ active, onNavigate, childr
         </nav>
       )}
 
-      <aside className="hidden md:flex w-64 shrink-0 bg-slate-900 border-r border-slate-800 flex-col justify-between">
+      <div className="hidden md:flex w-64 shrink-0 bg-slate-900 border-r border-slate-800 flex-col justify-between">
         <div>
           <div className="flex items-center gap-2.5 px-6 py-6 border-b border-slate-800/80">
             <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold">
@@ -97,9 +97,9 @@ export const AuraShell: React.FC<AuraShellProps> = ({ active, onNavigate, childr
             <p className="text-[10px] text-slate-400 truncate">s.chen@auravault.io</p>
           </div>
         </div>
-      </aside>
+      </div>
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">{children}</main>
+      <div className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">{children}</div>
     </div>
   );
 };

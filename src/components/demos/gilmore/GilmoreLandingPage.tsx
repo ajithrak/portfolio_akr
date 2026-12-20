@@ -17,7 +17,7 @@ export const GilmoreLandingPage: React.FC = () => {
   return (
     <div className="min-h-[720px] flex flex-col font-sans bg-white selection:bg-purple-700 selection:text-white">
       <GilmoreHeader />
-      <main className="flex-1">
+      <div className="flex-1">
         <GilmoreHero />
         <GilmoreAbout />
         <GilmoreServices />
@@ -29,7 +29,7 @@ export const GilmoreLandingPage: React.FC = () => {
         <GilmoreQuoteForm />
         <GilmoreBlog />
         <GilmoreContactMap />
-      </main>
+      </div>
       <GilmoreFooter />
     </div>
   );

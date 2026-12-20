@@ -15,7 +15,7 @@ export const EdtechProfile: React.FC = () => (
         SK
       </span>
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Sam Kim</h1>
+        <h2 className="text-xl font-bold text-slate-900">Sam Kim</h2>
         <p className="text-sm text-slate-500">Learning since Jan 2024</p>
       </div>
     </div>

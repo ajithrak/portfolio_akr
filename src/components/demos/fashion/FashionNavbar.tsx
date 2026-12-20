@@ -5,7 +5,7 @@ export const FashionNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#1e231e]/95 backdrop-blur-md text-white border-b border-neutral-800">
+    <div className="sticky top-0 z-50 bg-[#1e231e]/95 backdrop-blur-md text-white border-b border-neutral-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#new" className="font-serif text-xl tracking-wider text-neutral-100 font-medium">
           impeccify.com
@@ -54,6 +54,6 @@ export const FashionNavbar: React.FC = () => {
           <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-neutral-300">Contact</a>
         </div>
       )}
-    </header>
+    </div>
   );
 };

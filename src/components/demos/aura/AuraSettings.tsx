@@ -31,7 +31,7 @@ export const AuraSettings: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white tracking-tight">System & Account Settings</h1>
+        <h2 className="text-xl font-bold text-white tracking-tight">System & Account Settings</h2>
         <p className="text-xs text-slate-400 mt-1">Configure compliance disclosures, linked institutions, and event webhooks</p>
       </div>
 

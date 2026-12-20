@@ -14,7 +14,7 @@ export const HealthcareDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Hi Jordan, welcome back</h1>
+        <h2 className="text-xl font-bold text-slate-900">Hi Jordan, welcome back</h2>
         <p className="text-sm text-slate-500">Here's an overview of your care journey.</p>
       </div>
 

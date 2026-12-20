@@ -5,7 +5,7 @@ export const GilmoreHeader: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="w-full">
+    <div className="w-full">
       <div className="bg-[#483d78] text-white/85 text-xs py-2 px-4 sm:px-8 border-b border-white/10 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center space-x-6">
@@ -88,6 +88,6 @@ export const GilmoreHeader: React.FC = () => {
           </div>
         )}
       </nav>
-    </header>
+    </div>
   );
 };

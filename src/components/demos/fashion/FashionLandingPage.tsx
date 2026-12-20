@@ -14,7 +14,7 @@ export const FashionLandingPage: React.FC = () => {
   return (
     <div className="min-h-[720px] flex flex-col font-sans bg-white text-neutral-900 selection:bg-neutral-800 selection:text-white">
       <FashionNavbar />
-      <main className="flex-1">
+      <div className="flex-1">
         <FashionHero />
         <FashionValueStrip />
         <FashionStory />
@@ -23,7 +23,7 @@ export const FashionLandingPage: React.FC = () => {
         <FashionBestSellers />
         <FashionNewsletter />
         <FashionFAQ />
-      </main>
+      </div>
       <FashionFooter />
     </div>
   );

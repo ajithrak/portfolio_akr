@@ -36,6 +36,21 @@ export const PAGES: PageMeta[] = [
     description: `Senior frontend engineer, ${SITE.experience}. Fintech, healthcare, government and e-commerce work in React, Next.js and React Native.`,
   },
   {
+    path: '/privacy',
+    title: 'Privacy Policy | frontend.layer',
+    description: 'How frontend.layer handles contact form inquiries, theme preferences, third-party processors, and your data privacy rights.',
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Use | frontend.layer',
+    description: 'Terms covering website use, fictional demo templates, freelance project agreements, intellectual property, and governing law.',
+  },
+  {
+    path: '/cookies',
+    title: 'Cookie Policy | frontend.layer',
+    description: 'frontend.layer sets no first-party or tracking cookies. Details on theme localStorage and optional demo embeds.',
+  },
+  {
     path: '/404',
     title: 'Page not found | frontend.layer',
     description: "This page doesn't exist. Head back to frontend.layer to see my services and work.",
@@ -76,5 +91,34 @@ export const metaFor = (pathname: string): PageMeta => {
     PAGES.find((p) => p.path === '/404')!
   );
 };
+
+export interface SocialImage {
+  file: string;
+  alt: string;
+}
+
+export const DEFAULT_SOCIAL_IMAGE: SocialImage = {
+  file: 'og-image.png',
+  alt: 'frontend.layer: web and mobile apps, designed and built by one senior engineer.',
+};
+
+/**
+ * Pages with their own social preview image; every other page uses og-image.png.
+ * Case study images (og-<slug>.png) come from scripts/og-case-studies.mjs.
+ */
+export const SOCIAL_IMAGES: Record<string, SocialImage> = {
+  '/work': {
+    file: 'og-work.png',
+    alt: 'frontend.layer case studies: healthtech, e-commerce and enterprise fintech.',
+  },
+  ...Object.fromEntries(
+    CASE_STUDIES.map((study) => [
+      `/work/${study.slug}`,
+      { file: `og-${study.slug}.png`, alt: `${study.title} case study (${study.kind}; ${study.platforms})` },
+    ]),
+  ),
+};
+
+export const socialImageFor = (path: string): SocialImage => SOCIAL_IMAGES[path] ?? DEFAULT_SOCIAL_IMAGE;
 
 export const absoluteUrl = (path: string) => `${SITE.url}${path === '/' ? '/' : path}`;

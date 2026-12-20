@@ -2,7 +2,7 @@ import React from 'react';
 
 export const CareerFooter: React.FC = () => {
   return (
-    <footer id="contact" className="bg-[#f0f0ef] text-neutral-900 pt-20 pb-12 border-t border-neutral-200">
+    <div id="contact" className="bg-[#f0f0ef] text-neutral-900 pt-20 pb-12 border-t border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
         <div className="space-y-2">
@@ -45,6 +45,6 @@ export const CareerFooter: React.FC = () => {
         </div>
 
       </div>
-    </footer>
+    </div>
   );
 };

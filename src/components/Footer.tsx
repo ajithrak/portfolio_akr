@@ -18,18 +18,16 @@ export const Footer: React.FC = () => (
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
-          <nav aria-label="Footer">
-            <ul>
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link to={link.href} className={LINK}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
+          <ul>
+            {NAV_LINKS.map((link) => (
+              <li key={link.label}>
+                <Link to={link.href} className={LINK}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <ul>
             <li>
               <Link to="/work" className={LINK}>
@@ -64,10 +62,23 @@ export const Footer: React.FC = () => (
               </a>
             </li>
           </ul>
-        </div>
+        </nav>
       </div>
 
-      <p className="mt-10 border-t border-line pt-6 text-sm text-subtle">© 2026 frontend.layer</p>
+      <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 frontend.layer · {SITE.location}</p>
+        <nav aria-label="Legal" className="flex flex-wrap gap-x-6">
+          <Link to="/privacy" className="inline-flex min-h-11 items-center transition-colors hover:text-fg sm:min-h-0">
+            Privacy
+          </Link>
+          <Link to="/terms" className="inline-flex min-h-11 items-center transition-colors hover:text-fg sm:min-h-0">
+            Terms
+          </Link>
+          <Link to="/cookies" className="inline-flex min-h-11 items-center transition-colors hover:text-fg sm:min-h-0">
+            Cookies
+          </Link>
+        </nav>
+      </div>
     </div>
   </footer>
 );

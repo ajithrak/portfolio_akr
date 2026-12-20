@@ -8,7 +8,7 @@ export const HealthcareSettings: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <h1 className="text-xl font-bold text-slate-900">Settings</h1>
+      <h2 className="text-xl font-bold text-slate-900">Settings</h2>
 
       <HealthcareCard>
         <h2 className="text-sm font-semibold text-slate-900 mb-4">Notifications</h2>

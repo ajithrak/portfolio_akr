@@ -12,9 +12,9 @@ export const CareerHero: React.FC = () => {
               Career coaching
             </span>
 
-            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+            <h2 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.1]">
               Unlock the Career You Deserve
-            </h1>
+            </h2>
 
             <p className="text-base sm:text-lg text-neutral-300 max-w-xl font-normal leading-relaxed">
               Struggling to land your dream job or switch careers? I help professionals like you craft winning resumes, ace interviews, and build career confidence.
@@ -55,7 +55,7 @@ export const CareerHero: React.FC = () => {
               </div>
 
               <div className="absolute top-8 -right-4 sm:-right-6 bg-neutral-900/90 backdrop-blur-md border border-neutral-700 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3">
-                <div className="flex -space-x-2">
+                <div className="flex -space-x-2" aria-hidden="true">
                   <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="" />
                   <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" alt="" />
                   <img className="inline-block h-7 w-7 rounded-full ring-2 ring-neutral-900 object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="" />

@@ -10,7 +10,7 @@ interface EcommerceShellProps {
 
 export const EcommerceShell: React.FC<EcommerceShellProps> = ({ active, onNavigate, children }) => (
   <div className="min-h-[720px] flex bg-slate-50 text-slate-800">
-    <aside className="w-56 shrink-0 border-r border-slate-200 bg-white p-4 hidden sm:flex sm:flex-col">
+    <div className="w-56 shrink-0 border-r border-slate-200 bg-white p-4 hidden sm:flex sm:flex-col">
       <div className="flex items-center gap-2 mb-8 px-2">
         <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center font-bold text-white text-sm">
           U
@@ -35,10 +35,10 @@ export const EcommerceShell: React.FC<EcommerceShellProps> = ({ active, onNaviga
           );
         })}
       </nav>
-    </aside>
+    </div>
 
     <div className="flex-1 flex flex-col min-w-0">
-      <header className="h-14 shrink-0 border-b border-slate-200 bg-white flex items-center justify-between px-4 sm:px-6">
+      <div className="h-14 shrink-0 border-b border-slate-200 bg-white flex items-center justify-between px-4 sm:px-6">
         <div className="hidden sm:flex items-center gap-2 text-slate-400 text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 w-64">
           <FiSearch size={14} />
           <span>Search products, orders...</span>
@@ -49,8 +49,8 @@ export const EcommerceShell: React.FC<EcommerceShellProps> = ({ active, onNaviga
             MR
           </span>
         </div>
-      </header>
-      <main className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</main>
+      </div>
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</div>
     </div>
   </div>
 );

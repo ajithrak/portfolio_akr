@@ -8,7 +8,7 @@ export const FintechSettings: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <h1 className="text-xl font-bold text-white">Settings</h1>
+      <h2 className="text-xl font-bold text-white">Settings</h2>
 
       <FintechCard>
         <h2 className="text-sm font-semibold text-white mb-4">Notifications</h2>

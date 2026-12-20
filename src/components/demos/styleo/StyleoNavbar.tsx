@@ -5,7 +5,7 @@ export const StyleoNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="w-full sticky top-0 z-50 bg-[#161616] text-white">
+    <div className="w-full sticky top-0 z-50 bg-[#161616] text-white">
       <div className="bg-[#a895de] text-slate-900 text-xs py-2 px-4 text-center font-medium tracking-tight">
         <a href="#new-arrivals" className="inline-flex items-center gap-1 hover:underline">
           Free Shipping on Orders Over $150 →
@@ -70,6 +70,6 @@ export const StyleoNavbar: React.FC = () => {
           </a>
         </div>
       )}
-    </header>
+    </div>
   );
 };

@@ -10,7 +10,7 @@ interface HealthcareShellProps {
 
 export const HealthcareShell: React.FC<HealthcareShellProps> = ({ active, onNavigate, children }) => (
   <div className="min-h-[720px] bg-slate-50 text-slate-800">
-    <header className="border-b border-slate-200 bg-white">
+    <div className="border-b border-slate-200 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 shrink-0">
           <div className="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center font-bold text-white text-sm">
@@ -43,7 +43,7 @@ export const HealthcareShell: React.FC<HealthcareShellProps> = ({ active, onNavi
           </span>
         </div>
       </div>
-    </header>
-    <main className="max-w-5xl mx-auto p-4 sm:p-6">{children}</main>
+    </div>
+    <div className="max-w-5xl mx-auto p-4 sm:p-6">{children}</div>
   </div>
 );

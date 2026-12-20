@@ -2,7 +2,7 @@ import React from 'react';
 
 export const CleaningFooter: React.FC = () => {
   return (
-    <footer id="contact" className="bg-[#0d47a1] text-white pt-20 pb-10">
+    <div id="contact" className="bg-[#0d47a1] text-white pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="flex flex-col md:flex-row justify-between items-center pb-12 border-b border-white/10 gap-6">
           <div>
@@ -57,6 +57,6 @@ export const CleaningFooter: React.FC = () => {
           © 2026 PureShine Cleaning. All rights reserved.
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

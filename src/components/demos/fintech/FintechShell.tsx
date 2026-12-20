@@ -10,7 +10,7 @@ interface FintechShellProps {
 
 export const FintechShell: React.FC<FintechShellProps> = ({ active, onNavigate, children }) => (
   <div className="min-h-[720px] flex bg-slate-950 text-slate-200">
-    <aside className="w-56 shrink-0 border-r border-slate-800 p-4 hidden sm:flex sm:flex-col">
+    <div className="w-56 shrink-0 border-r border-slate-800 p-4 hidden sm:flex sm:flex-col">
       <div className="flex items-center gap-2 mb-8 px-2">
         <div className="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center font-bold text-slate-950 text-sm">
           N
@@ -35,10 +35,10 @@ export const FintechShell: React.FC<FintechShellProps> = ({ active, onNavigate, 
           );
         })}
       </nav>
-    </aside>
+    </div>
 
     <div className="flex-1 flex flex-col min-w-0">
-      <header className="h-14 shrink-0 border-b border-slate-800 flex items-center justify-between px-4 sm:px-6">
+      <div className="h-14 shrink-0 border-b border-slate-800 flex items-center justify-between px-4 sm:px-6">
         <div className="hidden sm:flex items-center gap-2 text-slate-500 text-sm bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 w-64">
           <FiSearch size={14} />
           <span>Search transactions...</span>
@@ -49,8 +49,8 @@ export const FintechShell: React.FC<FintechShellProps> = ({ active, onNavigate, 
             AM
           </span>
         </div>
-      </header>
-      <main className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</main>
+      </div>
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</div>
     </div>
   </div>
 );

@@ -12,7 +12,19 @@ const rise = (delay: number) => ({ '--rise-delay': `${delay}s` }) as React.CSSPr
 
 export const HeroSection: React.FC = () => (
   <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-    {/* Faint engineering grid with a soft accent glow, masked so it fades out at the edges. */}
+    {/* Subtle abstract generated accent image, loaded eagerly for crisp LCP behind the grid. */}
+    <img
+      src="/images/hero/hero-accent.webp"
+      alt=""
+      width={1344}
+      height={756}
+      loading="eager"
+      fetchPriority="high"
+      decoding="async"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-left-top opacity-90 light:opacity-20 light:invert light:hue-rotate-180"
+    />
+    {/* Faint engineering grid masked so it fades out at the edges. */}
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_20%,black,transparent)]"
@@ -21,10 +33,6 @@ export const HeroSection: React.FC = () => (
           'linear-gradient(to right, color-mix(in srgb, var(--color-fg) 4.5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-fg) 4.5%, transparent) 1px, transparent 1px)',
         backgroundSize: '56px 56px',
       }}
-    />
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -top-40 left-[-10%] -z-10 h-[480px] w-[640px] rounded-full bg-accent/20 blur-[140px]"
     />
 
     <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-12 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16 xl:pt-20">

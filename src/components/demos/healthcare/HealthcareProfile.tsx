@@ -13,7 +13,7 @@ export const HealthcareProfile: React.FC = () => {
           JD
         </span>
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Jordan Davis</h1>
+          <h2 className="text-xl font-bold text-slate-900">Jordan Davis</h2>
           <p className="text-sm text-slate-500">Patient since Sep 2022</p>
         </div>
       </div>

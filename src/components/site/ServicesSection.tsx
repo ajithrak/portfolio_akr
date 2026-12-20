@@ -1,9 +1,13 @@
 import React from 'react';
-import { FiMonitor, FiSmartphone, FiFigma, FiZap } from 'react-icons/fi';
 import { SERVICES } from '../../data/site';
 import { Reveal, SectionLabel } from './Reveal';
 
-const ICONS = [FiMonitor, FiSmartphone, FiFigma, FiZap];
+const SERVICE_SVGS = [
+  '/images/services/web-apps.svg',
+  '/images/services/mobile-apps.svg',
+  '/images/services/figma-to-code.svg',
+  '/images/services/performance-fixes.svg',
+];
 
 export const ServicesSection: React.FC = () => (
   <section id="services" aria-labelledby="services-title" className="border-t border-line">
@@ -23,19 +27,26 @@ export const ServicesSection: React.FC = () => (
       {/* The grid cells keep a solid background; only their content fades in, so the
           hairline grid never shows as empty grey blocks. */}
       <ul className="grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:col-span-8">
-        {SERVICES.map((service, i) => {
-          const Icon = ICONS[i];
-          return (
-            <li key={service.title} className="bg-ink">
-              <Reveal delay={i * 0.05} className="flex h-full flex-col p-6 sm:p-8">
-                <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
-                <h3 className="mt-8 text-xl font-semibold tracking-tight text-fg">{service.title}</h3>
-                <p className="mt-2 flex-1 leading-relaxed text-muted">{service.description}</p>
-                <p className="mt-6 font-mono text-xs text-subtle">{service.tags.join(' / ')}</p>
-              </Reveal>
-            </li>
-          );
-        })}
+        {SERVICES.map((service, i) => (
+          <li key={service.title} className="bg-ink">
+            <Reveal delay={i * 0.05} className="flex h-full flex-col p-6 sm:p-8">
+              <div className="grid h-14 w-14 place-items-center rounded-xl bg-accent/[0.06] ring-1 ring-inset ring-accent/20">
+                <img
+                  src={SERVICE_SVGS[i]}
+                  alt=""
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-10 w-10"
+                />
+              </div>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight text-fg">{service.title}</h3>
+              <p className="mt-2 flex-1 leading-relaxed text-muted">{service.description}</p>
+              <p className="mt-6 font-mono text-xs text-subtle">{service.tags.join(' / ')}</p>
+            </Reveal>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

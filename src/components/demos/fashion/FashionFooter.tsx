@@ -2,7 +2,7 @@ import React from 'react';
 
 export const FashionFooter: React.FC = () => {
   return (
-    <footer id="contact" className="bg-[#1e231e] text-neutral-400 py-16 text-xs">
+    <div id="contact" className="bg-[#1e231e] text-neutral-400 py-16 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
 
@@ -61,6 +61,6 @@ export const FashionFooter: React.FC = () => {
           </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

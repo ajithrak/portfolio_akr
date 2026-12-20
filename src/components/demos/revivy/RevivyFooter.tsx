@@ -3,7 +3,7 @@ import { LuInstagram, LuFacebook, LuTwitter } from 'react-icons/lu';
 
 export const RevivyFooter: React.FC = () => {
   return (
-    <footer className="bg-[#ede7f6]/60 text-slate-700 py-16 text-xs">
+    <div className="bg-[#ede7f6]/60 text-slate-700 py-16 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
 
@@ -57,6 +57,6 @@ export const RevivyFooter: React.FC = () => {
           © 2026 Revivy Skincare. All rights reserved.
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

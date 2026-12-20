@@ -21,7 +21,7 @@ export const AuraProfile: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold text-white">{profile.fullName}</h1>
+              <h2 className="text-xl font-bold text-white">{profile.fullName}</h2>
               <span className="bg-emerald-950/60 border border-emerald-800/60 text-emerald-400 text-[10px] font-mono px-2 py-0.5 rounded-full flex items-center gap-1">
                 <svg className="w-3 h-3 fill-current" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />

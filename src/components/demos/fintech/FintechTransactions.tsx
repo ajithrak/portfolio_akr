@@ -17,7 +17,7 @@ export const FintechTransactions: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="text-xl font-bold text-white">Transactions</h1>
+        <h2 className="text-xl font-bold text-white">Transactions</h2>
         <div className="flex gap-1.5 bg-slate-900 border border-slate-800 rounded-lg p-1">
           {FILTERS.map((f) => (
             <button

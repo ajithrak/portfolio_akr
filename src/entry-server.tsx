@@ -5,7 +5,7 @@ import { prerender } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import { AppShell } from './App';
 
-export { PAGES, DEMO_PAGES, absoluteUrl } from './data/seo';
+export { PAGES, DEMO_PAGES, SOCIAL_IMAGES, socialImageFor, absoluteUrl } from './data/seo';
 export { LEGACY_REDIRECTS } from './data/redirects';
 export { SITE, SERVICES, CASE_STUDIES } from './data/site';
 

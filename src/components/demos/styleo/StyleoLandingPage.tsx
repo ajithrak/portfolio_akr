@@ -13,7 +13,7 @@ export const StyleoLandingPage: React.FC = () => {
   return (
     <div className="min-h-[720px] flex flex-col font-sans bg-white text-slate-900 selection:bg-[#a895de] selection:text-slate-950">
       <StyleoNavbar />
-      <main className="flex-1">
+      <div className="flex-1">
         <StyleoHero />
         <StyleoPerksBar />
         <StyleoFeaturedCollection />
@@ -21,7 +21,7 @@ export const StyleoLandingPage: React.FC = () => {
         <StyleoPromoBanner />
         <StyleoBestSellers />
         <StyleoNewsletter />
-      </main>
+      </div>
       <StyleoFooter />
     </div>
   );

@@ -1,70 +1,75 @@
 import React from 'react';
 import type { CaseStudy } from '../../data/site';
-import { BoltMark } from './Logo';
 
 /**
- * Visual for a case study. Rules: real screenshots only (supplied by Ajith),
- * never generated app screens. The parts marketplace gets an abstract graphic
- * by design. Anything else renders nothing, and callers use a compact layout.
+ * Dual-phone mockup frame for real mobile case-study screenshots.
+ * NDA/web-only projects (no screenshots and no placeholder) render nothing.
  */
-export const WorkVisual: React.FC<{ study: CaseStudy; className?: string; priority?: boolean }> = ({
-  study,
-  className = '',
-  priority = false,
-}) => {
+export const WorkVisual: React.FC<{
+  study: CaseStudy;
+  className?: string;
+  priority?: boolean;
+}> = ({ study, className = '', priority = false }) => {
   const frame = `relative overflow-hidden rounded-2xl bg-ink-high ring-1 ring-inset ring-line ${className}`;
 
   if (study.screenshots?.length) {
     return (
-      <div className={`${frame} flex items-end justify-center gap-4 px-6 pt-8`}>
+      <div className={`${frame} flex items-start justify-center gap-3 px-4 pt-5 sm:gap-4 sm:px-6 sm:pt-6`}>
         {study.screenshots.slice(0, 2).map((shot, i) => (
-          <img
+          <div
             key={shot.src}
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            loading={priority && i === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            className="w-[42%] max-w-[220px] rounded-t-[1.25rem] ring-1 ring-line-strong"
-          />
+            className="w-[42%] max-w-[190px] overflow-hidden rounded-t-[1.25rem] border-[4px] border-b-0 border-zinc-800 bg-zinc-950 shadow-2xl light:border-zinc-700"
+          >
+            <div className="flex h-3 items-center justify-center bg-zinc-900" aria-hidden="true">
+              <span className="h-1 w-8 rounded-full bg-zinc-700" />
+            </div>
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              loading={priority && i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="block w-full aspect-[9/19] object-cover object-top"
+            />
+          </div>
         ))}
       </div>
     );
   }
 
-  if (study.visual === 'catalog') return <CatalogGraphic className={frame} />;
-
-  return null;
-};
-
-/** Abstract "catalog + filter" graphic: a grid of parts with a filtered subset highlighted. */
-const CatalogGraphic: React.FC<{ className: string }> = ({ className }) => {
-  const cols = 9;
-  const rows = 5;
-  const lit = new Set([3, 11, 12, 20, 21, 22, 30, 39]);
-  return (
-    <div className={`${className} p-6 sm:p-8`} aria-hidden="true">
-      <div className="flex items-center gap-2">
-        <div className="flex h-8 flex-1 items-center gap-2 rounded-lg bg-fg/[0.04] px-3 ring-1 ring-inset ring-line">
-          <span className="h-3 w-3 rounded-full ring-2 ring-subtle/70" />
-          <span className="h-1.5 w-24 rounded-full bg-fg/15" />
-        </div>
-        <span className="flex h-8 items-center gap-1.5 rounded-lg bg-accent/15 px-3 text-accent ring-1 ring-inset ring-accent/30">
-          <BoltMark className="h-3.5 w-3.5" />
-          <span className="h-1.5 w-8 rounded-full bg-accent/60" />
-        </span>
-      </div>
-      <div className="mt-5 grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
-        {Array.from({ length: cols * rows }, (_, i) => (
-          <span
+  // TODO: Drop real CareMe Health screenshots into /public/images/work/careme/
+  // and replace `placeholder: 'phone'` in src/data/site.ts with `screenshots`.
+  if (study.placeholder === 'phone') {
+    return (
+      <div
+        className={`${frame} flex items-start justify-center gap-3 px-4 pt-5 sm:gap-4 sm:px-6 sm:pt-6`}
+        aria-hidden="true"
+      >
+        {[0, 1].map((i) => (
+          <div
             key={i}
-            className={`aspect-square rounded-md ${
-              lit.has(i) ? 'bg-accent/70 shadow-[0_0_18px_-2px_rgb(124_111_247/0.7)]' : 'bg-fg/[0.05] ring-1 ring-inset ring-line'
-            }`}
-          />
+            className="w-[42%] max-w-[190px] overflow-hidden rounded-t-[1.25rem] border border-b-0 border-dashed border-line-strong bg-ink-raised/80"
+          >
+            <div className="flex h-3 items-center justify-center border-b border-line">
+              <span className="h-1 w-8 rounded-full bg-fg/10" />
+            </div>
+            <div className="flex aspect-[9/19] flex-col gap-2.5 p-3">
+              <span className="h-2.5 w-2/3 rounded bg-fg/10" />
+              <span className="h-14 rounded-lg bg-accent/10 ring-1 ring-inset ring-accent/20" />
+              <span className="h-2 w-full rounded bg-fg/10" />
+              <span className="h-2 w-4/5 rounded bg-fg/10" />
+              <div className="mt-auto grid grid-cols-3 gap-1.5">
+                <span className="h-2 rounded bg-fg/10" />
+                <span className="h-2 rounded bg-fg/10" />
+                <span className="h-2 rounded bg-fg/10" />
+              </div>
+            </div>
+          </div>
         ))}
       </div>
-    </div>
-  );
+    );
+  }
+
+  return null;
 };
