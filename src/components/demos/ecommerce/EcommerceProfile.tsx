@@ -8,7 +8,7 @@ export const EcommerceProfile: React.FC = () => (
         MR
       </span>
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Maria Reyes</h1>
+        <h2 className="text-xl font-bold text-slate-900">Maria Reyes</h2>
         <p className="text-sm text-slate-500">Store owner since 2023</p>
       </div>
     </div>

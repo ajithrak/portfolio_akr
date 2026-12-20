@@ -70,7 +70,7 @@ const CaseStudyPage: React.FC = () => {
           )}
         </div>
         {hasWorkVisual(study) && (
-          <WorkVisual study={study} priority className="aspect-[16/10] lg:col-span-5" />
+          <WorkVisual study={study} priority className="aspect-[16/10] sm:aspect-[4/3] lg:col-span-5" />
         )}
       </header>
 
@@ -126,6 +126,31 @@ const CaseStudyPage: React.FC = () => {
               </dl>
             )}
           </Block>
+          {study.screenshots && study.screenshots.length > 2 && (
+            <Block title="More screens">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6">
+                {study.screenshots.slice(2).map((shot) => (
+                  <figure
+                    key={shot.src}
+                    className="flex flex-col items-center rounded-2xl bg-ink-high p-4 ring-1 ring-inset ring-line sm:p-6"
+                  >
+                    <div className="w-full max-w-[200px] overflow-hidden rounded-[1.25rem] border-[4px] border-zinc-800 bg-zinc-950 shadow-xl light:border-zinc-700">
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="block w-full aspect-[9/19] object-cover object-top"
+                      />
+                    </div>
+                    <figcaption className="mt-3 text-center text-xs text-subtle">{shot.alt}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Block>
+          )}
         </div>
       </div>
 

@@ -8,9 +8,9 @@ export const FashionHero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-light leading-[1.1] tracking-tight">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-light leading-[1.1] tracking-tight">
               Effortless <br />Style, Everyday <br />Confidence.
-            </h1>
+            </h2>
             <p className="text-neutral-300 text-sm sm:text-base font-light max-w-md leading-relaxed">
               Timeless designs with modern comfort crafted for the way you live.
             </p>

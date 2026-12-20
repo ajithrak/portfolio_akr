@@ -3,7 +3,7 @@ import React from 'react';
 export const RevivyAbout: React.FC = () => {
   return (
     <section id="about" className="relative py-20 lg:py-28 bg-[#faf8f7] overflow-hidden border-b border-purple-100/60">
-      <div className="absolute top-0 left-0 -translate-x-12 opacity-40 pointer-events-none w-64 h-96">
+      <div className="absolute top-0 left-0 -translate-x-12 opacity-40 pointer-events-none w-64 h-96" aria-hidden="true">
         <img
           src="https://images.unsplash.com/photo-1528183429752-a97d0bf99b5a?q=80&w=400&auto=format&fit=crop"
           alt=""

@@ -60,7 +60,7 @@ export const CareerTestimonials: React.FC = () => {
                 <div className="flex items-center gap-3 pt-2">
                   <img
                     src={rev.avatar}
-                    alt=""
+                    alt={`Portrait of ${rev.author}`}
                     className="w-10 h-10 rounded-full object-cover"
                   />
                   <div>

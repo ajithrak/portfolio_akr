@@ -9,7 +9,7 @@ export const HealthcareAppointments: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="text-xl font-bold text-slate-900">Appointments</h1>
+        <h2 className="text-xl font-bold text-slate-900">Appointments</h2>
         <button className="px-4 py-2 rounded-lg bg-sky-500 text-white text-sm font-semibold hover:bg-sky-600 transition-colors">
           Book New Appointment
         </button>

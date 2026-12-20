@@ -3,7 +3,7 @@ import { LuInstagram, LuFacebook, LuTwitter } from 'react-icons/lu';
 
 export const StyleoFooter: React.FC = () => {
   return (
-    <footer className="bg-[#14121a] text-neutral-400 py-16 text-xs border-t border-white/10">
+    <div className="bg-[#14121a] text-neutral-400 py-16 text-xs border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
 
@@ -56,6 +56,6 @@ export const StyleoFooter: React.FC = () => {
           </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

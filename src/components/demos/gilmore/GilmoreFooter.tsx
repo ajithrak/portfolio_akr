@@ -3,7 +3,7 @@ import { LuSend } from 'react-icons/lu';
 
 export const GilmoreFooter: React.FC = () => {
   return (
-    <footer className="bg-[#322953] text-white pt-16 pb-8 border-t border-purple-900">
+    <div className="bg-[#322953] text-white pt-16 pb-8 border-t border-purple-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
@@ -73,6 +73,6 @@ export const GilmoreFooter: React.FC = () => {
           Gilmore Marketing — Copyright 2026, All rights reserved
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

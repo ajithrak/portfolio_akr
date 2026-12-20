@@ -4,7 +4,7 @@ import { LuPhone } from 'react-icons/lu';
 export const CleaningSanitizationBanner: React.FC = () => {
   return (
     <section className="relative bg-slate-900 text-white py-24 overflow-hidden">
-      <div className="absolute inset-0 opacity-25">
+      <div className="absolute inset-0 opacity-25" aria-hidden="true">
         <img
           src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=1200&auto=format&fit=crop"
           alt=""

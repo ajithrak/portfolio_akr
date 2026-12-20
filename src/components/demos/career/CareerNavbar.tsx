@@ -5,7 +5,7 @@ export const CareerNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#2b2b2b]/95 backdrop-blur-md border-b border-neutral-700/60 text-white">
+    <div className="sticky top-0 z-50 bg-[#2b2b2b]/95 backdrop-blur-md border-b border-neutral-700/60 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#home" className="flex items-center gap-2 text-xl font-bold tracking-tight">
           <div className="w-6 h-6 rounded bg-neutral-300 flex items-center justify-center text-neutral-900 text-xs font-black">
@@ -58,6 +58,6 @@ export const CareerNavbar: React.FC = () => {
           </a>
         </div>
       )}
-    </header>
+    </div>
   );
 };

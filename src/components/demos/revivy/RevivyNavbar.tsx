@@ -5,7 +5,7 @@ export const RevivyNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#faf8f7]/95 backdrop-blur-md border-b border-purple-100/60 text-slate-800">
+    <div className="sticky top-0 z-50 bg-[#faf8f7]/95 backdrop-blur-md border-b border-purple-100/60 text-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#home" className="font-serif text-2xl font-bold tracking-tight text-slate-900">
           Revivy
@@ -52,6 +52,6 @@ export const RevivyNavbar: React.FC = () => {
           <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-slate-600">Gallery</a>
         </div>
       )}
-    </header>
+    </div>
   );
 };

@@ -37,12 +37,12 @@ export const DemosSection: React.FC = () => {
               to={demo.href}
               className="group flex h-full overflow-hidden rounded-xl bg-ink ring-1 ring-inset ring-line transition-colors hover:ring-accent/40 sm:flex-col sm:rounded-2xl"
             >
-              <div className="relative w-28 shrink-0 overflow-hidden border-r border-line bg-ink-high sm:aspect-video sm:w-auto sm:border-b sm:border-r-0">
+              <div className="relative w-28 shrink-0 overflow-hidden border-r border-line bg-ink-high sm:aspect-[16/10] sm:w-auto sm:border-b sm:border-r-0">
                 <img
-                  src={`/demos/${demo.slug}.webp`}
+                  src={`/images/demos/${demo.slug}.webp`}
                   alt={`${demo.name} demo: ${demo.title.toLowerCase()} template screen`}
-                  width={960}
-                  height={540}
+                  width={1040}
+                  height={650}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"

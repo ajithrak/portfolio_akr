@@ -13,7 +13,7 @@ export const RevivyLandingPage: React.FC = () => {
   return (
     <div className="min-h-[720px] flex flex-col font-sans bg-[#faf8f7] text-slate-800 selection:bg-purple-200 selection:text-purple-950">
       <RevivyNavbar />
-      <main className="flex-1">
+      <div className="flex-1">
         <RevivyHero />
         <RevivyBrandLogos />
         <RevivyAbout />
@@ -21,7 +21,7 @@ export const RevivyLandingPage: React.FC = () => {
         <RevivyCollections />
         <RevivyOfferBanner />
         <RevivyStories />
-      </main>
+      </div>
       <RevivyFooter />
     </div>
   );

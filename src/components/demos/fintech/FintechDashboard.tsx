@@ -5,7 +5,7 @@ import { SPEND_TREND, TRANSACTIONS, formatCurrency } from './data';
 export const FintechDashboard: React.FC = () => (
   <div className="space-y-6">
     <div>
-      <h1 className="text-xl font-bold text-white">Good morning, Alex</h1>
+      <h2 className="text-xl font-bold text-white">Good morning, Alex</h2>
       <p className="text-sm text-slate-400">Here's what's happening with your accounts today.</p>
     </div>
 

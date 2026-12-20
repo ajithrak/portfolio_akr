@@ -7,8 +7,11 @@ export const SITE = {
   name: 'frontend.layer',
   url: 'https://frontendlayer.com',
   owner: 'Ajith',
-  /** Full name, for structured data. */
+  /** Full name, for structured data and legal notices. */
   fullName: 'Ajithkumar Ravichandhiran',
+  /** Business location for legal notices and contact context. */
+  location: 'Chennai, Tamil Nadu, India',
+  policyUpdated: 'December 20, 2026',
   email: 'ajith@frontendlayer.com',
   whatsappUrl: `https://wa.me/916382493969?text=${encodeURIComponent(
     'Hi Ajith, I found frontend.layer and would like to talk about a project.',
@@ -87,12 +90,12 @@ export interface CaseStudy {
   stack: StackGroup[];
   outcome: string;
   /**
-   * Real screenshots only, supplied by Ajith (put files in public/work/<slug>/).
+   * Real screenshots only, supplied by Ajith (put files in public/images/work/<slug>/).
    * Never generated or mocked app screens.
    */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
-  /** 'catalog' draws the abstract graphic used for the parts marketplace. */
-  visual?: 'catalog';
+  /** Clean phone-frame placeholder shown while real screenshots are pending. */
+  placeholder?: 'phone';
   /** Verified, sourced figures only. */
   proof?: { label: string; source: string }[];
   links?: { label: string; href: string }[];
@@ -140,6 +143,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     outcome: 'Released on the App Store and Google Play.',
+    // TODO: Drop real CareMe screens into /public/images/work/careme/screen-1.webp & screen-2.webp
+    // and replace `placeholder: 'phone'` with a `screenshots` array matching exact dimensions.
+    placeholder: 'phone',
     proof: [
       { label: '4.3★ on Google Play', source: '105 reviews, checked Dec 2026' },
       { label: '5K+ downloads', source: 'Google Play, checked Dec 2026' },
@@ -168,6 +174,32 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     stack: [{ label: 'Stack', items: ['React Native', 'React', 'Redux', 'Bootstrap', 'Firebase'] }],
     outcome: 'Both apps were released on the App Store and Google Play.',
+    screenshots: [
+      {
+        src: '/images/work/tn-food-safety/dashboard.webp',
+        alt: 'TN Food Safety consumer app dashboard showing complaint submission and tracking actions',
+        width: 540,
+        height: 1132,
+      },
+      {
+        src: '/images/work/tn-food-safety/complaint-upload.webp',
+        alt: 'TN Food Safety complaint form with photo evidence upload and voice note recorder',
+        width: 540,
+        height: 1132,
+      },
+      {
+        src: '/images/work/tn-food-safety/language-select.webp',
+        alt: 'TN Food Safety bilingual language selector supporting Tamil and English',
+        width: 540,
+        height: 1131,
+      },
+      {
+        src: '/images/work/tn-food-safety/officials-dashboard.webp',
+        alt: 'TN Food Safety officials app dashboard summarizing open and closed complaints',
+        width: 257,
+        height: 540,
+      },
+    ],
     featured: true,
   },
   {
@@ -197,7 +229,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     outcome: 'Still in development, so there are no results to share yet.',
-    visual: 'catalog',
     featured: true,
   },
   {
@@ -290,5 +321,5 @@ export const SKILLS: { category: string; skills: string[] }[] = [
 /** Demo templates shown on the homepage, by TEMPLATES_DATA slug. The rest are listed as "more demos". */
 export const FEATURED_DEMO_SLUGS = ['fintech', 'healthcare', 'ecommerce', 'cleaning'] as const;
 
-/** True when a case study has something real to show: screenshots, or a designed abstract graphic. */
-export const hasWorkVisual = (study: CaseStudy) => Boolean(study.screenshots?.length || study.visual);
+/** True when a case study has real screenshots or a pending phone-frame slot. */
+export const hasWorkVisual = (study: CaseStudy) => Boolean(study.screenshots?.length || study.placeholder);

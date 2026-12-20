@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { absoluteUrl, metaFor } from '../../data/seo';
+import { absoluteUrl, metaFor, socialImageFor } from '../../data/seo';
+import { SITE } from '../../data/site';
 
 const setMeta = (selector: string, attr: 'content' | 'href', value: string) => {
   document.head.querySelector(selector)?.setAttribute(attr, value);
@@ -33,6 +34,8 @@ export function HeadManager() {
   useEffect(() => {
     const meta = metaFor(pathname);
     const url = absoluteUrl(meta.path === '/404' ? pathname : meta.path);
+    const social = socialImageFor(meta.path);
+    const imageUrl = `${SITE.url}/${social.file}`;
     document.title = meta.title;
     setMeta('meta[name="description"]', 'content', meta.description);
     toggleTag('link', ['rel', 'canonical'], 'href', meta.noindex ? null : url);
@@ -40,8 +43,11 @@ export function HeadManager() {
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:title"]', 'content', meta.title);
     setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[property="og:image"]', 'content', imageUrl);
+    setMeta('meta[property="og:image:alt"]', 'content', social.alt);
     setMeta('meta[name="twitter:title"]', 'content', meta.title);
     setMeta('meta[name="twitter:description"]', 'content', meta.description);
+    setMeta('meta[name="twitter:image"]', 'content', imageUrl);
   }, [pathname]);
 
   return null;

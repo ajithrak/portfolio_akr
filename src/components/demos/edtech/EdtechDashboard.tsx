@@ -28,7 +28,7 @@ export const EdtechDashboard: React.FC = () => {
       </div>
 
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Welcome back, Sam</h1>
+        <h2 className="text-xl font-bold text-slate-900">Welcome back, Sam</h2>
         <p className="text-sm text-slate-500">You're making great progress this week.</p>
       </div>
 

@@ -11,7 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrEntry = pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href;
 
-const { render, PAGES, DEMO_PAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES, CASE_STUDIES } =
+const { render, PAGES, DEMO_PAGES, SOCIAL_IMAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES, CASE_STUDIES } =
   await import(ssrEntry);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
@@ -128,11 +128,18 @@ const graphFor = (page) => {
   return study ? caseStudyGraph(study, page) : null;
 };
 
+const hasNullish = (value) => {
+  if (value === null || value === undefined) return true;
+  if (Array.isArray(value)) return value.some(hasNullish);
+  if (typeof value === 'object') return Object.values(value).some(hasNullish);
+  return false;
+};
+
 const jsonLdScript = (graph) => {
+  if (hasNullish(graph)) throw new Error(`prerender: JSON-LD has an empty value: ${JSON.stringify(graph)}`);
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   // Round-trip to prove the output is valid JSON, and that nothing went missing on the way.
   if (JSON.stringify(JSON.parse(json)) !== json) throw new Error('prerender: JSON-LD did not round-trip');
-  if (json.includes('null')) throw new Error(`prerender: JSON-LD has an empty value: ${json}`);
   return `<script type="application/ld+json">${json.replace(/</g, '\\u003c')}</script>`;
 };
 
@@ -172,21 +179,7 @@ if (!isShallow()) {
   }
 }
 
-// Pages with their own social preview image; every other page keeps og-image.png from index.html.
-// Case study images (og-<slug>.png) come from scripts/og-case-studies.mjs.
-const SOCIAL_IMAGES = {
-  '/work': {
-    file: 'og-work.png',
-    alt: 'frontend.layer case studies: healthtech, e-commerce and enterprise fintech.',
-  },
-  ...Object.fromEntries(
-    CASE_STUDIES.map((study) => [
-      `/work/${study.slug}`,
-      { file: `og-${study.slug}.png`, alt: `${study.title} case study (${study.kind}; ${study.platforms})` },
-    ]),
-  ),
-};
-
+// Verify every custom social preview image from src/data/seo.ts exists in public/.
 for (const { file } of Object.values(SOCIAL_IMAGES)) {
   if (!existsSync(join(root, 'public', file))) {
     throw new Error(`prerender: public/${file} is missing; run scripts/og-case-studies.mjs`);

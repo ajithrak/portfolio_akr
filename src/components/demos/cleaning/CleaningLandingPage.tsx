@@ -14,7 +14,7 @@ export const CleaningLandingPage: React.FC = () => {
   return (
     <div className="min-h-[720px] flex flex-col font-sans bg-white text-slate-800">
       <CleaningHeader />
-      <main className="flex-1">
+      <div className="flex-1">
         <CleaningHero />
         <CleaningServicesStrip />
         <CleaningAboutSection />
@@ -23,7 +23,7 @@ export const CleaningLandingPage: React.FC = () => {
         <CleaningCalculator />
         <CleaningTestimonials />
         <CleaningBlog />
-      </main>
+      </div>
       <CleaningFooter />
     </div>
   );

@@ -4,7 +4,7 @@ import { LuArrowRight, LuChevronLeft, LuChevronRight, LuStar } from 'react-icons
 export const GilmoreHero: React.FC = () => {
   return (
     <section id="home" className="relative bg-[#251f3d] text-white overflow-hidden py-16 md:py-24">
-      <div className="absolute inset-0 z-0 opacity-25">
+      <div className="absolute inset-0 z-0 opacity-25" aria-hidden="true">
         <img
           src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop"
           alt=""
@@ -17,9 +17,9 @@ export const GilmoreHero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           <div className="lg:col-span-7 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
               Powering Growth Through Bold, Creative Marketing
-            </h1>
+            </h2>
 
             <p className="text-neutral-300 text-sm sm:text-base max-w-xl leading-relaxed">
               From strategy to execution, we craft bold campaigns that captivate, convert, and drive real growth. Let's take your brand to the next level.
@@ -36,7 +36,7 @@ export const GilmoreHero: React.FC = () => {
             </div>
 
             <div className="pt-6 flex items-center gap-3">
-              <div className="flex -space-x-2">
+              <div className="flex -space-x-2" aria-hidden="true">
                 <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="" />
                 <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="" />
                 <img className="inline-block h-8 w-8 rounded-full ring-2 ring-[#251f3d] object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="" />

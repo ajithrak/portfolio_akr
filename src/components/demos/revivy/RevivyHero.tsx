@@ -9,9 +9,9 @@ export const RevivyHero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif text-slate-900 tracking-tight font-normal leading-[1.05]">
+            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-serif text-slate-900 tracking-tight font-normal leading-[1.05]">
               Lavender
-            </h1>
+            </h2>
             <p className="text-base sm:text-lg font-serif italic text-slate-700">
               Pure Calm. Natural Glow.
             </p>

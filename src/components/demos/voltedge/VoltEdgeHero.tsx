@@ -4,7 +4,7 @@ import { LuArrowRight, LuShieldCheck, LuHeadphones, LuThumbsUp } from 'react-ico
 export const VoltEdgeHero: React.FC = () => {
   return (
     <section id="home" className="relative bg-[#141414] text-white pt-16 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
-      <div className="absolute inset-0 opacity-40 lg:opacity-30">
+      <div className="absolute inset-0 opacity-40 lg:opacity-30" aria-hidden="true">
         <img
           src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop"
           alt=""
@@ -21,10 +21,10 @@ export const VoltEdgeHero: React.FC = () => {
               Certified &amp; Trusted Electrical Experts
             </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
               Powering Homes. <br />
               <span className="text-white">Empowering Businesses.</span>
-            </h1>
+            </h2>
 
             <p className="text-sm sm:text-base text-neutral-300 max-w-lg leading-relaxed font-normal">
               Safe, Reliable, Professional Electrical Solutions You Can Count On.

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CASE_STUDIES, FEATURED_WORK, type CaseStudy } from '../../data/site';
+import { CASE_STUDIES, FEATURED_WORK, hasWorkVisual, type CaseStudy } from '../../data/site';
 import { Reveal } from './Reveal';
+import { WorkVisual } from './WorkVisual';
 
 /**
  * One case study in the work grid. Open columns with a hairline on top, not boxed
@@ -13,6 +14,7 @@ export const WorkCard: React.FC<{ study: CaseStudy; index: number; headingLevel?
   headingLevel = 'h3',
 }) => {
   const Heading = headingLevel;
+  const showVisual = hasWorkVisual(study);
   return (
     <Link
       to={`/work/${study.slug}`}
@@ -28,6 +30,9 @@ export const WorkCard: React.FC<{ study: CaseStudy; index: number; headingLevel?
           </span>
         )}
       </div>
+      {showVisual && (
+        <WorkVisual study={study} className="mt-5 aspect-[16/10] transition-colors group-hover:ring-accent/40" />
+      )}
       <p className="mt-5 text-sm text-muted">
         {study.kind} <span aria-hidden="true" className="text-subtle">·</span> {study.platforms}
       </p>

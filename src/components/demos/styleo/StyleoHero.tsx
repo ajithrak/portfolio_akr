@@ -8,9 +8,9 @@ export const StyleoHero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           <div className="lg:col-span-5 space-y-6">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-normal leading-[1.1] tracking-tight">
+            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-normal leading-[1.1] tracking-tight">
               Elevate <br />Every Moment
-            </h1>
+            </h2>
             <p className="text-neutral-300 text-sm sm:text-base font-light max-w-sm leading-relaxed">
               Modern style. Timeless confidence. Made for you.
             </p>

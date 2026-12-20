@@ -5,7 +5,7 @@ import { REVENUE_TREND, RECENT_ORDERS, formatCurrency } from './data';
 export const EcommerceDashboard: React.FC = () => (
   <div className="space-y-6">
     <div>
-      <h1 className="text-xl font-bold text-slate-900">Good morning, Maria</h1>
+      <h2 className="text-xl font-bold text-slate-900">Good morning, Maria</h2>
       <p className="text-sm text-slate-500">Here's how Urban Cart is performing today.</p>
     </div>
 

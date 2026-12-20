@@ -3,7 +3,7 @@ import { LuZap } from 'react-icons/lu';
 
 export const VoltEdgeFooter: React.FC = () => {
   return (
-    <footer id="contact" className="bg-[#141414] text-neutral-400 pt-16 pb-8 text-xs border-t border-neutral-800">
+    <div id="contact" className="bg-[#141414] text-neutral-400 pt-16 pb-8 text-xs border-t border-neutral-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
 
@@ -55,6 +55,6 @@ export const VoltEdgeFooter: React.FC = () => {
           </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

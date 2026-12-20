@@ -16,7 +16,7 @@ export const FintechProfile: React.FC = () => (
       </span>
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-xl font-bold text-white">Alex Morgan</h1>
+          <h2 className="text-xl font-bold text-white">Alex Morgan</h2>
           <FiCheckCircle className="text-teal-400" size={16} />
         </div>
         <p className="text-sm text-slate-400">Premium Member since 2021</p>

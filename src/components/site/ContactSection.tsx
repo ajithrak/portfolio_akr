@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   LuMail,
   LuCopy,
@@ -13,7 +13,6 @@ import {
   LuCircleAlert,
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa';
-import { recordContactSubmission } from '../../lib/counters';
 import {
   HONEYPOT_FIELD,
   isSpam,
@@ -25,14 +24,15 @@ import {
 import { SITE } from '../../data/site';
 import { Reveal, SectionLabel } from './Reveal';
 
-// EmailJS setup is unchanged from the live site (public by design). The template
-// params user_name, user_email, project_type and message must match the template.
-const SERVICE_ID = 'service_7zjgmmg';
-const TEMPLATE_ID = 'template_s188s8l';
-const PUBLIC_KEY = 'k4fRrwGq2tKDX2ZC5';
+// EmailJS IDs are public by design and can be overridden with VITE_EMAILJS_* env vars.
+// The template params user_name, user_email, project_type and message must match the template.
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_7zjgmmg';
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_s188s8l';
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'k4fRrwGq2tKDX2ZC5';
 
 const PROJECT_TYPES = ['Web app', 'Mobile app', 'Landing page', 'Performance audit', 'Something else'] as const;
 const MESSAGE_MAX = 1000;
+const MESSAGE_WARN_AT = 900;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -42,6 +42,8 @@ const LABEL = 'mb-2 block text-sm font-medium text-fg';
 
 export const ContactSection: React.FC = () => {
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlight = useRef(false);
   const [status, setStatus] = useState<Status>('idle');
   const [lastParams, setLastParams] = useState<ContactParams | null>(null);
@@ -50,11 +52,24 @@ export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const sending = status === 'sending';
 
+  useEffect(() => {
+    if (status === 'sent') {
+      successRef.current?.focus();
+    }
+  }, [status]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(SITE.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${SITE.email}`;
     }
@@ -78,12 +93,13 @@ export const ContactSection: React.FC = () => {
     inFlight.current = true;
     setStatus('sending');
     try {
+      // Load EmailJS on demand so it stays out of the initial homepage bundle.
+      const { default: emailjs } = await import('@emailjs/browser');
       await withTimeout(emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY }));
       setStatus('sent');
       form.reset();
       setProjectType('');
       setMessageLength(0);
-      recordContactSubmission();
     } catch (error) {
       // Keep everything the visitor typed; the fallback offers email and WhatsApp.
       console.error('Contact form: EmailJS send failed', error);
@@ -171,7 +187,7 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-2">
               <LuMapPin className="h-4 w-4 text-subtle" aria-hidden="true" />
               <dt className="sr-only">Location</dt>
-              <dd>Remote</dd>
+              <dd>Remote · {SITE.location}</dd>
             </div>
             <div className="flex items-center gap-2">
               <LuClock className="h-4 w-4 text-subtle" aria-hidden="true" />
@@ -185,7 +201,12 @@ export const ContactSection: React.FC = () => {
         <Reveal delay={0.05} className="lg:col-span-7">
           <div className="rounded-2xl bg-ink-raised p-6 ring-1 ring-inset ring-line sm:p-8">
             {status === 'sent' ? (
-              <div className="flex flex-col items-center py-12 text-center" role="status">
+              <div
+                ref={successRef}
+                tabIndex={-1}
+                className="flex flex-col items-center py-12 text-center focus:outline-none"
+                role="status"
+              >
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald-400/10">
                   <LuCircleCheck className="h-7 w-7 text-emerald-400 light:text-emerald-700" aria-hidden="true" />
                 </span>
@@ -238,7 +259,7 @@ export const ContactSection: React.FC = () => {
 
                 <fieldset>
                   <legend className={LABEL}>
-                    What do you need? <span className="font-normal text-subtle">(optional)</span>
+                    What do you need? <span className="font-normal text-subtle">(optional, pick one)</span>
                   </legend>
                   <div className="flex flex-wrap gap-2">
                     {PROJECT_TYPES.map((type) => {
@@ -261,7 +282,6 @@ export const ContactSection: React.FC = () => {
                       );
                     })}
                   </div>
-                  <input type="hidden" name="project_type" value={projectType} />
                 </fieldset>
 
                 <div>
@@ -269,8 +289,13 @@ export const ContactSection: React.FC = () => {
                     <label htmlFor="contact-message" className={LABEL}>
                       Project details
                     </label>
-                    <span id="contact-message-count" className="text-xs tabular-nums text-subtle" aria-live="polite">
+                    <span id="contact-message-count" className="text-xs tabular-nums text-subtle">
                       {messageLength}/{MESSAGE_MAX}
+                    </span>
+                    <span className="sr-only" aria-live="polite">
+                      {messageLength >= MESSAGE_WARN_AT
+                        ? `${MESSAGE_MAX - messageLength} characters remaining`
+                        : ''}
                     </span>
                   </div>
                   <textarea
@@ -339,6 +364,16 @@ export const ContactSection: React.FC = () => {
                     </>
                   )}
                 </button>
+                <p className="text-center text-xs leading-relaxed text-subtle">
+                  By sending this message, you agree to the{' '}
+                  <Link
+                    to="/privacy"
+                    className="font-medium text-muted underline underline-offset-2 transition-colors hover:text-fg"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . Inquiries are delivered via EmailJS and used only to reply.
+                </p>
               </form>
             )}
           </div>

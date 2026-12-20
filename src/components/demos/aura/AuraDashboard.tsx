@@ -27,7 +27,7 @@ export const AuraDashboard: React.FC = () => (
   <div className="space-y-6">
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1 className="text-xl font-bold text-white tracking-tight">Portfolio & Cashflow</h1>
+        <h2 className="text-xl font-bold text-white tracking-tight">Portfolio & Cashflow</h2>
         <p className="text-xs text-slate-400 mt-0.5">Real-time status synced with Federal Reserve Automated Clearing House</p>
       </div>
       <div className="flex items-center gap-2">

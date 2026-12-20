@@ -5,7 +5,7 @@ export const VoltEdgeNavbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
+    <div className="sticky top-0 z-50 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#home" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-[#a3e635] text-slate-900 flex items-center justify-center font-bold">
@@ -64,6 +64,6 @@ export const VoltEdgeNavbar: React.FC = () => {
           </div>
         </div>
       )}
-    </header>
+    </div>
   );
 };

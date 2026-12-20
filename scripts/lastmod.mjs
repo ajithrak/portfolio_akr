@@ -79,6 +79,18 @@ export const pageSources = () => {
     files: ['src/pages/AboutPage.tsx'],
     regions: [REGIONS.site, REGIONS.experience, REGIONS.skills],
   };
+  pages['/privacy'] = {
+    files: ['src/pages/PrivacyPage.tsx', 'src/components/site/LegalLayout.tsx'],
+    regions: [REGIONS.site],
+  };
+  pages['/terms'] = {
+    files: ['src/pages/TermsPage.tsx', 'src/components/site/LegalLayout.tsx'],
+    regions: [REGIONS.site],
+  };
+  pages['/cookies'] = {
+    files: ['src/pages/CookiesPage.tsx', 'src/components/site/LegalLayout.tsx'],
+    regions: [REGIONS.site],
+  };
   return pages;
 };
 

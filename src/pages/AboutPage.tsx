@@ -2,10 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { EXPERIENCE, SITE, SKILLS } from '../data/site';
 import { ButtonLink } from '../components/site/Button';
+import { AboutPortrait } from '../components/site/AboutTeaser';
 
 const AboutPage: React.FC = () => (
   <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
-    <header className="grid gap-8 lg:grid-cols-12">
+    <header className="grid items-end gap-8 lg:grid-cols-12">
       <div className="lg:col-span-8">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">About</p>
         <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl">
@@ -22,6 +23,9 @@ const AboutPage: React.FC = () => (
           </Link>
           .
         </p>
+      </div>
+      <div className="lg:col-span-4 lg:justify-self-end">
+        <AboutPortrait className="w-40 sm:w-52 lg:w-56" />
       </div>
     </header>
 
