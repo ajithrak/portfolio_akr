@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { NAV_LINKS, SITE } from '../data/site';
 import { Wordmark } from './site/Logo';
+import { SocialLinks } from './site/SocialLinks';
 
 const LINK = 'inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-fg';
 
@@ -16,9 +17,10 @@ export const Footer: React.FC = () => (
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
             Web and mobile apps, designed and built by one senior engineer.
           </p>
+          <SocialLinks className="mt-5" />
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2">
           <ul>
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
@@ -44,21 +46,9 @@ export const Footer: React.FC = () => (
                 Experience
               </Link>
             </li>
-          </ul>
-          <ul>
             <li>
               <a href={`mailto:${SITE.email}`} className={LINK}>
                 Email
-              </a>
-            </li>
-            <li>
-              <a href={SITE.linkedInUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a href={SITE.gitHubUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-                GitHub<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>

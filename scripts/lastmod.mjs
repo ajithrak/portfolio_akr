@@ -25,6 +25,8 @@ const SECTION = 'src/components/site';
 const region = (start, end) => ({ start, end });
 const REGIONS = {
   site: region('^export const SITE = ', '^} as const;'),
+  teams: region('^export const TEAMS', '^];'),
+  heroPicture: region('^export const HERO_PICTURE:', '^};'),
   services: region('^export const SERVICES', '^];'),
   process: region('^export const PROCESS', '^];'),
   fixedPriceJobs: region('^export const FIXED_PRICE_JOBS', '^];'),
@@ -58,7 +60,11 @@ export const pageSources = () => {
       files: [
         'src/pages/HomePage.tsx',
         `${SECTION}/HeroSection.tsx`,
+        'public/images/hero',
+        `${SECTION}/TeamsStrip.tsx`,
         `${SECTION}/ServicesSection.tsx`,
+        `${SECTION}/PricingSection.tsx`,
+        `${SECTION}/ThemedImage.tsx`,
         `${SECTION}/SelectedWork.tsx`,
         `${SECTION}/ProcessSection.tsx`,
         `${SECTION}/DemosSection.tsx`,
@@ -69,10 +75,13 @@ export const pageSources = () => {
         `${SECTION}/Frames.tsx`,
         `${SECTION}/AboutTeaser.tsx`,
         `${SECTION}/ContactSection.tsx`,
+        `${SECTION}/SocialLinks.tsx`,
         'src/data/templatesData.ts',
       ],
       regions: [
         REGIONS.site,
+        REGIONS.teams,
+        REGIONS.heroPicture,
         REGIONS.services,
         REGIONS.fixedPriceJobs,
         REGIONS.videos,
@@ -90,7 +99,7 @@ export const pageSources = () => {
   };
   for (const slug of caseStudySlugs()) {
     pages[`/work/${slug}`] = {
-      files: ['src/pages/CaseStudyPage.tsx', `${SECTION}/WorkVisual.tsx`, `${SECTION}/Frames.tsx`, `public/images/work/${slug}`],
+      files: ['src/pages/CaseStudyPage.tsx', `${SECTION}/WorkVisual.tsx`, `${SECTION}/Frames.tsx`, `${SECTION}/ThemedImage.tsx`, `public/images/work/${slug}`],
       regions: [REGIONS.study(slug)],
     };
   }

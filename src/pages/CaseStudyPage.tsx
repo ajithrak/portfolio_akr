@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CASE_STUDIES, hasWorkVisual, type Gallery } from '../data/site';
+import { CASE_STUDIES, STUDY_PICTURE_SIZES, hasWorkVisual, type Gallery } from '../data/site';
 import { WorkVisual } from '../components/site/WorkVisual';
 import { BrowserFrame, PhoneFrame } from '../components/site/Frames';
 import { ButtonLink } from '../components/site/Button';
@@ -76,8 +76,8 @@ const CaseStudyPage: React.FC = () => {
   const study = CASE_STUDIES[index];
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
   const visual = hasWorkVisual(study);
-  // A browser screenshot is wide, so it gets the full width under the title; phones sit beside it.
-  const wideVisual = study.hero?.frame === 'browser';
+  // A browser screenshot or illustration is wide, so it gets the full width under the title; phones sit beside it.
+  const wideVisual = visual && study.hero?.frame !== 'phone';
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
@@ -139,7 +139,13 @@ const CaseStudyPage: React.FC = () => {
                 : // A row of five phones is width-bound, so a taller box would only add empty space.
                   `aspect-[16/10] lg:col-span-5 ${(study.hero?.shots.length ?? 0) >= 5 ? '' : 'sm:aspect-[4/3]'}`
             }
-            sizes={wideVisual ? '(min-width: 1152px) 1040px, calc(100vw - 4rem)' : undefined}
+            sizes={
+              study.illustration
+                ? STUDY_PICTURE_SIZES
+                : wideVisual
+                  ? '(min-width: 1152px) 1040px, calc(100vw - 4rem)'
+                  : undefined
+            }
           />
         )}
       </header>

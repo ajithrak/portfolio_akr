@@ -6,7 +6,6 @@
 export const LEGACY_REDIRECTS: Record<string, string> = {
   '/healthcare': '/work/careme-health',
   '/tnfoodsafety': '/work/tn-food-safety',
-  '/ford-parts': '/work/auto-parts-marketplace',
   '/fintech': '/work/banking-platform',
   '/api-state-management': '/about',
   '/form-builder': '/about',

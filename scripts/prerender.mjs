@@ -11,8 +11,20 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrEntry = pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href;
 
-const { render, PAGES, DEMO_PAGES, SOCIAL_IMAGES, absoluteUrl, LEGACY_REDIRECTS, SITE, SERVICES, CASE_STUDIES } =
-  await import(ssrEntry);
+const {
+  render,
+  PAGES,
+  DEMO_PAGES,
+  SOCIAL_IMAGES,
+  absoluteUrl,
+  LEGACY_REDIRECTS,
+  SITE,
+  SERVICES,
+  CASE_STUDIES,
+  HERO_PICTURE,
+  HERO_PICTURE_SIZES,
+  STUDY_PICTURE_SIZES,
+} = await import(ssrEntry);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -28,6 +40,9 @@ const setTag = (html, pattern, replacement, label) => {
 const BUSINESS_ID = `${SITE.url}/#business`;
 const PERSON_ID = `${SITE.url}/#person`;
 
+/** The frontend.layer profiles: they belong to both the business and the person behind it. */
+const BRAND_PROFILES = [SITE.youTubeUrl, SITE.xUrl, SITE.instagramUrl, SITE.threadsUrl];
+
 const personRef = () => ({ '@type': 'Person', '@id': PERSON_ID, name: SITE.fullName, url: `${SITE.url}/about` });
 
 /** The Person's own details, shared by the homepage graph and the /about ProfilePage. */
@@ -39,7 +54,7 @@ const personCore = () => ({
   jobTitle: 'Senior Frontend Engineer',
   url: `${SITE.url}/about`,
   image: `${SITE.url}/og-image.png`,
-  sameAs: [SITE.linkedInUrl, SITE.gitHubUrl],
+  sameAs: [SITE.linkedInUrl, SITE.gitHubUrl, ...BRAND_PROFILES],
 });
 
 const homeGraph = () => [
@@ -52,6 +67,7 @@ const homeGraph = () => [
     image: `${SITE.url}/og-image.png`,
     description: PAGES[0].description,
     areaServed: 'Worldwide',
+    sameAs: BRAND_PROFILES,
     founder: { '@id': PERSON_ID },
     makesOffer: SERVICES.map((s) => ({
       '@type': 'Offer',
@@ -186,6 +202,32 @@ for (const { file } of Object.values(SOCIAL_IMAGES)) {
   }
 }
 
+// --- Themed picture preload -------------------------------------------------------
+/** The light/dark picture at the top of a page (see ThemedImage.tsx), or null. */
+const topPicture = (page) => {
+  if (page.path === '/') return { picture: HERO_PICTURE, sizes: HERO_PICTURE_SIZES };
+  const study = CASE_STUDIES.find((c) => page.path === `/work/${c.slug}`);
+  return study?.illustration ? { picture: study.illustration, sizes: STUDY_PICTURE_SIZES } : null;
+};
+
+/** Preloads only the active theme's file. Runs right after the script that sets data-theme. */
+const picturePreload = ({ picture, sizes }) => {
+  const srcset = (f) => `${f.small} ${picture.smallWidth}w, ${f.src} ${picture.width}w`;
+  const sets = JSON.stringify({ dark: srcset(picture.dark), light: srcset(picture.light) });
+  return `<script>
+      (function (sets) {
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'image';
+        l.type = 'image/webp';
+        l.setAttribute('fetchpriority', 'high');
+        l.setAttribute('imagesizes', ${JSON.stringify(sizes)});
+        l.setAttribute('imagesrcset', sets[document.documentElement.getAttribute('data-theme')]);
+        document.head.appendChild(l);
+      })(${sets});
+    </script>`;
+};
+
 const headFor = (html, page) => {
   const url = absoluteUrl(page.path);
   let out = html;
@@ -209,6 +251,10 @@ const headFor = (html, page) => {
   if (page.noindex) {
     extra += '\n    <meta name="robots" content="noindex, follow" />';
     out = out.replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '');
+  }
+  const top = topPicture(page);
+  if (top) {
+    out = setTag(out, /(setAttribute\('data-theme', t\)[\s\S]*?<\/script>)/, (m) => `${m}\n    ${picturePreload(top)}`, 'theme script');
   }
   const graph = graphFor(page);
   if (graph) extra += `\n    ${jsonLdScript(graph)}`;

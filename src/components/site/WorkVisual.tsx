@@ -1,17 +1,19 @@
 import React from 'react';
 import type { CaseStudy } from '../../data/site';
 import { BrowserFrame, PhoneFrame } from './Frames';
+import { ThemedImage } from './ThemedImage';
 
 /** Phone widths by how many phones share the row. Static class names so Tailwind keeps them. */
 const phoneWidth = (count: number) =>
-  count >= 5 ? 'w-[30%] sm:w-[19%] max-w-[150px]' : count === 3 ? 'w-[30%] max-w-[170px]' : 'w-[42%] max-w-[190px]';
+  count >= 5 ? 'w-[30%] sm:w-[19%] max-w-[150px]' : count === 3 ? 'w-[31%] sm:w-[33%]' : 'w-[42%] max-w-[190px]';
 
-/** Vertical stagger for a row of 5: the middle phone sits highest. */
+/** Vertical stagger: the middle phone sits highest. */
+const STAGGER_3 = ['translate-y-4 sm:translate-y-6', '', 'translate-y-4 sm:translate-y-6'];
 const STAGGER = ['translate-y-4 sm:translate-y-6', 'translate-y-2 sm:translate-y-3', '', 'translate-y-2 sm:translate-y-3', 'translate-y-4 sm:translate-y-6'];
 
 /**
  * The visual on a work card and at the top of a case study: real screenshots in a phone
- * or browser frame. NDA projects have no `hero` and render nothing.
+ * or browser frame, or a labelled illustration for NDA work. A study with neither renders nothing.
  */
 export const WorkVisual: React.FC<{
   study: CaseStudy;
@@ -19,10 +21,25 @@ export const WorkVisual: React.FC<{
   /** Case-study header: the first image is the LCP, so it loads eagerly. */
   priority?: boolean;
   sizes?: string;
-}> = ({ study, className = '', priority = false, sizes }) => {
+  /** On a work card: honours `cardShots`. */
+  card?: boolean;
+}> = ({ study, className = '', priority = false, sizes, card = false }) => {
+  const frame = `relative overflow-hidden rounded-2xl bg-ink-high ring-1 ring-inset ring-line ${className}`;
+
+  if (study.illustration) {
+    return (
+      <div className={frame}>
+        <ThemedImage
+          picture={study.illustration}
+          priority={priority}
+          sizes={sizes ?? '(min-width: 1152px) 524px, (min-width: 640px) 46vw, calc(100vw - 2rem)'}
+        />
+      </div>
+    );
+  }
+
   const hero = study.hero;
   if (!hero?.shots.length) return null;
-  const frame = `relative overflow-hidden rounded-2xl bg-ink-high ring-1 ring-inset ring-line ${className}`;
 
   if (hero.frame === 'browser') {
     return (
@@ -39,7 +56,7 @@ export const WorkVisual: React.FC<{
     );
   }
 
-  const shots = hero.shots;
+  const shots = card ? hero.shots.slice(0, hero.cardShots) : hero.shots;
   const row = shots.length >= 5;
   return (
     <div
@@ -52,12 +69,12 @@ export const WorkVisual: React.FC<{
           key={shot.src}
           shot={shot}
           cropped
-          // Two large phones bleed off the bottom edge; a row of five is shorter, so it gets closed frames.
+          // Two or three large phones bleed off the bottom edge; a row of five is shorter, so it gets closed frames.
           open={!row}
           // Rendered widths: up to 150px in a row of five, up to 190px for two.
           sizes={row ? '(min-width: 640px) 150px, 30vw' : '(min-width: 640px) 190px, 42vw'}
           priority={priority && i === (row ? 2 : 0)}
-          className={`${phoneWidth(shots.length)} shrink-0 ${row ? STAGGER[i] ?? '' : ''} ${
+          className={`${phoneWidth(shots.length)} shrink-0 ${row ? STAGGER[i] ?? '' : shots.length === 3 ? STAGGER_3[i] : ''} ${
             row && (i === 0 || i === shots.length - 1) ? 'hidden sm:block' : ''
           }`}
         />

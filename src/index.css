@@ -113,6 +113,16 @@ section[id] {
     animation-delay: var(--rise-delay, 0s);
   }
 
+  /* Hero illustration: a slow float of a few pixels. */
+  @keyframes hero-float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+  }
+
   /* Scroll reveal: RevealManager adds data-reveal-pending only to below-the-fold
      elements, after scripts have loaded. */
   [data-reveal] {
