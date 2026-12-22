@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { SITE } from '../../data/site';
 import { Reveal, SectionLabel } from './Reveal';
 
-// TODO: Drop your real portrait photo at /public/images/about/ajith.webp (640x640 square)
-// and flip HAS_ABOUT_PHOTO to true.
-const HAS_ABOUT_PHOTO = false;
+// Portrait: /public/images/about/ajith.webp, 480x480, from ajith-photo.jpg.
+const HAS_ABOUT_PHOTO = true;
 
 export const AboutPortrait: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
@@ -15,8 +14,8 @@ export const AboutPortrait: React.FC<{ className?: string }> = ({ className = ''
       <img
         src="/images/about/ajith.webp"
         alt={`${SITE.fullName}, senior frontend engineer`}
-        width={640}
-        height={640}
+        width={480}
+        height={480}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-top"
@@ -47,7 +46,7 @@ export const AboutTeaser: React.FC = () => (
       <Reveal delay={0.05} className="lg:col-span-8 lg:self-end">
         <p className="text-pretty text-xl leading-relaxed text-fg sm:text-2xl sm:leading-relaxed">
           I'm a senior frontend engineer with {SITE.experience}. I've built banking portals for a large global bank,
-          a mental health app released on the App Store and Google Play, and two apps for Tamil Nadu's Food Safety
+          a mental health app released on the App Store and Google Play, and the website and two apps for Tamil Nadu's Food Safety
           Department.
         </p>
         <p className="mt-5 max-w-2xl leading-relaxed text-muted">

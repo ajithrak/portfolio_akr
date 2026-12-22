@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CASE_STUDIES, hasWorkVisual } from '../data/site';
+import { CASE_STUDIES, hasWorkVisual, type Gallery } from '../data/site';
 import { WorkVisual } from '../components/site/WorkVisual';
+import { BrowserFrame, PhoneFrame } from '../components/site/Frames';
 import { ButtonLink } from '../components/site/Button';
 import NotFoundPage from './NotFoundPage';
 
@@ -12,12 +13,71 @@ const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, 
   </section>
 );
 
+/** Static class names per phone count, so Tailwind keeps them. */
+const PHONE_COLS: Record<number, string> = { 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5', 6: 'lg:grid-cols-6' };
+
+/** A labelled set of screens: a swipeable row of phones on small screens, a grid from tablet up. */
+const GallerySection: React.FC<{ gallery: Gallery }> = ({ gallery }) => {
+  const { shots } = gallery;
+  const id = `gallery-${gallery.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  return (
+    <section aria-labelledby={id} className="border-t border-line pt-8">
+      <h2 id={id} className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+        {gallery.label}
+      </h2>
+      {gallery.frame === 'phone' ? (
+        shots.length === 1 ? (
+          <figure className="mx-auto mt-6 w-full max-w-[260px]">
+            <PhoneFrame shot={shots[0]} sizes="(min-width: 640px) 260px, 70vw" />
+            {shots[0].caption && <figcaption className="mt-3 text-center text-sm text-subtle">{shots[0].caption}</figcaption>}
+          </figure>
+        ) : (
+          <ul
+            className={`-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 ${PHONE_COLS[shots.length] ?? ''}`}
+          >
+            {shots.map((shot) => (
+              <li key={shot.src} className="w-[58%] shrink-0 snap-start sm:w-auto">
+                <figure>
+                  <PhoneFrame shot={shot} cropped sizes="(min-width: 640px) 200px, 58vw" />
+                  {shot.caption && <figcaption className="mt-3 text-center text-sm text-subtle">{shot.caption}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-8">
+          {shots.map((shot, i) => (
+            <li key={shot.src} className={shots.length % 2 === 1 && i === 0 ? 'sm:col-span-2' : ''}>
+              <figure>
+                <BrowserFrame
+                  shot={shot}
+                  url={gallery.url}
+                  sizes={
+                    shots.length % 2 === 1 && i === 0
+                      ? '(min-width: 1152px) 1088px, calc(100vw - 2rem)'
+                      : '(min-width: 1152px) 528px, (min-width: 640px) 46vw, calc(100vw - 2rem)'
+                  }
+                />
+                {shot.caption && <figcaption className="mt-3 text-sm text-subtle">{shot.caption}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+};
+
 const CaseStudyPage: React.FC = () => {
   const { slug } = useParams();
   const index = CASE_STUDIES.findIndex((c) => c.slug === slug);
   if (index === -1) return <NotFoundPage />;
   const study = CASE_STUDIES[index];
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
+  const visual = hasWorkVisual(study);
+  // A browser screenshot is wide, so it gets the full width under the title; phones sit beside it.
+  const wideVisual = study.hero?.frame === 'browser';
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
@@ -36,7 +96,7 @@ const CaseStudyPage: React.FC = () => {
       </nav>
 
       <header className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <div className={hasWorkVisual(study) ? 'lg:col-span-7' : 'lg:col-span-10'}>
+        <div className={visual && !wideVisual ? 'lg:col-span-7' : 'lg:col-span-10'}>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             <span>{study.kind}</span>
             <span aria-hidden="true" className="text-subtle">·</span>
@@ -69,8 +129,18 @@ const CaseStudyPage: React.FC = () => {
             </ul>
           )}
         </div>
-        {hasWorkVisual(study) && (
-          <WorkVisual study={study} priority className="aspect-[16/10] sm:aspect-[4/3] lg:col-span-5" />
+        {visual && (
+          <WorkVisual
+            study={study}
+            priority
+            className={
+              wideVisual
+                ? 'lg:col-span-12'
+                : // A row of five phones is width-bound, so a taller box would only add empty space.
+                  `aspect-[16/10] lg:col-span-5 ${(study.hero?.shots.length ?? 0) >= 5 ? '' : 'sm:aspect-[4/3]'}`
+            }
+            sizes={wideVisual ? '(min-width: 1152px) 1040px, calc(100vw - 4rem)' : undefined}
+          />
         )}
       </header>
 
@@ -103,6 +173,7 @@ const CaseStudyPage: React.FC = () => {
           <Block title="My role">
             <p className="leading-relaxed text-muted">{study.role}</p>
           </Block>
+          {study.built.length > 0 && (
           <Block title="What I built">
             <ul className="space-y-3">
               {study.built.map((item) => (
@@ -113,6 +184,7 @@ const CaseStudyPage: React.FC = () => {
               ))}
             </ul>
           </Block>
+          )}
           <Block title="Outcome">
             <p className="text-lg leading-relaxed text-fg">{study.outcome}</p>
             {study.proof && (
@@ -126,33 +198,16 @@ const CaseStudyPage: React.FC = () => {
               </dl>
             )}
           </Block>
-          {study.screenshots && study.screenshots.length > 2 && (
-            <Block title="More screens">
-              <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                {study.screenshots.slice(2).map((shot) => (
-                  <figure
-                    key={shot.src}
-                    className="flex flex-col items-center rounded-2xl bg-ink-high p-4 ring-1 ring-inset ring-line sm:p-6"
-                  >
-                    <div className="w-full max-w-[200px] overflow-hidden rounded-[1.25rem] border-[4px] border-zinc-800 bg-zinc-950 shadow-xl light:border-zinc-700">
-                      <img
-                        src={shot.src}
-                        alt={shot.alt}
-                        width={shot.width}
-                        height={shot.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="block w-full aspect-[9/19] object-cover object-top"
-                      />
-                    </div>
-                    <figcaption className="mt-3 text-center text-xs text-subtle">{shot.alt}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </Block>
-          )}
         </div>
       </div>
+
+      {study.galleries && study.galleries.length > 0 && (
+        <div className="mt-16 space-y-14">
+          {study.galleries.map((g) => (
+            <GallerySection key={g.label} gallery={g} />
+          ))}
+        </div>
+      )}
 
       <footer className="mt-20 grid gap-6 border-t border-line pt-10 sm:grid-cols-2 sm:items-center">
         <Link to={`/work/${next.slug}`} className="group inline-flex min-h-11 flex-col justify-center">

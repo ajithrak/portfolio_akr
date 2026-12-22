@@ -4,6 +4,9 @@ import { ServicesSection } from '../components/site/ServicesSection';
 import { SelectedWork } from '../components/site/SelectedWork';
 import { ProcessSection } from '../components/site/ProcessSection';
 import { DemosSection } from '../components/site/DemosSection';
+import { VideosSection } from '../components/site/VideosSection';
+import { FaqSection } from '../components/site/FaqSection';
+import { Testimonials } from '../components/site/Testimonials';
 import { AboutTeaser } from '../components/site/AboutTeaser';
 import { ContactSection } from '../components/site/ContactSection';
 
@@ -14,6 +17,9 @@ const HomePage: React.FC = () => (
     <SelectedWork />
     <ProcessSection />
     <DemosSection />
+    <VideosSection />
+    <FaqSection />
+    <Testimonials />
     <AboutTeaser />
     <ContactSection />
   </>

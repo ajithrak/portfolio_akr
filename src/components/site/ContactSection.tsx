@@ -11,6 +11,7 @@ import {
   LuLoaderCircle,
   LuCircleCheck,
   LuCircleAlert,
+  LuCalendarClock,
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa';
 import {
@@ -158,6 +159,24 @@ export const ContactSection: React.FC = () => {
                   )}
                 </span>
               </button>
+            </li>
+            <li>
+              <a
+                href={SITE.bookCallUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center gap-3 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-accent/50"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-soft">
+                  <LuCalendarClock className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium text-fg">Book a call</span>
+                  <span className="block text-xs text-subtle">30 minutes, pick a time that suits you</span>
+                </span>
+                <span aria-hidden="true" className="text-muted">↗</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
             </li>
             <li className="grid grid-cols-2 gap-3">
               <a
