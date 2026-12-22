@@ -27,6 +27,10 @@ const REGIONS = {
   site: region('^export const SITE = ', '^} as const;'),
   services: region('^export const SERVICES', '^];'),
   process: region('^export const PROCESS', '^];'),
+  fixedPriceJobs: region('^export const FIXED_PRICE_JOBS', '^];'),
+  videos: region('^export const VIDEOS', '^];'),
+  faq: region('^export const FAQ', '^];'),
+  testimonials: region('^export const TESTIMONIALS', ';$'),
   caseStudies: region('^export const CASE_STUDIES', '^];'),
   experience: region('^export const EXPERIENCE', '^];'),
   skills: region('^export const SKILLS', '^];'),
@@ -58,11 +62,26 @@ export const pageSources = () => {
         `${SECTION}/SelectedWork.tsx`,
         `${SECTION}/ProcessSection.tsx`,
         `${SECTION}/DemosSection.tsx`,
+        `${SECTION}/VideosSection.tsx`,
+        `${SECTION}/FaqSection.tsx`,
+        `${SECTION}/Testimonials.tsx`,
+        `${SECTION}/WorkVisual.tsx`,
+        `${SECTION}/Frames.tsx`,
         `${SECTION}/AboutTeaser.tsx`,
         `${SECTION}/ContactSection.tsx`,
         'src/data/templatesData.ts',
       ],
-      regions: [REGIONS.site, REGIONS.services, REGIONS.process, REGIONS.caseStudies, REGIONS.featuredDemos],
+      regions: [
+        REGIONS.site,
+        REGIONS.services,
+        REGIONS.fixedPriceJobs,
+        REGIONS.videos,
+        REGIONS.faq,
+        REGIONS.testimonials,
+        REGIONS.process,
+        REGIONS.caseStudies,
+        REGIONS.featuredDemos,
+      ],
     },
     '/work': {
       files: ['src/pages/WorkIndexPage.tsx', `${SECTION}/SelectedWork.tsx`],
@@ -71,12 +90,12 @@ export const pageSources = () => {
   };
   for (const slug of caseStudySlugs()) {
     pages[`/work/${slug}`] = {
-      files: ['src/pages/CaseStudyPage.tsx', `${SECTION}/WorkVisual.tsx`, `public/work/${slug}`],
+      files: ['src/pages/CaseStudyPage.tsx', `${SECTION}/WorkVisual.tsx`, `${SECTION}/Frames.tsx`, `public/images/work/${slug}`],
       regions: [REGIONS.study(slug)],
     };
   }
   pages['/about'] = {
-    files: ['src/pages/AboutPage.tsx'],
+    files: ['src/pages/AboutPage.tsx', `${SECTION}/AboutTeaser.tsx`, 'public/images/about'],
     regions: [REGIONS.site, REGIONS.experience, REGIONS.skills],
   };
   pages['/privacy'] = {

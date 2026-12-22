@@ -1,6 +1,7 @@
 import React from 'react';
 import { SITE } from '../../data/site';
-import { ButtonLink } from './Button';
+import { Link } from 'react-router-dom';
+import { BookCallButton, ButtonLink } from './Button';
 
 const FACTS = [
   { term: 'Experience', detail: SITE.experience },
@@ -62,10 +63,16 @@ export const HeroSection: React.FC = () => (
             Start a project
             <span aria-hidden="true">→</span>
           </ButtonLink>
-          <ButtonLink to="/#work" variant="secondary" className="justify-center">
-            See my work
-          </ButtonLink>
+          <BookCallButton className="justify-center" />
         </div>
+        <p style={rise(0.21)} className="rise-in mt-4">
+          <Link
+            to="/#work"
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent-soft underline-offset-4 hover:text-fg hover:underline"
+          >
+            See my work <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </div>
 
       <dl

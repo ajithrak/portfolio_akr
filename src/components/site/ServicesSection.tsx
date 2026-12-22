@@ -1,5 +1,6 @@
 import React from 'react';
-import { SERVICES } from '../../data/site';
+import { FIXED_PRICE_JOBS, SERVICES } from '../../data/site';
+import { BookCallButton } from './Button';
 import { Reveal, SectionLabel } from './Reveal';
 
 const SERVICE_SVGS = [
@@ -48,6 +49,38 @@ export const ServicesSection: React.FC = () => (
           </li>
         ))}
       </ul>
+
+      {/* Small fixed-price jobs. Prices are editable in FIXED_PRICE_JOBS (src/data/site.ts). */}
+      <Reveal className="lg:col-span-8 lg:col-start-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 id="fixed-price-title" className="text-xl font-semibold tracking-tight text-fg">
+            Small fixed-price jobs
+          </h3>
+          <span className="rounded-full px-2.5 py-0.5 font-mono text-[11px] text-muted ring-1 ring-inset ring-line-strong">
+            React / Next.js only
+          </span>
+        </div>
+        <ul aria-labelledby="fixed-price-title" className="mt-4 border-t border-line">
+          {FIXED_PRICE_JOBS.map((job) => (
+            <li
+              key={job.title}
+              className="grid gap-1 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6"
+            >
+              <div>
+                <p className="font-medium text-fg">{job.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{job.description}</p>
+              </div>
+              <p className="text-sm text-muted sm:text-right">
+                from <span className="text-lg font-semibold text-fg">{job.price}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-muted">Bigger or unclear scope? I'll quote a fixed price after a call.</p>
+          <BookCallButton size="sm" />
+        </div>
+      </Reveal>
     </div>
   </section>
 );

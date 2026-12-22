@@ -23,6 +23,30 @@ const AboutPage: React.FC = () => (
           </Link>
           .
         </p>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          <li>
+            <a
+              href={SITE.gitHubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 font-medium text-accent-soft underline-offset-4 hover:text-fg hover:underline"
+            >
+              GitHub <span aria-hidden="true">↗</span>
+              <span className="sr-only">: github.com/ajithrak (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 font-medium text-accent-soft underline-offset-4 hover:text-fg hover:underline"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
       </div>
       <div className="lg:col-span-4 lg:justify-self-end">
         <AboutPortrait className="w-40 sm:w-52 lg:w-56" />
