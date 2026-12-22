@@ -36,11 +36,6 @@
       "permanent": true
     },
     {
-      "source": "/ford-parts",
-      "destination": "/work/auto-parts-marketplace",
-      "permanent": true
-    },
-    {
       "source": "/fintech",
       "destination": "/work/banking-platform",
       "permanent": true

@@ -1,7 +1,8 @@
 import React from 'react';
-import { SITE } from '../../data/site';
+import { HERO_PICTURE, HERO_PICTURE_SIZES, SITE } from '../../data/site';
 import { Link } from 'react-router-dom';
 import { BookCallButton, ButtonLink } from './Button';
+import { ThemedImage } from './ThemedImage';
 
 const FACTS = [
   { term: 'Experience', detail: SITE.experience },
@@ -54,8 +55,8 @@ export const HeroSection: React.FC = () => (
           style={rise(0.12)}
           className="rise-in mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted sm:text-xl"
         >
-          I'm Ajith. I help startups and growing businesses go from Figma to a fast, working product in React, Next.js
-          and React Native.
+          I'm Ajith. I help AI SaaS, e-commerce and healthcare teams go from Figma to a fast, working product in React,
+          Next.js and React Native.
         </p>
 
         <div style={rise(0.18)} className="rise-in mt-8 flex flex-col gap-3 sm:flex-row">
@@ -77,18 +78,7 @@ export const HeroSection: React.FC = () => (
 
       {/* No entrance fade here: an image that starts transparent would delay LCP. */}
       <div className="mx-auto w-full max-w-[280px] self-center transition-transform duration-500 ease-out sm:max-w-[340px] lg:col-span-5 lg:max-w-[440px] motion-safe:hover:-translate-y-1.5">
-        <img
-          src="/images/hero/layers.webp"
-          srcSet="/images/hero/layers-560.webp 560w, /images/hero/layers.webp 880w"
-          sizes="(min-width: 1024px) 440px, (min-width: 640px) 340px, 280px"
-          alt="Layered illustration: design, components, code and a shipped app"
-          width={880}
-          height={722}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="hero-float block h-auto w-full"
-        />
+        <ThemedImage picture={HERO_PICTURE} sizes={HERO_PICTURE_SIZES} priority className="hero-float" />
       </div>
 
       <dl

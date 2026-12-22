@@ -36,7 +36,7 @@ export const SiteHeader: React.FC = () => {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 lg:gap-8">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link

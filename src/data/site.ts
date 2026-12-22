@@ -30,6 +30,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: 'Services', href: '/#services' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
@@ -74,7 +75,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** Small fixed-price jobs, shown under Services. Prices are starting points; edit them here. */
+/** Small fixed-price jobs, shown in the Pricing section. Prices are starting points; edit them here. */
 export interface FixedPriceJob {
   title: string;
   price: string;
@@ -82,12 +83,22 @@ export interface FixedPriceJob {
 }
 
 export const FIXED_PRICE_JOBS: FixedPriceJob[] = [
-  { title: 'Bug fix', price: '$49', description: 'One bug, fixed and tested, within 48h.' },
+  { title: 'Bug fix (React / Next.js)', price: '$49', description: 'One bug, fixed and tested, within 48h.' },
   { title: 'UI fix / polish', price: '$79', description: 'One screen or component, pixel-matched.' },
+  {
+    title: 'Figma to React component',
+    price: '$69',
+    description: 'One complex component, responsive, with its variants.',
+  },
+  {
+    title: 'React Native bug fix',
+    price: '$59',
+    description: 'One iOS/Android app bug, fixed and tested on both platforms.',
+  },
   {
     title: 'Performance audit + fixes',
     price: '$199',
-    description: 'Lighthouse and Core Web Vitals audit, the top fixes, and a before/after report.',
+    description: 'Lighthouse/Core Web Vitals audit, top fixes, before/after report.',
   },
   { title: 'Landing page', price: '$349', description: 'Figma to Next.js, up to 7 sections, responsive.' },
 ];
@@ -160,9 +171,33 @@ export interface Shot {
   caption?: string;
 }
 
+/** A picture with a version for each site theme. Both have the same size. */
+export interface ThemedPicture {
+  dark: { src: string; small: string };
+  light: { src: string; small: string };
+  /** Pixel width of the `small` files, for srcset. */
+  smallWidth: number;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** Hero illustration on the homepage. `sizes` is shared with its preload in scripts/prerender.mjs. */
+export const HERO_PICTURE: ThemedPicture = {
+  dark: { src: '/images/hero/layers.webp', small: '/images/hero/layers-560.webp' },
+  light: { src: '/images/hero/layers-light.webp', small: '/images/hero/layers-light-560.webp' },
+  smallWidth: 560,
+  width: 880,
+  height: 722,
+  alt: 'Layered illustration: design, components, code and a shipped app',
+};
+export const HERO_PICTURE_SIZES = '(min-width: 1024px) 440px, (min-width: 640px) 340px, 280px';
+
+/** Width of a case study's illustration under its title, also shared with its preload. */
+export const STUDY_PICTURE_SIZES = '(min-width: 1152px) 1088px, calc(100vw - 2rem)';
+
 export interface MediaSet {
-  /** 'illustration' is a finished picture shown without a device frame. */
-  frame: 'phone' | 'browser' | 'illustration';
+  frame: 'phone' | 'browser';
   /** Domain shown in the browser frame's address bar. */
   url?: string;
   shots: Shot[];
@@ -193,6 +228,8 @@ export interface CaseStudy {
    * converted to WebP in public/images/work/<slug>/. Never generated or mocked screens. NDA projects have none.
    */
   hero?: MediaSet;
+  /** Used instead of `hero` when real screenshots can't be shown (NDA work). */
+  illustration?: ThemedPicture;
   galleries?: Gallery[];
   /** Verified, sourced figures only. */
   proof?: { label: string; source: string }[];
@@ -650,17 +687,19 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     outcome: 'Still in development, so there are no results to share yet.',
-    hero: {
-      frame: 'illustration',
-      shots: [
-        {
-          src: '/images/work/auto-parts-marketplace/illustration.webp',
-          small: '/images/work/auto-parts-marketplace/illustration-640.webp',
-          alt: 'Illustration of an automotive parts marketplace (client work under NDA)',
-          width: 1280,
-          height: 800,
-        },
-      ],
+    illustration: {
+      dark: {
+        src: '/images/work/auto-parts-marketplace/illustration.webp',
+        small: '/images/work/auto-parts-marketplace/illustration-640.webp',
+      },
+      light: {
+        src: '/images/work/auto-parts-marketplace/illustration-light.webp',
+        small: '/images/work/auto-parts-marketplace/illustration-light-640.webp',
+      },
+      smallWidth: 640,
+      width: 1280,
+      height: 800,
+      alt: 'Illustration of an automotive parts marketplace (client work under NDA)',
     },
     featured: true,
   },
@@ -751,4 +790,4 @@ export const SKILLS: { category: string; skills: string[] }[] = [
 export const FEATURED_DEMO_SLUGS = ['fintech', 'healthcare', 'ecommerce', 'cleaning'] as const;
 
 /** True when a case study has real screenshots to show (NDA projects have none). */
-export const hasWorkVisual = (study: CaseStudy) => Boolean(study.hero?.shots.length);
+export const hasWorkVisual = (study: CaseStudy) => Boolean(study.illustration || study.hero?.shots.length);

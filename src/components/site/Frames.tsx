@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Shot } from '../../data/site';
-import { imgLoad } from './imgLoad';
 
 interface FrameProps {
   shot: Shot;
@@ -9,6 +8,9 @@ interface FrameProps {
   sizes?: string;
   className?: string;
 }
+
+const imgLoad = (priority: boolean) =>
+  priority ? ({ loading: 'eager', fetchPriority: 'high' } as const) : ({ loading: 'lazy' } as const);
 
 /**
  * A phone bezel around one real app screenshot.

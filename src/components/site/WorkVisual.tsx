@@ -1,7 +1,7 @@
 import React from 'react';
 import type { CaseStudy } from '../../data/site';
 import { BrowserFrame, PhoneFrame } from './Frames';
-import { imgLoad } from './imgLoad';
+import { ThemedImage } from './ThemedImage';
 
 /** Phone widths by how many phones share the row. Static class names so Tailwind keeps them. */
 const phoneWidth = (count: number) =>
@@ -13,7 +13,7 @@ const STAGGER = ['translate-y-4 sm:translate-y-6', 'translate-y-2 sm:translate-y
 
 /**
  * The visual on a work card and at the top of a case study: real screenshots in a phone
- * or browser frame, or a labelled illustration for NDA work. A study with no `hero` renders nothing.
+ * or browser frame, or a labelled illustration for NDA work. A study with neither renders nothing.
  */
 export const WorkVisual: React.FC<{
   study: CaseStudy;
@@ -24,28 +24,22 @@ export const WorkVisual: React.FC<{
   /** On a work card: honours `cardShots`. */
   card?: boolean;
 }> = ({ study, className = '', priority = false, sizes, card = false }) => {
-  const hero = study.hero;
-  if (!hero?.shots.length) return null;
   const frame = `relative overflow-hidden rounded-2xl bg-ink-high ring-1 ring-inset ring-line ${className}`;
 
-  if (hero.frame === 'illustration') {
-    const shot = hero.shots[0];
+  if (study.illustration) {
     return (
       <div className={frame}>
-        <img
-          src={shot.src}
-          srcSet={shot.small ? `${shot.small} 640w, ${shot.src} ${shot.width}w` : undefined}
+        <ThemedImage
+          picture={study.illustration}
+          priority={priority}
           sizes={sizes ?? '(min-width: 1152px) 524px, (min-width: 640px) 46vw, calc(100vw - 2rem)'}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          decoding="async"
-          {...imgLoad(priority)}
-          className="block h-auto w-full"
         />
       </div>
     );
   }
+
+  const hero = study.hero;
+  if (!hero?.shots.length) return null;
 
   if (hero.frame === 'browser') {
     return (

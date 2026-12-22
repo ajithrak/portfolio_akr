@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CASE_STUDIES, hasWorkVisual, type Gallery } from '../data/site';
+import { CASE_STUDIES, STUDY_PICTURE_SIZES, hasWorkVisual, type Gallery } from '../data/site';
 import { WorkVisual } from '../components/site/WorkVisual';
 import { BrowserFrame, PhoneFrame } from '../components/site/Frames';
 import { ButtonLink } from '../components/site/Button';
@@ -139,7 +139,13 @@ const CaseStudyPage: React.FC = () => {
                 : // A row of five phones is width-bound, so a taller box would only add empty space.
                   `aspect-[16/10] lg:col-span-5 ${(study.hero?.shots.length ?? 0) >= 5 ? '' : 'sm:aspect-[4/3]'}`
             }
-            sizes={wideVisual ? '(min-width: 1152px) 1040px, calc(100vw - 4rem)' : undefined}
+            sizes={
+              study.illustration
+                ? STUDY_PICTURE_SIZES
+                : wideVisual
+                  ? '(min-width: 1152px) 1040px, calc(100vw - 4rem)'
+                  : undefined
+            }
           />
         )}
       </header>
