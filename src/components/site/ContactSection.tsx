@@ -24,6 +24,7 @@ import {
 } from '../../lib/contact';
 import { SITE } from '../../data/site';
 import { Reveal, SectionLabel } from './Reveal';
+import { SocialLinks } from './SocialLinks';
 
 // EmailJS IDs are public by design and can be overridden with VITE_EMAILJS_* env vars.
 // The template params user_name, user_email, project_type and message must match the template.
@@ -201,6 +202,8 @@ export const ContactSection: React.FC = () => {
               </a>
             </li>
           </ul>
+
+          <SocialLinks className="mt-6" />
 
           <dl className="mt-6 space-y-2 text-sm text-muted">
             <div className="flex items-center gap-2">

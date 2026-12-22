@@ -37,7 +37,7 @@ export const HeroSection: React.FC = () => (
     />
 
     <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-12 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16 xl:pt-20">
-      <div className="lg:col-span-8">
+      <div className="lg:col-span-7">
         <p className="rise-in font-mono text-xs uppercase tracking-[0.18em] text-muted">
           <span className="text-accent">frontend.layer</span> · Freelance web and mobile development
         </p>
@@ -75,9 +75,25 @@ export const HeroSection: React.FC = () => (
         </p>
       </div>
 
+      {/* No entrance fade here: an image that starts transparent would delay LCP. */}
+      <div className="mx-auto w-full max-w-[280px] self-center transition-transform duration-500 ease-out sm:max-w-[340px] lg:col-span-5 lg:max-w-[440px] motion-safe:hover:-translate-y-1.5">
+        <img
+          src="/images/hero/layers.webp"
+          srcSet="/images/hero/layers-560.webp 560w, /images/hero/layers.webp 880w"
+          sizes="(min-width: 1024px) 440px, (min-width: 640px) 340px, 280px"
+          alt="Layered illustration: design, components, code and a shipped app"
+          width={880}
+          height={722}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="hero-float block h-auto w-full"
+        />
+      </div>
+
       <dl
         style={rise(0.24)}
-        className="rise-in grid gap-6 self-end border-t border-line pt-8 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+        className="rise-in grid gap-6 border-t border-line pt-8 sm:grid-cols-3 lg:col-span-12"
       >
         {FACTS.map((fact) => (
           <div key={fact.term}>

@@ -28,6 +28,9 @@ const setTag = (html, pattern, replacement, label) => {
 const BUSINESS_ID = `${SITE.url}/#business`;
 const PERSON_ID = `${SITE.url}/#person`;
 
+/** The frontend.layer profiles: they belong to both the business and the person behind it. */
+const BRAND_PROFILES = [SITE.youTubeUrl, SITE.xUrl, SITE.instagramUrl, SITE.threadsUrl];
+
 const personRef = () => ({ '@type': 'Person', '@id': PERSON_ID, name: SITE.fullName, url: `${SITE.url}/about` });
 
 /** The Person's own details, shared by the homepage graph and the /about ProfilePage. */
@@ -39,7 +42,7 @@ const personCore = () => ({
   jobTitle: 'Senior Frontend Engineer',
   url: `${SITE.url}/about`,
   image: `${SITE.url}/og-image.png`,
-  sameAs: [SITE.linkedInUrl, SITE.gitHubUrl],
+  sameAs: [SITE.linkedInUrl, SITE.gitHubUrl, ...BRAND_PROFILES],
 });
 
 const homeGraph = () => [
@@ -52,6 +55,7 @@ const homeGraph = () => [
     image: `${SITE.url}/og-image.png`,
     description: PAGES[0].description,
     areaServed: 'Worldwide',
+    sameAs: BRAND_PROFILES,
     founder: { '@id': PERSON_ID },
     makesOffer: SERVICES.map((s) => ({
       '@type': 'Offer',

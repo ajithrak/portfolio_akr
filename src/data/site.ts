@@ -1,7 +1,8 @@
 // Content for the frontend.layer site. Rules this file follows:
 // - First person ("I"), never "we".
 // - No invented clients, testimonials, numbers or results.
-// - The bank client is never named; the parts marketplace's employer and brand are never named.
+// - The bank client is never named; the parts marketplace's car brand is never named.
+//   The marketplace case study doesn't name its employer either (it appears only in TEAMS).
 
 export const SITE = {
   name: 'frontend.layer',
@@ -21,6 +22,9 @@ export const SITE = {
   /** Plain Calendly link: no embedded widget or script, so pages stay fast. */
   bookCallUrl: 'https://calendly.com/frontendlayer/30min',
   youTubeUrl: 'https://www.youtube.com/@frontend-layer',
+  xUrl: 'https://x.com/frontendlayer',
+  instagramUrl: 'https://www.instagram.com/frontend.layer/',
+  threadsUrl: 'https://www.threads.com/@frontend.layer',
   experience: '8 years in tech, 6 in frontend',
 } as const;
 
@@ -30,6 +34,16 @@ export const NAV_LINKS = [
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ] as const;
+
+/** "Teams I've built for" strip under the hero. Text only, no logos. */
+export const TEAMS: string[] = [
+  'Photon Interactive',
+  'OnTrac AI',
+  'CareMe Health',
+  'Tamil Nadu Food Safety Department',
+  'Trawelmart',
+  'a large global bank (via Photon)',
+];
 
 export interface Service {
   title: string;
@@ -118,13 +132,15 @@ export const TESTIMONIALS: Testimonial[] = [];
 export interface ProcessStep {
   title: string;
   description: string;
+  /** What the client has in hand after this step. */
+  gets: string;
 }
 
 export const PROCESS: ProcessStep[] = [
-  { title: 'Scope', description: 'We agree what to build, the price and the timeline in writing.' },
-  { title: 'Design', description: 'You see and approve the screens in Figma first.' },
-  { title: 'Build', description: 'You get regular updates and a preview link.' },
-  { title: 'Launch', description: 'I release it, test it and hand everything over.' },
+  { title: 'Scope', description: 'We agree what to build, the price and the timeline in writing.', gets: 'Written quote & timeline' },
+  { title: 'Design', description: 'You see and approve the screens in Figma first.', gets: 'Figma link to approve' },
+  { title: 'Build', description: 'You get regular updates and a preview link.', gets: 'Preview link + regular updates' },
+  { title: 'Launch', description: 'I release it, test it and hand everything over.', gets: 'Release, testing & handover' },
 ];
 
 export interface StackGroup {
@@ -145,10 +161,13 @@ export interface Shot {
 }
 
 export interface MediaSet {
-  frame: 'phone' | 'browser';
+  /** 'illustration' is a finished picture shown without a device frame. */
+  frame: 'phone' | 'browser' | 'illustration';
   /** Domain shown in the browser frame's address bar. */
   url?: string;
   shots: Shot[];
+  /** On work cards, show only the first N shots so they can be larger. */
+  cardShots?: number;
 }
 
 export interface Gallery extends MediaSet {
@@ -233,6 +252,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcome: 'Released on the App Store and Google Play.',
     hero: {
       frame: "phone",
+      cardShots: 3,
       shots: [
         {
           src: "/images/work/careme-health/app-home.webp",
@@ -630,6 +650,18 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     outcome: 'Still in development, so there are no results to share yet.',
+    hero: {
+      frame: 'illustration',
+      shots: [
+        {
+          src: '/images/work/auto-parts-marketplace/illustration.webp',
+          small: '/images/work/auto-parts-marketplace/illustration-640.webp',
+          alt: 'Illustration of an automotive parts marketplace (client work under NDA)',
+          width: 1280,
+          height: 800,
+        },
+      ],
+    },
     featured: true,
   },
   {

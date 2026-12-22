@@ -76,8 +76,8 @@ const CaseStudyPage: React.FC = () => {
   const study = CASE_STUDIES[index];
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
   const visual = hasWorkVisual(study);
-  // A browser screenshot is wide, so it gets the full width under the title; phones sit beside it.
-  const wideVisual = study.hero?.frame === 'browser';
+  // A browser screenshot or illustration is wide, so it gets the full width under the title; phones sit beside it.
+  const wideVisual = visual && study.hero?.frame !== 'phone';
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">

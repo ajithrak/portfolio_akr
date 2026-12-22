@@ -25,6 +25,7 @@ const SECTION = 'src/components/site';
 const region = (start, end) => ({ start, end });
 const REGIONS = {
   site: region('^export const SITE = ', '^} as const;'),
+  teams: region('^export const TEAMS', '^];'),
   services: region('^export const SERVICES', '^];'),
   process: region('^export const PROCESS', '^];'),
   fixedPriceJobs: region('^export const FIXED_PRICE_JOBS', '^];'),
@@ -58,6 +59,8 @@ export const pageSources = () => {
       files: [
         'src/pages/HomePage.tsx',
         `${SECTION}/HeroSection.tsx`,
+        'public/images/hero',
+        `${SECTION}/TeamsStrip.tsx`,
         `${SECTION}/ServicesSection.tsx`,
         `${SECTION}/SelectedWork.tsx`,
         `${SECTION}/ProcessSection.tsx`,
@@ -69,10 +72,12 @@ export const pageSources = () => {
         `${SECTION}/Frames.tsx`,
         `${SECTION}/AboutTeaser.tsx`,
         `${SECTION}/ContactSection.tsx`,
+        `${SECTION}/SocialLinks.tsx`,
         'src/data/templatesData.ts',
       ],
       regions: [
         REGIONS.site,
+        REGIONS.teams,
         REGIONS.services,
         REGIONS.fixedPriceJobs,
         REGIONS.videos,

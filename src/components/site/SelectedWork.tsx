@@ -31,7 +31,7 @@ export const WorkCard: React.FC<{ study: CaseStudy; index: number; headingLevel?
         )}
       </div>
       {showVisual && (
-        <WorkVisual study={study} className="mt-5 aspect-[16/10] transition-colors group-hover:ring-accent/40" />
+        <WorkVisual study={study} card className="mt-5 aspect-[16/10] transition-colors group-hover:ring-accent/40" />
       )}
       <p className="mt-5 text-sm text-muted">
         {study.kind} <span aria-hidden="true" className="text-subtle">·</span> {study.platforms}
