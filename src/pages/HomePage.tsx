@@ -16,15 +16,15 @@ const HomePage: React.FC = () => (
   <>
     <HeroSection />
     <TeamsStrip />
+    <SelectedWork />
+    <Testimonials />
     <ServicesSection />
     <PricingSection />
-    <SelectedWork />
     <ProcessSection />
     <DemosSection />
     <VideosSection />
-    <FaqSection />
-    <Testimonials />
     <AboutTeaser />
+    <FaqSection />
     <ContactSection />
   </>
 );

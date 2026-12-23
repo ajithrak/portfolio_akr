@@ -24,12 +24,12 @@ interface LegalLayoutProps {
 export const LegalLayout: React.FC<LegalLayoutProps> = ({ eyebrow, title, intro, children }) => (
   <article className="mx-auto max-w-3xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
     <header>
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{eyebrow}</p>
+      <p className="text-sm font-medium text-muted">{eyebrow}</p>
       <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl">
         {title}
       </h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">{intro}</p>
-      <p className="mt-4 font-mono text-xs text-subtle">Last updated: {SITE.policyUpdated}</p>
+      <p className="mt-4 text-sm text-subtle">Last updated: {SITE.policyUpdated}</p>
     </header>
 
     <div className="mt-12 space-y-10">{children}</div>

@@ -21,8 +21,6 @@ const {
   SITE,
   SERVICES,
   CASE_STUDIES,
-  HERO_PICTURE,
-  HERO_PICTURE_SIZES,
   STUDY_PICTURE_SIZES,
 } = await import(ssrEntry);
 
@@ -205,7 +203,6 @@ for (const { file } of Object.values(SOCIAL_IMAGES)) {
 // --- Themed picture preload -------------------------------------------------------
 /** The light/dark picture at the top of a page (see ThemedImage.tsx), or null. */
 const topPicture = (page) => {
-  if (page.path === '/') return { picture: HERO_PICTURE, sizes: HERO_PICTURE_SIZES };
   const study = CASE_STUDIES.find((c) => page.path === `/work/${c.slug}`);
   return study?.illustration ? { picture: study.illustration, sizes: STUDY_PICTURE_SIZES } : null;
 };

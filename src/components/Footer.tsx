@@ -8,7 +8,7 @@ const LINK = 'inline-flex min-h-11 items-center text-sm text-muted transition-co
 
 export const Footer: React.FC = () => (
   <footer className="border-t border-line bg-ink">
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div>
           <Link to="/" aria-label="frontend.layer, home" className="inline-flex min-h-11 items-center">
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 frontend.layer · {SITE.location}</p>
+        <p>© 2026 frontend.layer, {SITE.location}</p>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-6">
           <Link to="/privacy" className="inline-flex min-h-11 items-center transition-colors hover:text-fg sm:min-h-0">
             Privacy

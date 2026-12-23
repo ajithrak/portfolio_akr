@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { SiteHeader } from './components/site/SiteHeader';
 import { ScrollManager } from './components/site/ScrollManager';
-import { RevealManager } from './components/site/RevealManager';
+import { PageSpecs } from './components/site/ViewSwitch';
 import { HeadManager } from './components/site/HeadManager';
 import { ErrorBoundary } from './components/site/ErrorBoundary';
 import { Footer } from './components/Footer';
@@ -76,13 +76,13 @@ export const AppShell: React.FC = () => {
   return (
     <div className="flex min-h-screen flex-col bg-ink text-fg antialiased">
       <ScrollManager />
-      <RevealManager />
       <HeadManager />
       <SiteHeader />
-      <main id="main" className="flex-1">
+      <main id="main" className="relative flex-1">
         <ErrorBoundary resetKey={pathname}>
           <AppRoutes />
         </ErrorBoundary>
+        <PageSpecs page={pathname} />
       </main>
       <Footer />
     </div>

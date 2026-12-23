@@ -11,8 +11,6 @@ export {
   SITE,
   SERVICES,
   CASE_STUDIES,
-  HERO_PICTURE,
-  HERO_PICTURE_SIZES,
   STUDY_PICTURE_SIZES,
 } from './data/site';
 

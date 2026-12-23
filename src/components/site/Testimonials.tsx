@@ -1,6 +1,6 @@
 import React from 'react';
 import { TESTIMONIALS } from '../../data/site';
-import { Reveal, SectionLabel } from './Reveal';
+import { SectionLabel } from './Reveal';
 
 /**
  * Client quotes. Renders nothing while TESTIMONIALS (src/data/site.ts) is empty.
@@ -10,16 +10,16 @@ export const Testimonials: React.FC = () => {
   if (TESTIMONIALS.length === 0) return null;
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-        <Reveal className="max-w-2xl">
+      <div className="mx-auto max-w-[80rem] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div className="max-w-2xl">
           <SectionLabel>Testimonials</SectionLabel>
           <h2 id="testimonials-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
             What clients say
           </h2>
-        </Reveal>
+        </div>
         <ul className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
           {TESTIMONIALS.map((t, i) => (
-            <Reveal as="li" key={t.name + i} delay={i * 0.05} className="border-t border-line pt-6">
+            <li key={t.name + i} className="border-t border-line pt-6">
               <figure>
                 <blockquote className="text-lg leading-relaxed text-fg">“{t.quote}”</blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
@@ -40,7 +40,7 @@ export const Testimonials: React.FC = () => {
                   )}
                 </figcaption>
               </figure>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>

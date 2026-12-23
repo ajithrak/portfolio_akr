@@ -5,11 +5,10 @@ import { ButtonLink } from '../components/site/Button';
 import { AboutPortrait } from '../components/site/AboutTeaser';
 
 const AboutPage: React.FC = () => (
-  <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+  <div className="mx-auto max-w-[80rem] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
     <header className="grid items-end gap-8 lg:grid-cols-12">
       <div className="lg:col-span-8">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">About</p>
-        <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl">
+        <h1 className="mt-4 text-balance text-5xl font-semibold tracking-[-0.045em] text-fg sm:text-7xl">
           I'm Ajith, a senior frontend engineer.
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted">
@@ -54,14 +53,14 @@ const AboutPage: React.FC = () => (
     </header>
 
     <section aria-labelledby="experience-title" className="mt-20">
-      <h2 id="experience-title" className="text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-3xl">
+      <h2 id="experience-title" className="text-3xl font-semibold tracking-[-0.035em] text-fg sm:text-4xl">
         Experience
       </h2>
       <ol className="mt-8 border-t border-line">
         {EXPERIENCE.map((job) => (
           <li key={job.role + job.period} className="grid gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
-              <p className="font-mono text-xs text-subtle">{job.period}</p>
+              <p className="text-sm text-subtle">{job.period}</p>
               <h3 className="mt-2 text-lg font-semibold text-fg">{job.role}</h3>
               <p className="mt-1 text-sm text-muted">{job.company}</p>
             </div>
@@ -79,13 +78,13 @@ const AboutPage: React.FC = () => (
     </section>
 
     <section aria-labelledby="skills-title" className="mt-20">
-      <h2 id="skills-title" className="text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-3xl">
+      <h2 id="skills-title" className="text-3xl font-semibold tracking-[-0.035em] text-fg sm:text-4xl">
         Skills
       </h2>
       <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
         {SKILLS.map((group) => (
           <div key={group.category} className="bg-ink p-6">
-            <dt className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{group.category}</dt>
+            <dt className="text-sm font-medium text-muted">{group.category}</dt>
             <dd className="mt-3 leading-relaxed text-fg">{group.skills.join(', ')}</dd>
           </div>
         ))}

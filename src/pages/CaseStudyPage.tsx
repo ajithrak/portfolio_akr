@@ -8,7 +8,7 @@ import NotFoundPage from './NotFoundPage';
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="border-t border-line pt-8">
-    <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{title}</h2>
+    <h2 className="text-sm font-medium text-muted">{title}</h2>
     <div className="mt-4">{children}</div>
   </section>
 );
@@ -22,7 +22,7 @@ const GallerySection: React.FC<{ gallery: Gallery }> = ({ gallery }) => {
   const id = `gallery-${gallery.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   return (
     <section aria-labelledby={id} className="border-t border-line pt-8">
-      <h2 id={id} className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+      <h2 id={id} className="text-sm font-medium text-muted">
         {gallery.label}
       </h2>
       {gallery.frame === 'phone' ? (
@@ -80,7 +80,7 @@ const CaseStudyPage: React.FC = () => {
   const wideVisual = visual && study.hero?.frame !== 'phone';
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+    <article className="mx-auto max-w-[80rem] px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <li>
@@ -102,12 +102,12 @@ const CaseStudyPage: React.FC = () => {
             <span aria-hidden="true" className="text-subtle">·</span>
             <span>{study.platforms}</span>
             {study.status && (
-              <span className="ml-1 rounded-full border border-accent/40 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent-soft">
+              <span className="ml-1 rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent-soft">
                 {study.status}
               </span>
             )}
           </p>
-          <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-fg sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.045em] text-fg sm:text-7xl">
             {study.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{study.summary}</p>
@@ -155,13 +155,13 @@ const CaseStudyPage: React.FC = () => {
           <div className="space-y-8 lg:sticky lg:top-28">
             {study.stack.map((group) => (
               <div key={group.label}>
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{group.label}</h2>
+                <h2 className="text-sm font-medium text-muted">{group.label}</h2>
                 {group.note && <p className="mt-2 text-sm text-subtle">{group.note}</p>}
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-md bg-fg/[0.04] px-2.5 py-1 font-mono text-xs text-fg ring-1 ring-inset ring-line"
+                      className="rounded-md bg-fg/[0.04] px-2.5 py-1 text-sm text-fg ring-1 ring-inset ring-line"
                     >
                       {item}
                     </li>

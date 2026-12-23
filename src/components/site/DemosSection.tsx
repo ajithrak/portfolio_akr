@@ -2,61 +2,46 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { TEMPLATES_DATA } from '../../data/templatesData';
 import { FEATURED_DEMO_SLUGS } from '../../data/site';
-import { Reveal, SectionLabel } from './Reveal';
 
 const featured = FEATURED_DEMO_SLUGS.map((slug) => TEMPLATES_DATA.find((t) => t.slug === slug)!).filter(Boolean);
 
-export const DemoLabel: React.FC = () => (
-  <span className="inline-flex self-start items-center rounded-full bg-amber-300/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/25 light:bg-amber-100 light:text-amber-900 light:ring-amber-700/25">
-    Demo project, not client work
-  </span>
-);
-
 export const DemosSection: React.FC = () => (
-  <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink-raised/40">
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-      <Reveal className="max-w-2xl">
-        <SectionLabel>Demos</SectionLabel>
-        <h2 id="demos-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
+  <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink-raised">
+    <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <h2
+          id="demos-title"
+          data-spec="text"
+          className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl lg:col-span-7"
+        >
           Click through a working demo
         </h2>
-        <p className="mt-4 leading-relaxed text-muted">
-          Templates I built to show the kind of product I can make for you. They're demo projects, not client work,
-          and every screen is clickable.
+        <p className="max-w-lg text-lg leading-relaxed text-muted lg:col-span-5">
+          I built these four to show the kind of product I can make for you. They're demo projects, not client work,
+          and the names and data in them are made up.
         </p>
-      </Reveal>
-
-      {/* Phones get compact horizontal cards; the full card returns from sm up. */}
-      <ul className="mt-8 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-6">
-        {featured.map((demo, i) => (
-          <Reveal as="li" key={demo.slug} delay={(i % 2) * 0.05}>
-            <Link
-              to={demo.href}
-              className="group flex h-full overflow-hidden rounded-xl bg-ink ring-1 ring-inset ring-line transition-colors hover:ring-accent/40 sm:flex-col sm:rounded-2xl"
-            >
-              <div className="relative w-28 shrink-0 overflow-hidden border-r border-line bg-ink-high sm:aspect-[16/10] sm:w-auto sm:border-b sm:border-r-0">
+      </div>
+      <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16">
+        {featured.map((demo) => (
+          <li key={demo.slug}>
+            <Link to={demo.href} className="group block">
+              <span data-spec="box" className="block">
                 <img
                   src={`/images/demos/${demo.slug}.webp`}
-                  alt={`${demo.name} demo: ${demo.title.toLowerCase()} template screen`}
+                  alt=""
                   width={1040}
                   height={650}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                  className="aspect-[16/9] w-full object-cover object-top"
                 />
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:justify-start sm:p-6">
-                <DemoLabel />
-                <h3 className="mt-2 text-base font-semibold tracking-tight text-fg sm:mt-4 sm:text-xl">
-                  {demo.name} <span className="font-normal text-muted">· {demo.title}</span>
-                </h3>
-                <p className="mt-2 hidden flex-1 text-sm leading-relaxed text-muted sm:block">{demo.description}</p>
-                <span className="mt-5 hidden min-h-11 items-center gap-2 text-sm font-semibold text-accent-soft sm:inline-flex">
-                  Open demo <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-                </span>
-              </div>
+              </span>
+              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-fg underline-offset-4 group-hover:underline">
+                Open {demo.name}
+              </h3>
+              <p className="mt-1 text-muted">{demo.description}</p>
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
     </div>

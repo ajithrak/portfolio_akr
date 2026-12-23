@@ -54,6 +54,8 @@ createServer(async (req, res) => {
   }
 
   for (const r of config.redirects ?? []) {
+    // Host-only rules (the old vercel.app address) don't apply to a local preview.
+    if (r.has?.some((h) => h.type === 'host' && h.value !== req.headers.host)) continue;
     if (toRegex(r.source).test(path)) {
       res.writeHead(r.permanent ? 308 : 307, { location: r.destination }).end();
       return;

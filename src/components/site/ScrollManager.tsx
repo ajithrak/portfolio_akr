@@ -15,7 +15,8 @@ const HASH_ALIASES: Record<string, string> = {
 };
 
 export function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  // `key` changes on every click, so a second click on the same link scrolls again.
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (!hash) {
@@ -38,7 +39,7 @@ export function ScrollManager() {
     };
     frame = requestAnimationFrame(scrollToTarget);
     return () => cancelAnimationFrame(frame);
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }

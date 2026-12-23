@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { ButtonLink } from '../components/site/Button';
 
 const NotFoundPage: React.FC = () => (
-  <section aria-labelledby="nf-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+  <section aria-labelledby="nf-title" className="mx-auto max-w-[80rem] px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
     <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">404</p>
-    <h1 id="nf-title" className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl">
+    <h1 id="nf-title" className="mt-4 text-5xl font-semibold tracking-[-0.045em] text-fg sm:text-7xl">
       This page doesn't exist
     </h1>
     <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
