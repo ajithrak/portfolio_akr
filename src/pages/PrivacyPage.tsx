@@ -58,10 +58,6 @@ const PrivacyPage: React.FC = () => (
           {SITE.email}.
         </li>
         <li>
-          <strong className="text-fg">Google Fonts</strong> serves the <code className="font-mono text-xs text-fg">Inter</code>{' '}
-          web font.
-        </li>
-        <li>
           <strong className="text-fg">Google Maps (demo only):</strong> Inside the Gilmore Marketing demo template,
           the map embed only loads after you click to enable it, preventing automatic requests to Google.
         </li>

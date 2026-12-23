@@ -8,8 +8,8 @@ type Size = 'sm' | 'md';
 // Primary text uses --color-on-accent: ink on the dark accent (4.9:1; white would be 3.8:1 and fail AA),
 // white on the darker light-theme accent (5.8:1).
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent hover:bg-accent-soft',
-  secondary: 'border border-line-strong text-fg hover:border-accent/60 hover:bg-fg/[0.03]',
+  primary: 'bg-accent text-on-accent hover:bg-fg hover:text-ink',
+  secondary: 'border border-line-strong text-fg hover:border-fg hover:bg-fg hover:text-ink',
 };
 
 const SIZES: Record<Size, string> = {
@@ -71,6 +71,5 @@ export const BookCallButton: React.FC<{ variant?: Variant; size?: Size; classNam
 }) => (
   <ExternalButton href={SITE.bookCallUrl} variant={variant} size={size} className={className}>
     {label}
-    <span aria-hidden="true">↗</span>
   </ExternalButton>
 );

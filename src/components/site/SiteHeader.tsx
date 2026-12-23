@@ -4,6 +4,7 @@ import { NAV_LINKS } from '../../data/site';
 import { Wordmark } from './Logo';
 import { ButtonLink } from './Button';
 import { ThemeToggle } from './ThemeToggle';
+import { ViewSwitch } from './ViewSwitch';
 
 export const SiteHeader: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -23,20 +24,20 @@ export const SiteHeader: React.FC = () => {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-md supports-[backdrop-filter]:bg-ink/70">
+    <header className="sticky top-0 z-50 border-b border-line bg-ink">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" aria-label="frontend.layer, home" className="inline-flex min-h-11 shrink-0 items-center">
           <Wordmark />
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-6 lg:gap-8">
+          <ul className="flex items-center gap-5 lg:gap-7">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link
@@ -52,10 +53,13 @@ export const SiteHeader: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {/* On phones the toggle lives in the menu, so the bar fits 375px. */}
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-1 md:flex">
+            <div className="hidden lg:block">
+              <ViewSwitch />
+            </div>
             <ThemeToggle />
           </div>
-          <ButtonLink to="/#contact" size="sm">
+          <ButtonLink to="/#contact" size="sm" className="max-[359px]:hidden!">
             Start a project
           </ButtonLink>
           <button
@@ -80,7 +84,7 @@ export const SiteHeader: React.FC = () => {
 
       {open && (
         <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-ink md:hidden">
-          <ul className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+          <ul className="mx-auto max-w-[80rem] px-4 py-3 sm:px-6">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link
@@ -92,7 +96,13 @@ export const SiteHeader: React.FC = () => {
                 </Link>
               </li>
             ))}
-            <li className="mt-2 flex items-center justify-between border-t border-line pt-2">
+            <li className="mt-2 flex items-center justify-between border-t border-line py-2">
+              <span className="text-base font-medium text-muted" aria-hidden="true">
+                Site layer
+              </span>
+              <ViewSwitch />
+            </li>
+            <li className="flex items-center justify-between">
               <span className="text-base font-medium text-muted" aria-hidden="true">
                 Dark theme
               </span>

@@ -29,9 +29,9 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
+  { label: 'Work', href: '/#work' },
   { label: 'Services', href: '/#services' },
   { label: 'Pricing', href: '/#pricing' },
-  { label: 'Work', href: '/#work' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ] as const;
@@ -148,10 +148,10 @@ export interface ProcessStep {
 }
 
 export const PROCESS: ProcessStep[] = [
-  { title: 'Scope', description: 'We agree what to build, the price and the timeline in writing.', gets: 'Written quote & timeline' },
-  { title: 'Design', description: 'You see and approve the screens in Figma first.', gets: 'Figma link to approve' },
-  { title: 'Build', description: 'You get regular updates and a preview link.', gets: 'Preview link + regular updates' },
-  { title: 'Launch', description: 'I release it, test it and hand everything over.', gets: 'Release, testing & handover' },
+  { title: 'Scope', description: 'We agree what to build, the price and the timeline in writing.', gets: 'a written quote and timeline' },
+  { title: 'Design', description: 'You see and approve the screens in Figma first.', gets: 'a Figma link to approve' },
+  { title: 'Build', description: 'You get regular updates and a preview link.', gets: 'a preview link and regular updates' },
+  { title: 'Launch', description: 'I release it, test it and hand everything over.', gets: 'release, testing and handover' },
 ];
 
 export interface StackGroup {
@@ -181,17 +181,6 @@ export interface ThemedPicture {
   height: number;
   alt: string;
 }
-
-/** Hero illustration on the homepage. `sizes` is shared with its preload in scripts/prerender.mjs. */
-export const HERO_PICTURE: ThemedPicture = {
-  dark: { src: '/images/hero/layers.webp', small: '/images/hero/layers-560.webp' },
-  light: { src: '/images/hero/layers-light.webp', small: '/images/hero/layers-light-560.webp' },
-  smallWidth: 560,
-  width: 880,
-  height: 722,
-  alt: 'Layered illustration: design, components, code and a shipped app',
-};
-export const HERO_PICTURE_SIZES = '(min-width: 1024px) 440px, (min-width: 640px) 340px, 280px';
 
 /** Width of a case study's illustration under its title, also shared with its preload. */
 export const STUDY_PICTURE_SIZES = '(min-width: 1152px) 1088px, calc(100vw - 2rem)';
@@ -234,6 +223,8 @@ export interface CaseStudy {
   /** Verified, sourced figures only. */
   proof?: { label: string; source: string }[];
   links?: { label: string; href: string }[];
+  /** The product's own colour and its text colour (min 4.5:1), for its homepage band. */
+  band?: { bg: string; fg: string };
   /** Shown on the homepage "Selected work" list. */
   featured: boolean;
 }
@@ -453,6 +444,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'App Store', href: 'https://apps.apple.com/in/app/careme-health/id1553777469' },
       { label: 'careme.health', href: 'https://careme.health' },
     ],
+    band: { bg: '#cbbff7', fg: '#12111a' },
     featured: true,
   },
   {
@@ -573,6 +565,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         ]
       }
     ],
+    band: { bg: '#45b04f', fg: '#12111a' },
     featured: true,
   },
   {
@@ -658,6 +651,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       }
     ],
     links: [{ label: 'Visit trawelmart.com', href: 'https://trawelmart.com/' }],
+    band: { bg: '#3350c4', fg: '#ffffff' },
     featured: true,
   },
   {

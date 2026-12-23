@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   LuMail,
   LuCopy,
   LuCheck,
   LuLinkedin,
-  LuMapPin,
-  LuClock,
   LuSend,
   LuLoaderCircle,
   LuCircleCheck,
@@ -22,8 +20,7 @@ import {
   withTimeout,
   type ContactParams,
 } from '../../lib/contact';
-import { SITE } from '../../data/site';
-import { Reveal, SectionLabel } from './Reveal';
+import { FIXED_PRICE_JOBS, SITE } from '../../data/site';
 import { SocialLinks } from './SocialLinks';
 
 // EmailJS IDs are public by design and can be overridden with VITE_EMAILJS_* env vars.
@@ -39,8 +36,23 @@ const MESSAGE_WARN_AT = 900;
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const INPUT =
-  'w-full min-h-12 rounded-lg border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-subtle transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
+  'w-full min-h-12 rounded-lg border border-line-strong bg-[#f4f2ff] px-4 py-3 text-fg placeholder:text-[#565170] transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
 const LABEL = 'mb-2 block text-sm font-medium text-fg';
+
+const chennai = () =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }).format(new Date());
+
+/** The time where Ajith is. Filled in after load, so the static HTML never shows a stale time. */
+const ChennaiTime: React.FC = () => {
+  const [time, setTime] = useState('');
+  useEffect(() => {
+    const tick = () => setTime(chennai());
+    tick();
+    const timer = setInterval(tick, 15_000);
+    return () => clearInterval(timer);
+  }, []);
+  return <>{time ? `It's ${time} for me in Chennai (IST, UTC+5:30).` : "I'm in Chennai (IST, UTC+5:30)."}</>;
+};
 
 export const ContactSection: React.FC = () => {
   const formRef = useRef<HTMLFormElement>(null);
@@ -53,6 +65,20 @@ export const ContactSection: React.FC = () => {
   const [messageLength, setMessageLength] = useState(0);
   const [copied, setCopied] = useState(false);
   const sending = status === 'sending';
+
+  // "Ask for this" in the Pricing section arrives here with the job's name.
+  const { state, key } = useLocation();
+  const asked = FIXED_PRICE_JOBS.find((j) => j.title === (state as { job?: string } | null)?.job);
+  const [seenKey, setSeenKey] = useState('');
+  if (asked && key !== seenKey) {
+    setSeenKey(key);
+    setProjectType(asked.title);
+    if (status === 'sent') setStatus('idle');
+  }
+  const job = FIXED_PRICE_JOBS.find((j) => j.title === projectType);
+  // "Landing page" is both a job and a general option, so it's only listed once.
+  const general: readonly string[] = PROJECT_TYPES;
+  const options = job && !general.includes(job.title) ? [job.title, ...general] : general;
 
   useEffect(() => {
     if (status === 'sent') {
@@ -112,25 +138,20 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 sm:py-12 sm:gap-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-14">
+    <section id="contact" aria-labelledby="contact-title" className="violet">
+      <div className="mx-auto grid max-w-[80rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
         {/* Left: pitch and direct channels */}
-        <Reveal className="flex flex-col lg:col-span-5">
-          <SectionLabel>Contact</SectionLabel>
-          <h2 id="contact-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
+        <div className="flex flex-col lg:col-span-5">
+          <h2 id="contact-title" data-spec="text" className="text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-fg sm:text-7xl">
             Tell me about your project
           </h2>
-          <p className="mt-4 max-w-md leading-relaxed text-muted">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
             A few lines on what you're building and when you need it is enough. I'll reply with questions or a next
             step.
           </p>
 
-          <p className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-400/25 light:bg-emerald-50 light:text-emerald-800 light:ring-emerald-700/25">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Available for new projects
+          <p className="mt-4 max-w-md text-lg font-medium text-fg">
+            I'm available for new projects and reply within 24 hours. <ChennaiTime />
           </p>
 
           <ul className="mt-8 space-y-3">
@@ -139,7 +160,7 @@ export const ContactSection: React.FC = () => {
                 type="button"
                 onClick={copyEmail}
                 aria-label={`Copy email address ${SITE.email}`}
-                className="group flex w-full items-center gap-3 rounded-xl bg-ink-raised p-3 text-left ring-1 ring-inset ring-line transition-colors hover:ring-accent/40"
+                className="group flex w-full items-center gap-3 rounded-lg bg-transparent p-3 text-left ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
                   <LuMail className="h-5 w-5" aria-hidden="true" />
@@ -151,7 +172,7 @@ export const ContactSection: React.FC = () => {
                 <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted group-hover:text-fg" aria-live="polite">
                   {copied ? (
                     <>
-                      <LuCheck className="h-4 w-4 text-emerald-400 light:text-emerald-700" aria-hidden="true" /> Copied
+                      <LuCheck className="h-4 w-4 " aria-hidden="true" /> Copied
                     </>
                   ) : (
                     <>
@@ -166,7 +187,7 @@ export const ContactSection: React.FC = () => {
                 href={SITE.bookCallUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-3 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-accent/50"
+                className="flex min-h-12 items-center gap-3 rounded-lg bg-transparent p-3 ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-soft">
                   <LuCalendarClock className="h-5 w-5" aria-hidden="true" />
@@ -175,7 +196,6 @@ export const ContactSection: React.FC = () => {
                   <span className="block text-sm font-medium text-fg">Book a call</span>
                   <span className="block text-xs text-subtle">30 minutes, pick a time that suits you</span>
                 </span>
-                <span aria-hidden="true" className="text-muted">↗</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </li>
@@ -184,9 +204,9 @@ export const ContactSection: React.FC = () => {
                 href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-2.5 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-emerald-400/40"
+                className="flex min-h-12 items-center gap-2.5 rounded-lg bg-transparent p-3 ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
               >
-                <FaWhatsapp className="h-5 w-5 shrink-0 text-[#25D366]" aria-hidden="true" />
+                <FaWhatsapp className="h-5 w-5 shrink-0 " aria-hidden="true" />
                 <span className="text-sm font-medium text-fg">WhatsApp</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -194,9 +214,9 @@ export const ContactSection: React.FC = () => {
                 href={SITE.linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-2.5 rounded-xl bg-ink-raised p-3 ring-1 ring-inset ring-line transition-colors hover:ring-sky-400/40"
+                className="flex min-h-12 items-center gap-2.5 rounded-lg bg-transparent p-3 ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
               >
-                <LuLinkedin className="h-5 w-5 shrink-0 text-sky-400 light:text-sky-700" aria-hidden="true" />
+                <LuLinkedin className="h-5 w-5 shrink-0 " aria-hidden="true" />
                 <span className="text-sm font-medium text-fg">LinkedIn</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -205,23 +225,11 @@ export const ContactSection: React.FC = () => {
 
           <SocialLinks className="mt-6" />
 
-          <dl className="mt-6 space-y-2 text-sm text-muted">
-            <div className="flex items-center gap-2">
-              <LuMapPin className="h-4 w-4 text-subtle" aria-hidden="true" />
-              <dt className="sr-only">Location</dt>
-              <dd>Remote · {SITE.location}</dd>
-            </div>
-            <div className="flex items-center gap-2">
-              <LuClock className="h-4 w-4 text-subtle" aria-hidden="true" />
-              <dt className="sr-only">Time zone</dt>
-              <dd>IST (UTC+5:30)</dd>
-            </div>
-          </dl>
-        </Reveal>
+        </div>
 
         {/* Right: form */}
-        <Reveal delay={0.05} className="lg:col-span-7">
-          <div className="rounded-2xl bg-ink-raised p-6 ring-1 ring-inset ring-line sm:p-8">
+        <div className="lg:col-span-7">
+          <div className="rounded-lg bg-ink-raised p-5 sm:p-8">
             {status === 'sent' ? (
               <div
                 ref={successRef}
@@ -229,8 +237,8 @@ export const ContactSection: React.FC = () => {
                 className="flex flex-col items-center py-12 text-center focus:outline-none"
                 role="status"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald-400/10">
-                  <LuCircleCheck className="h-7 w-7 text-emerald-400 light:text-emerald-700" aria-hidden="true" />
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-ink">
+                  <LuCircleCheck className="h-7 w-7 " aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-fg">Message sent</h3>
                 <p className="mt-2 max-w-sm text-sm text-muted">
@@ -284,7 +292,7 @@ export const ContactSection: React.FC = () => {
                     What do you need? <span className="font-normal text-subtle">(optional, pick one)</span>
                   </legend>
                   <div className="flex flex-wrap gap-2">
-                    {PROJECT_TYPES.map((type) => {
+                    {options.map((type) => {
                       const active = projectType === type;
                       return (
                         <button
@@ -299,7 +307,7 @@ export const ContactSection: React.FC = () => {
                               : 'text-muted ring-line-strong hover:text-fg hover:ring-accent/50'
                           }`}
                         >
-                          {type}
+                          {type === job?.title ? `${type}, from ${job.price}` : type}
                         </button>
                       );
                     })}
@@ -343,16 +351,16 @@ export const ContactSection: React.FC = () => {
                 {status === 'error' && lastParams && (
                   <div
                     role="alert"
-                    className="rounded-lg bg-rose-400/10 p-4 text-sm text-rose-100 ring-1 ring-inset ring-rose-400/25 light:bg-rose-50 light:text-rose-900 light:ring-rose-700/25"
+                    className="rounded-lg bg-[#12111a] p-4 text-sm text-white"
                   >
                     <p className="flex items-start gap-2.5 font-medium">
-                      <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-300 light:text-rose-700" aria-hidden="true" />
+                      <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 " aria-hidden="true" />
                       That didn't send. Please email me instead.
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2 pl-6">
                       <a
                         href={mailtoFor(lastParams)}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-fg px-4 font-semibold text-ink transition-colors hover:bg-fg/85"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 font-semibold text-[#12111a]"
                       >
                         <LuMail className="h-4 w-4" aria-hidden="true" /> Email me your message
                       </a>
@@ -360,21 +368,20 @@ export const ContactSection: React.FC = () => {
                         href={SITE.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-semibold text-fg ring-1 ring-inset ring-line-strong transition-colors hover:ring-emerald-400/50"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-semibold text-white ring-1 ring-inset ring-white/50"
                       >
-                        <FaWhatsapp className="h-4 w-4 text-[#25D366]" aria-hidden="true" /> WhatsApp
+                        <FaWhatsapp className="h-4 w-4 " aria-hidden="true" /> WhatsApp
                         <span className="sr-only">(opens in a new tab)</span>
                       </a>
                     </div>
                   </div>
                 )}
 
-                {/* Ink text on the accent: 4.9:1 contrast. */}
-                <button
+                                <button
                   type="submit"
                   disabled={sending}
                   aria-busy={sending}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-on-accent transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sending ? (
                     <>
@@ -399,7 +406,7 @@ export const ContactSection: React.FC = () => {
               </form>
             )}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
