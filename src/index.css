@@ -106,10 +106,13 @@ section[id] {
   outline: none;
 }
 
-h1,
-h2,
-h3 {
-  text-wrap: balance;
+/* In the base layer so a utility class can override it (the hero's two copies must wrap alike). */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
 /* ---------------------------------------------------------------------------
