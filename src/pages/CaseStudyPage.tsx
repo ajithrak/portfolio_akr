@@ -183,12 +183,24 @@ const CaseStudyPage: React.FC = () => {
           {study.built.length > 0 && (
           <Block title="What I built">
             <ul className="space-y-3">
-              {study.built.map((item) => (
-                <li key={item} className="flex gap-3 leading-relaxed text-muted">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
+              {study.built.map((item) => {
+                const { text, items } = typeof item === 'string' ? { text: item, items: [] } : item;
+                return (
+                  <li key={text} className="flex gap-3 leading-relaxed text-muted">
+                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <div>
+                      {text}
+                      {items.length > 0 && (
+                        <ul className="mt-2 list-disc space-y-2 pl-5 marker:text-subtle">
+                          {items.map((sub) => (
+                            <li key={sub}>{sub}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
             {study.steps && (
               <>

@@ -209,7 +209,8 @@ export interface CaseStudy {
   summary: string;
   problem: string;
   role: string;
-  built: string[];
+  /** A string, or a line with its own sub-list. */
+  built: (string | { text: string; items: string[] })[];
   /** A process shown as numbered steps under "What I built". */
   steps?: { title: string; items: string[] };
   /** Slugs of connected case studies, linked under "What I built". */
@@ -261,7 +262,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Encrypted data for third-party SDKs (Dyte, Agora, Firebase, Sentry).',
       'Releases with Expo EAS Build, Submit and Update.',
       'Video sessions, first built with Agora and later moved to the Dyte SDK. The video and community modules are separate React apps connected to CareMe.',
-      'Chat with image sharing.',
+      'Chat with image sharing, using the Dyte SDK and our own database.',
       'Daily goals, tests and exercises that patients can check in the app.',
       'Plans for businesses and colleges, with bulk user upload and credits by plan.',
     ],
@@ -461,20 +462,21 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'CareMe health records platform',
     kind: 'Healthcare platform',
     platforms: 'Web',
-    summary: "The web platform CareMe's admins, care team and therapists use to run appointments and patient care.",
+    summary: "The web platform CareMe's admins, care team and therapists used to run appointments and patient care.",
     problem:
       'Admins, the care team and therapists needed one place to manage appointments, patients and therapist profiles.',
     role: 'Front-end developer at CareMe Health, September 2020 to March 2025.',
     built: [
+      "Patient records: staff could open a patient's history, past sessions and reports.",
       'An appointment calendar to add and edit video, audio and chat appointments, search patients, and share a payment link.',
-      "Two views. Admins and the care team see all of the day's appointments, marked new or follow-up, and can change the therapist if one is unavailable. Therapists see only their own.",
+      "Two views. Admins and the care team saw all of the day's appointments, marked new or follow-up, and could change the therapist if one was unavailable. Therapists saw only their own.",
       'Exercises, tasks and goals that therapists set for patients.',
       'Onboarding for therapists and the care team: documents, degrees, certificates, services and profile photo.',
       'Therapist availability, pricing by therapy type (individual, couple, group) and by session mode, and discounts.',
       'A dashboard with total appointments, earnings, and the number of video and audio calls.',
     ],
     stack: [{ label: 'Stack', items: ['Vue.js'] }],
-    outcome: "Used by CareMe's internal team.",
+    outcome: "It was used by CareMe's internal team.",
     featured: false,
   },
   {
@@ -645,7 +647,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       'An offers page for current deals and a careers page for hiring.',
       'Responsive layouts with Tailwind CSS.',
       "A tool for the client's team to update content, with changes shown on the site in real time.",
-      'A dashboard for insights.',
+      {
+        text: "A dashboard for the client's team that shows:",
+        items: [
+          'Enquiries by stage: request received, call-back requested, contacted, itinerary shared, payment pending and payment done',
+          'New and total itineraries',
+          'Number of users and employees',
+        ],
+      },
     ],
     stack: [{ label: 'Stack', items: ['Next.js', 'React', 'Tailwind CSS'] }],
     outcome: 'The site is live at trawelmart.com.',
