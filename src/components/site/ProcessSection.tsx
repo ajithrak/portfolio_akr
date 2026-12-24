@@ -12,13 +12,11 @@ export const ProcessSection: React.FC = () => (
       >
         Four steps, no surprises
       </h2>
-      {/* Each step sits one notch lower than the last: every step rests on the one before. */}
-      <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-0">
+      <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-8">
         {PROCESS.map((step, i) => (
           <li
             key={step.title}
-            style={{ '--step': i } as React.CSSProperties}
-            className="border-t-2 border-accent pt-5 lg:mt-[calc(var(--step)*2.75rem)] lg:pr-8"
+            className="border-t-2 border-accent pt-5"
           >
             <h3 className="text-2xl font-semibold tracking-[-0.03em] text-fg">
               {i + 1}. {step.title}

@@ -7,7 +7,7 @@ const HAS_ABOUT_PHOTO = true;
 
 export const AboutPortrait: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
-    className={`aspect-square overflow-hidden bg-ink-raised ${className}`}
+    className={`aspect-square overflow-hidden rounded-2xl bg-ink-raised ${className}`}
   >
     {HAS_ABOUT_PHOTO ? (
       <img
@@ -33,11 +33,11 @@ export const AboutPortrait: React.FC<{ className?: string }> = ({ className = ''
 
 export const AboutTeaser: React.FC = () => (
   <section id="about" aria-labelledby="about-title" className="border-t border-line bg-ink-raised">
-    <div className="mx-auto grid max-w-[80rem] lg:grid-cols-12 lg:px-8">
-      <div data-spec="box" className="lg:col-span-5">
-        <AboutPortrait className="w-full max-lg:aspect-[5/4] lg:h-full" />
+    <div className="mx-auto grid max-w-[80rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:py-24">
+      <div data-spec="box" className="w-full max-w-sm lg:col-span-4 lg:max-w-none">
+        <AboutPortrait className="w-full" />
       </div>
-      <div className="px-4 py-14 sm:px-6 lg:col-span-7 lg:py-24 lg:pl-16 lg:pr-0">
+      <div className="lg:col-span-8 lg:pl-8">
         <h2
           id="about-title"
           data-spec="text"

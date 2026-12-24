@@ -36,7 +36,7 @@ const MESSAGE_WARN_AT = 900;
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const INPUT =
-  'w-full min-h-12 rounded-lg border border-line-strong bg-[#f4f2ff] px-4 py-3 text-fg placeholder:text-[#565170] transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
+  'w-full min-h-12 rounded-lg border border-line-strong bg-ink-high px-4 py-3 text-fg placeholder:text-muted transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
 const LABEL = 'mb-2 block text-sm font-medium text-fg';
 
 const chennai = () =>
@@ -138,7 +138,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="violet">
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
       <div className="mx-auto grid max-w-[80rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
         {/* Left: pitch and direct channels */}
         <div className="flex flex-col lg:col-span-5">
@@ -229,7 +229,7 @@ export const ContactSection: React.FC = () => {
 
         {/* Right: form */}
         <div className="lg:col-span-7">
-          <div className="rounded-lg bg-ink-raised p-5 sm:p-8">
+          <div className="rounded-2xl bg-ink-raised p-5 ring-1 ring-inset ring-line sm:p-8">
             {status === 'sent' ? (
               <div
                 ref={successRef}
@@ -351,7 +351,7 @@ export const ContactSection: React.FC = () => {
                 {status === 'error' && lastParams && (
                   <div
                     role="alert"
-                    className="rounded-lg bg-[#12111a] p-4 text-sm text-white"
+                    className="rounded-lg bg-[#12111a] p-4 text-sm text-white ring-1 ring-inset ring-white/20"
                   >
                     <p className="flex items-start gap-2.5 font-medium">
                       <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 " aria-hidden="true" />
@@ -381,7 +381,7 @@ export const ContactSection: React.FC = () => {
                   type="submit"
                   disabled={sending}
                   aria-busy={sending}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-on-accent transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sending ? (
                     <>

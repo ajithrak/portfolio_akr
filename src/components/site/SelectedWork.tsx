@@ -15,12 +15,12 @@ const PRIVATE = [study('banking-platform'), study('auto-parts-marketplace')];
 
 const PHONE = '(min-width: 1024px) 230px, 45vw';
 
-/** A full-width panel in the product's own colour. */
+/** A full-width panel tinted with the product's colour. */
 const Band: React.FC<{ study: CaseStudy; children: React.ReactNode }> = ({ study: s, children }) => (
   <article
     aria-labelledby={`work-${s.slug}`}
     className="band overflow-hidden"
-    style={{ '--band': s.band!.bg, '--band-fg': s.band!.fg } as React.CSSProperties}
+    style={{ '--band': s.band } as React.CSSProperties}
   >
     <div className="mx-auto flex h-full max-w-[80rem] flex-col px-4 pt-12 sm:px-6 lg:px-8 lg:pt-14">{children}</div>
   </article>
@@ -53,11 +53,11 @@ const CareMe: React.FC = () => (
       <div className="lg:col-span-7">
         <Heading study={careme} />
         <p className="mt-6 text-lg font-medium">
-          4.3★ from 105 reviews and 5K+ downloads on Google Play <span className="font-normal">(checked Dec 2026)</span>
+          4.3★ from 105 reviews and 5K+ downloads on Google Play <span className="font-normal text-muted">(checked Dec 2026)</span>
         </p>
       </div>
       <div className="lg:col-span-5">
-        <p className="max-w-lg text-lg leading-relaxed">
+        <p className="max-w-lg text-lg leading-relaxed text-muted">
           People book a therapist, pay, and talk over video or chat. I built the React Native app from scratch and took
           it through App Store and Google Play review.
         </p>
@@ -88,7 +88,7 @@ const FoodSafety: React.FC = () => (
     <div className="grid h-full gap-10 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-5">
         <Heading study={tnfs} />
-        <p className="mt-6 max-w-lg text-lg leading-relaxed">
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
           Someone in Tamil Nadu reports unsafe food with a photo and a location. The complaint reaches a government
           official's queue in real time. I built both apps and the department's website from scratch.
         </p>
@@ -103,7 +103,7 @@ const FoodSafety: React.FC = () => (
           { file: 'app-6', note: 'and officials work the queue' },
         ].map(({ file, note }, i) => (
           <li key={file} className={i === 2 ? 'hidden sm:block' : ''}>
-            <p className="mb-3 text-balance font-medium leading-snug lg:min-h-11">{note}</p>
+            <p className="mb-3 text-balance font-medium leading-snug text-fg lg:min-h-11">{note}</p>
             <div data-spec="box">
               <PhoneFrame shot={pick(tnfs, file)} cropped open sizes={PHONE} />
             </div>
@@ -121,7 +121,7 @@ const Trawelmart: React.FC = () => (
         <Heading study={trawel} />
       </div>
       <div className="lg:col-span-6">
-        <p className="max-w-xl text-lg leading-relaxed">
+        <p className="max-w-xl text-lg leading-relaxed text-muted">
           A Bengaluru tour company's complete site in Next.js: package search with filters, day-by-day itineraries,
           galleries, blog, offers and careers.
         </p>

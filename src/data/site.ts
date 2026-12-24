@@ -75,7 +75,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** Small fixed-price jobs, shown in the Pricing section. Prices are starting points; edit them here. */
+/** Small fixed-price jobs, cheapest first, shown in the Pricing section. Prices are starting points; edit them here. */
 export interface FixedPriceJob {
   title: string;
   price: string;
@@ -84,17 +84,17 @@ export interface FixedPriceJob {
 
 export const FIXED_PRICE_JOBS: FixedPriceJob[] = [
   { title: 'Bug fix (React / Next.js)', price: '$49', description: 'One bug, fixed and tested, within 48h.' },
-  { title: 'UI fix / polish', price: '$79', description: 'One screen or component, pixel-matched.' },
-  {
-    title: 'Figma to React component',
-    price: '$69',
-    description: 'One complex component, responsive, with its variants.',
-  },
   {
     title: 'React Native bug fix',
     price: '$59',
     description: 'One iOS/Android app bug, fixed and tested on both platforms.',
   },
+  {
+    title: 'Figma to React component',
+    price: '$69',
+    description: 'One complex component, responsive, with its variants.',
+  },
+  { title: 'UI fix / polish', price: '$79', description: 'One screen or component, pixel-matched.' },
   {
     title: 'Performance audit + fixes',
     price: '$199',
@@ -228,8 +228,8 @@ export interface CaseStudy {
   /** Verified, sourced figures only. */
   proof?: { label: string; source: string }[];
   links?: { label: string; href: string }[];
-  /** The product's own colour and its text colour (min 4.5:1), for its homepage band. */
-  band?: { bg: string; fg: string };
+  /** The product's own colour. Tints its homepage band. */
+  band?: string;
   /** Shown on the homepage "Selected work" list. */
   featured: boolean;
 }
@@ -247,24 +247,42 @@ export const CASE_STUDIES: CaseStudy[] = [
     role:
       'Front-end developer at CareMe Health, Sep 2020 to Mar 2025.',
     built: [
-      'Built the React Native app from scratch and released it on the App Store and Google Play.',
-      'Patient dashboards, appointment booking and clinical assessment flows, including multi-step forms.',
-      'Payments with Cashfree, on the web (React) and in the mobile app (React Native).',
-      'Real-time video and in-app chat with the Dyte SDK, plus push notifications with Firebase.',
-      'Sign-in with OAuth SSO.',
-      'Contributed to Electronic Health Records (EHR) integrations, in line with healthcare regulatory requirements.',
-      'Error monitoring with Sentry and unit tests with Jest.',
-      'Fixed App Store rejections: privacy details, payment and logo concerns, and terms plus report actions for community posts.',
-      'App lock with PIN or fingerprint.',
-      'An encrypted on-device database, with no sensitive data in plain storage.',
-      'PII sanitization.',
-      'Role-based access in the UI.',
-      'Encrypted data for third-party SDKs (Dyte, Agora, Firebase, Sentry).',
-      'Releases with Expo EAS Build, Submit and Update.',
-      'Video sessions, first built with Agora and later moved to the Dyte SDK. The video and community modules are separate React apps connected to CareMe.',
-      'Chat with image sharing, using the Dyte SDK and our own database.',
-      'Daily goals, tests and exercises that patients can check in the app.',
-      'Plans for businesses and colleges, with bulk user upload and credits by plan.',
+      {
+        text: 'The app',
+        items: [
+          'Built the React Native app from scratch and released it on the App Store and Google Play.',
+          'Patient dashboards, appointment booking and clinical assessment flows, including multi-step forms.',
+          'Daily goals, tests and exercises that patients can check in the app.',
+          'Payments with Cashfree, on the web (React) and in the mobile app (React Native).',
+          'Plans for businesses and colleges, with bulk user upload and credits by plan.',
+        ],
+      },
+      {
+        text: 'Video and chat',
+        items: [
+          'Video sessions, first built with Agora and later moved to the Dyte SDK. The video and community modules are separate React apps connected to CareMe.',
+          'Chat with image sharing, using the Dyte SDK and our own database.',
+          'Push notifications with Firebase.',
+        ],
+      },
+      {
+        text: 'Privacy and security',
+        items: [
+          'App lock with PIN or fingerprint, and sign-in with OAuth SSO.',
+          'An encrypted on-device database, with no sensitive data in plain storage.',
+          'PII sanitization, and encrypted data for third-party SDKs (Dyte, Agora, Firebase, Sentry).',
+          'Role-based access in the UI.',
+          'Contributed to Electronic Health Records (EHR) integrations, in line with healthcare regulatory requirements.',
+        ],
+      },
+      {
+        text: 'Release and quality',
+        items: [
+          'Fixed App Store rejections: privacy details, payment and logo concerns, and terms plus report actions for community posts.',
+          'Releases with Expo EAS Build, Submit and Update.',
+          'Error monitoring with Sentry and unit tests with Jest.',
+        ],
+      },
     ],
     related: ['careme-health-records', 'careme-crm'],
     stack: [
@@ -454,7 +472,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'App Store', href: 'https://apps.apple.com/in/app/careme-health/id1553777469' },
       { label: 'careme.health', href: 'https://careme.health' },
     ],
-    band: { bg: '#cbbff7', fg: '#12111a' },
+    band: '#cbbff7',
     featured: true,
   },
   {
@@ -625,7 +643,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         ]
       }
     ],
-    band: { bg: '#45b04f', fg: '#12111a' },
+    band: '#45b04f',
     featured: true,
   },
   {
@@ -720,7 +738,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       }
     ],
     links: [{ label: 'Visit trawelmart.com', href: 'https://trawelmart.com/' }],
-    band: { bg: '#3350c4', fg: '#ffffff' },
+    band: '#3350c4',
     featured: true,
   },
   {
@@ -777,7 +795,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       'A large global bank needed banking portals that stay fast and reliable under heavy traffic, for workflows where mistakes have financial consequences.',
     role:
       'Senior software engineer at Photon Interactive, working for a large global bank, Apr 2025 to Jul 2026.',
-    built: [],
+    built: [
+      'Built banking portals for high-traffic financial workflows, with server-side rendering.',
+      'Set up data fetching and caching with RTK Query, to cut redundant API calls and keep state predictable.',
+    ],
     stack: [
       {
         label: 'Stack',
@@ -842,7 +863,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 export const SKILLS: { category: string; skills: string[] }[] = [
-  { category: 'Frontend', skills: ['React', 'Next.js', 'React Native', 'JavaScript (ES6+)', 'TypeScript', 'HTML', 'CSS'] },
+  { category: 'Frontend', skills: ['React', 'Next.js', 'React Native', 'Vue.js', 'JavaScript (ES6+)', 'TypeScript', 'HTML', 'CSS'] },
   { category: 'State and data', skills: ['Redux', 'Redux Toolkit', 'RTK Query', 'REST APIs'] },
   { category: 'Styling and UI', skills: ['Tailwind CSS', 'Bootstrap', 'Responsive design', 'Figma'] },
   { category: 'Services and tooling', skills: ['Firebase', 'Sentry', 'Jest', 'Vite'] },

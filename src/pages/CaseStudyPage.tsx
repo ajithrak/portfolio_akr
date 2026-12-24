@@ -8,7 +8,7 @@ import NotFoundPage from './NotFoundPage';
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="border-t border-line pt-8">
-    <h2 className="text-sm font-medium text-muted">{title}</h2>
+    <h2 className="text-2xl font-semibold tracking-[-0.03em] text-fg">{title}</h2>
     <div className="mt-4">{children}</div>
   </section>
 );
@@ -22,7 +22,7 @@ const GallerySection: React.FC<{ gallery: Gallery }> = ({ gallery }) => {
   const id = `gallery-${gallery.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   return (
     <section aria-labelledby={id} className="border-t border-line pt-8">
-      <h2 id={id} className="text-sm font-medium text-muted">
+      <h2 id={id} className="text-2xl font-semibold tracking-[-0.03em] text-fg">
         {gallery.label}
       </h2>
       {gallery.frame === 'phone' ? (
@@ -77,8 +77,9 @@ const CaseStudyPage: React.FC = () => {
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
   const related = CASE_STUDIES.filter((c) => study.related?.includes(c.slug));
   const visual = hasWorkVisual(study);
-  // A browser screenshot or illustration is wide, so it gets the full width under the title; phones sit beside it.
-  const wideVisual = visual && study.hero?.frame !== 'phone';
+  // A browser screenshot, an illustration or a row of five phones gets the full width under the title; one or two phones sit beside it.
+  const phoneRow = study.hero?.frame === 'phone' && study.hero.shots.length >= 5;
+  const wideVisual = visual && (study.hero?.frame !== 'phone' || phoneRow);
 
   return (
     <article className="mx-auto max-w-[80rem] px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
@@ -137,13 +138,12 @@ const CaseStudyPage: React.FC = () => {
             className={
               wideVisual
                 ? 'lg:col-span-12'
-                : // A row of five phones is width-bound, so a taller box would only add empty space.
-                  `aspect-[16/10] lg:col-span-5 ${(study.hero?.shots.length ?? 0) >= 5 ? '' : 'sm:aspect-[4/3]'}`
+                : 'aspect-[16/10] sm:aspect-[4/3] lg:col-span-5'
             }
             sizes={
               study.illustration
                 ? STUDY_PICTURE_SIZES
-                : wideVisual
+                : wideVisual && !phoneRow
                   ? '(min-width: 1152px) 1040px, calc(100vw - 4rem)'
                   : undefined
             }
@@ -153,10 +153,10 @@ const CaseStudyPage: React.FC = () => {
 
       <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
         <aside className="lg:col-span-4">
-          <div className="space-y-8 lg:sticky lg:top-28">
+          <div className="space-y-8 border-t border-line pt-8 lg:sticky lg:top-28">
             {study.stack.map((group) => (
               <div key={group.label}>
-                <h2 className="text-sm font-medium text-muted">{group.label}</h2>
+                <h2 className="font-semibold text-fg">{group.label}</h2>
                 {group.note && <p className="mt-2 text-sm text-subtle">{group.note}</p>}
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
@@ -175,21 +175,21 @@ const CaseStudyPage: React.FC = () => {
 
         <div className="space-y-10 lg:col-span-8">
           <Block title="The problem">
-            <p className="text-lg leading-relaxed text-fg">{study.problem}</p>
+            <p className="text-lg leading-relaxed text-muted">{study.problem}</p>
           </Block>
           <Block title="My role">
-            <p className="leading-relaxed text-muted">{study.role}</p>
+            <p className="text-lg leading-relaxed text-muted">{study.role}</p>
           </Block>
           {study.built.length > 0 && (
           <Block title="What I built">
-            <ul className="space-y-3">
+            <ul className="space-y-3 has-[ul]:space-y-7">
               {study.built.map((item) => {
                 const { text, items } = typeof item === 'string' ? { text: item, items: [] } : item;
                 return (
                   <li key={text} className="flex gap-3 leading-relaxed text-muted">
                     <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <div>
-                      {text}
+                      <span className={items.length > 0 ? 'font-medium text-fg' : undefined}>{text}</span>
                       {items.length > 0 && (
                         <ul className="mt-2 list-disc space-y-2 pl-5 marker:text-subtle">
                           {items.map((sub) => (
@@ -237,7 +237,7 @@ const CaseStudyPage: React.FC = () => {
           </Block>
           )}
           <Block title="Outcome">
-            <p className="text-lg leading-relaxed text-fg">{study.outcome}</p>
+            <p className="text-lg leading-relaxed text-muted">{study.outcome}</p>
             {study.proof && (
               <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                 {study.proof.map((p) => (
