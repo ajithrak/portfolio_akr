@@ -210,6 +210,10 @@ export interface CaseStudy {
   problem: string;
   role: string;
   built: string[];
+  /** A process shown as numbered steps under "What I built". */
+  steps?: { title: string; items: string[] };
+  /** Slugs of connected case studies, linked under "What I built". */
+  related?: string[];
   stack: StackGroup[];
   outcome: string;
   /**
@@ -244,7 +248,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     built: [
       'Built the React Native app from scratch and released it on the App Store and Google Play.',
       'Patient dashboards, appointment booking and clinical assessment flows, including multi-step forms.',
-      'Payments with Cashfree.',
+      'Payments with Cashfree, on the web (React) and in the mobile app (React Native).',
       'Real-time video and in-app chat with the Dyte SDK, plus push notifications with Firebase.',
       'Sign-in with OAuth SSO.',
       'Contributed to Electronic Health Records (EHR) integrations, in line with healthcare regulatory requirements.',
@@ -256,7 +260,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Role-based access in the UI.',
       'Encrypted data for third-party SDKs (Dyte, Agora, Firebase, Sentry).',
       'Releases with Expo EAS Build, Submit and Update.',
+      'Video sessions, first built with Agora and later moved to the Dyte SDK. The video and community modules are separate React apps connected to CareMe.',
+      'Chat with image sharing.',
+      'Daily goals, tests and exercises that patients can check in the app.',
+      'Plans for businesses and colleges, with bulk user upload and credits by plan.',
     ],
+    related: ['careme-health-records', 'careme-crm'],
     stack: [
       {
         label: 'Stack',
@@ -448,6 +457,45 @@ export const CASE_STUDIES: CaseStudy[] = [
     featured: true,
   },
   {
+    slug: 'careme-health-records',
+    title: 'CareMe health records platform',
+    kind: 'Healthcare platform',
+    platforms: 'Web',
+    summary: "The web platform CareMe's admins, care team and therapists use to run appointments and patient care.",
+    problem:
+      'Admins, the care team and therapists needed one place to manage appointments, patients and therapist profiles.',
+    role: 'Front-end developer at CareMe Health, September 2020 to March 2025.',
+    built: [
+      'An appointment calendar to add and edit video, audio and chat appointments, search patients, and share a payment link.',
+      "Two views. Admins and the care team see all of the day's appointments, marked new or follow-up, and can change the therapist if one is unavailable. Therapists see only their own.",
+      'Exercises, tasks and goals that therapists set for patients.',
+      'Onboarding for therapists and the care team: documents, degrees, certificates, services and profile photo.',
+      'Therapist availability, pricing by therapy type (individual, couple, group) and by session mode, and discounts.',
+      'A dashboard with total appointments, earnings, and the number of video and audio calls.',
+    ],
+    stack: [{ label: 'Stack', items: ['Vue.js'] }],
+    outcome: "Used by CareMe's internal team.",
+    featured: false,
+  },
+  {
+    slug: 'careme-crm',
+    title: 'CareMe follow-up CRM',
+    kind: 'Internal CRM',
+    platforms: 'Web',
+    summary: "The tool CareMe's team used daily to follow up with patients.",
+    problem: 'The team needed to see who to contact each day and keep a record of every follow-up.',
+    role: 'Front-end developer at CareMe Health, September 2020 to March 2025.',
+    built: [
+      'A daily list of records assigned to each team member.',
+      'Follow-up status and notes on each record.',
+      'Scheduled call-backs at the time the patient asked for.',
+      'Direct chat with patients from the CRM, for the team and admins.',
+    ],
+    stack: [{ label: 'Stack', items: ['Next.js', 'React', 'Tailwind CSS'] }],
+    outcome: 'Used daily by the team.',
+    featured: false,
+  },
+  {
     slug: 'tn-food-safety',
     title: 'TN Food Safety',
     kind: 'Government complaint system',
@@ -467,6 +515,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Protection of citizens' personal data across a public app and an officials app.",
       'Both apps built to government data integrity and protection standards.',
     ],
+    steps: {
+      title: 'How a complaint moves, from report to close',
+      items: [
+        'A consumer finds the restaurant or place on the map and files a complaint, on web or mobile.',
+        'It goes to the district officer, who assigns a field officer.',
+        'The field officer inspects and submits photos, findings and the action taken.',
+        'The district officer closes the complaint.',
+        'The consumer sees the update in the app and gets an SMS.',
+      ],
+    },
     stack: [{ label: 'Stack', items: ['React Native', 'React', 'Redux', 'Bootstrap', 'Firebase'] }],
     outcome: 'The website is live, and both apps were released on the App Store and Google Play.',
     links: [
@@ -582,10 +640,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     built: [
       'The complete, working website in Next.js, from the homepage to every package page.',
       'A search page with multiple filters to narrow down tour packages.',
-      'Detailed itinerary pages for each package.',
+      'Detailed, day-by-day itinerary pages for each package, and package enquiries.',
       'A video hero, destination galleries and a blog.',
       'An offers page for current deals and a careers page for hiring.',
       'Responsive layouts with Tailwind CSS.',
+      "A tool for the client's team to update content, with changes shown on the site in real time.",
+      'A dashboard for insights.',
     ],
     stack: [{ label: 'Stack', items: ['Next.js', 'React', 'Tailwind CSS'] }],
     outcome: 'The site is live at trawelmart.com.',

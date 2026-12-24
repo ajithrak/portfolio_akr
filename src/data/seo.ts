@@ -23,7 +23,7 @@ export const PAGES: PageMeta[] = [
     path: '/work',
     title: 'Case studies | frontend.layer',
     description:
-      'Web and mobile products I have built: a mental health app, two government apps, an automotive parts marketplace and an enterprise banking platform.',
+      'Web and mobile products I have built: a mental health app with its CRM, two government apps, a travel site, a parts marketplace and a banking platform.',
   },
   ...CASE_STUDIES.map((c) => ({
     path: `/work/${c.slug}`,
