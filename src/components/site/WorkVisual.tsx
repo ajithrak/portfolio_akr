@@ -5,7 +5,7 @@ import { ThemedImage } from './ThemedImage';
 
 /** Phone widths by how many phones share the row. Static class names so Tailwind keeps them. */
 const phoneWidth = (count: number) =>
-  count >= 5 ? 'w-[30%] sm:w-[19%] max-w-[150px]' : count === 3 ? 'w-[31%] sm:w-[33%]' : 'w-[42%] max-w-[190px]';
+  count >= 5 ? 'w-[30%] sm:w-[19%] max-w-[190px]' : count === 3 ? 'w-[31%] sm:w-[33%]' : 'w-[42%] max-w-[190px]';
 
 /** Vertical stagger: the middle phone sits highest. */
 const STAGGER_3 = ['translate-y-4 sm:translate-y-6', '', 'translate-y-4 sm:translate-y-6'];
@@ -61,7 +61,7 @@ export const WorkVisual: React.FC<{
   return (
     <div
       className={`${frame} flex justify-center px-4 sm:px-6 ${
-        row ? 'items-center gap-2 py-5 sm:gap-3' : 'items-start gap-3 pt-5 sm:gap-4 sm:pt-6'
+        row ? 'items-center gap-2 py-8 sm:gap-6 sm:py-12' : 'items-start gap-3 pt-5 sm:gap-4 sm:pt-6'
       }`}
     >
       {shots.map((shot, i) => (
@@ -71,8 +71,8 @@ export const WorkVisual: React.FC<{
           cropped
           // Two or three large phones bleed off the bottom edge; a row of five is shorter, so it gets closed frames.
           open={!row}
-          // Rendered widths: up to 150px in a row of five, up to 190px for two.
-          sizes={row ? '(min-width: 640px) 150px, 30vw' : '(min-width: 640px) 190px, 42vw'}
+          // Rendered widths: up to 190px.
+          sizes={row ? '(min-width: 640px) 190px, 30vw' : '(min-width: 640px) 190px, 42vw'}
           priority={priority && i === (row ? 2 : 0)}
           className={`${phoneWidth(shots.length)} shrink-0 ${row ? STAGGER[i] ?? '' : shots.length === 3 ? STAGGER_3[i] : ''} ${
             row && (i === 0 || i === shots.length - 1) ? 'hidden sm:block' : ''

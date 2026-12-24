@@ -81,11 +81,11 @@ const AboutPage: React.FC = () => (
       <h2 id="skills-title" className="text-3xl font-semibold tracking-[-0.035em] text-fg sm:text-4xl">
         Skills
       </h2>
-      <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="mt-8 border-t border-line">
         {SKILLS.map((group) => (
-          <div key={group.category} className="bg-ink p-6">
-            <dt className="text-sm font-medium text-muted">{group.category}</dt>
-            <dd className="mt-3 leading-relaxed text-fg">{group.skills.join(', ')}</dd>
+          <div key={group.category} className="grid gap-2 border-b border-line py-6 lg:grid-cols-12 lg:gap-8">
+            <dt className="text-lg font-semibold text-fg lg:col-span-4">{group.category}</dt>
+            <dd className="leading-relaxed text-muted lg:col-span-8">{group.skills.join(', ')}</dd>
           </div>
         ))}
       </dl>

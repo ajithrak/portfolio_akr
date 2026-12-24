@@ -4,7 +4,7 @@ import { ButtonLink } from '../components/site/Button';
 
 const NotFoundPage: React.FC = () => (
   <section aria-labelledby="nf-title" className="mx-auto max-w-[80rem] px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-    <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">404</p>
+    <p className="font-medium text-accent-soft">Error 404</p>
     <h1 id="nf-title" className="mt-4 text-5xl font-semibold tracking-[-0.045em] text-fg sm:text-7xl">
       This page doesn't exist
     </h1>

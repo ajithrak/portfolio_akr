@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CASE_STUDIES, type Shot } from '../../data/site';
 import { BookCallButton, ButtonLink } from './Button';
 import { BrowserFrame, PhoneFrame } from './Frames';
@@ -7,6 +7,8 @@ import { Specs } from './Specs';
 const MIN = 0;
 const MAX = 100;
 const START = 34;
+/** Phones start with a narrow strip (see .hero in index.css), so the intro stays readable. */
+const START_PHONE = 4;
 
 const shotsOf = (slug: string): Shot[] => {
   const study = CASE_STUDIES.find((c) => c.slug === slug)!;
@@ -73,6 +75,13 @@ export const HeroSection: React.FC = () => {
   const hero = useRef<HTMLElement>(null);
   const handle = useRef<HTMLDivElement>(null);
 
+  // The static HTML carries the desktop start; tell assistive tech the phone one.
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 47.99rem)').matches) return;
+    handle.current?.setAttribute('aria-valuenow', String(START_PHONE));
+    handle.current?.setAttribute('aria-valuetext', `${START_PHONE}% design, ${100 - START_PHONE}% shipped`);
+  }, []);
+
   // Written straight to CSS, so dragging never re-renders React.
   const setSeam = (value: number) => {
     const v = Math.round(Math.min(MAX, Math.max(MIN, value)) * 10) / 10;
@@ -119,10 +128,10 @@ export const HeroSection: React.FC = () => {
 
       <div className="hero-seam pointer-events-none absolute inset-0 z-10">
         <span aria-hidden="true" className="absolute inset-y-0 -left-px w-0.5 bg-white light:bg-ink-high" />
-        <span aria-hidden="true" className="absolute right-full top-3 mr-3 text-sm font-medium text-[#12111a]">
+        <span aria-hidden="true" className="absolute right-full top-3 mr-3 text-sm font-medium text-[#12111a] max-md:hidden">
           Design
         </span>
-        <span aria-hidden="true" className="absolute left-3 top-3 text-sm font-medium text-fg">
+        <span aria-hidden="true" className="absolute left-3 top-3 text-sm font-medium text-fg max-md:hidden">
           Shipped
         </span>
         <div

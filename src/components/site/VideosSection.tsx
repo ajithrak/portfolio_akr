@@ -8,7 +8,7 @@ import { SITE, VIDEOS, type Video } from '../../data/site';
 const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="relative aspect-video overflow-hidden bg-ink-high">
+    <div className="relative aspect-video overflow-hidden rounded-2xl bg-ink-high ring-1 ring-line">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}

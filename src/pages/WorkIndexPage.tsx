@@ -1,7 +1,11 @@
 import React from 'react';
-import { CASE_STUDIES } from '../data/site';
-import { WorkCard } from '../components/site/WorkCard';
+import { CASE_STUDIES, hasWorkVisual } from '../data/site';
+import { WorkCard, WorkRow } from '../components/site/WorkCard';
 import { ButtonLink } from '../components/site/Button';
+
+// Projects with screens to show get a card. The rest are listed below them.
+const SHOWN = CASE_STUDIES.filter(hasWorkVisual);
+const MORE = CASE_STUDIES.filter((study) => !hasWorkVisual(study));
 
 const WorkIndexPage: React.FC = () => (
   <div className="mx-auto max-w-[80rem] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
@@ -14,12 +18,27 @@ const WorkIndexPage: React.FC = () => (
     </header>
 
     <ol className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2">
-      {CASE_STUDIES.map((study) => (
+      {SHOWN.map((study) => (
         <li key={study.slug}>
           <WorkCard study={study} />
         </li>
       ))}
     </ol>
+
+    {MORE.length > 0 && (
+      <section aria-labelledby="more-work" className="mt-20">
+        <h2 id="more-work" className="text-3xl font-semibold tracking-[-0.035em] text-fg">
+          More work
+        </h2>
+        <ul className="mt-6 divide-y divide-line border-y border-line">
+          {MORE.map((study) => (
+            <li key={study.slug}>
+              <WorkRow study={study} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <div className="mt-20 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-lg text-fg">Have something similar in mind?</p>
