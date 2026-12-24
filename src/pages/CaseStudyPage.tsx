@@ -75,6 +75,7 @@ const CaseStudyPage: React.FC = () => {
   if (index === -1) return <NotFoundPage />;
   const study = CASE_STUDIES[index];
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
+  const related = CASE_STUDIES.filter((c) => study.related?.includes(c.slug));
   const visual = hasWorkVisual(study);
   // A browser screenshot or illustration is wide, so it gets the full width under the title; phones sit beside it.
   const wideVisual = visual && study.hero?.frame !== 'phone';
@@ -182,13 +183,57 @@ const CaseStudyPage: React.FC = () => {
           {study.built.length > 0 && (
           <Block title="What I built">
             <ul className="space-y-3">
-              {study.built.map((item) => (
-                <li key={item} className="flex gap-3 leading-relaxed text-muted">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
+              {study.built.map((item) => {
+                const { text, items } = typeof item === 'string' ? { text: item, items: [] } : item;
+                return (
+                  <li key={text} className="flex gap-3 leading-relaxed text-muted">
+                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <div>
+                      {text}
+                      {items.length > 0 && (
+                        <ul className="mt-2 list-disc space-y-2 pl-5 marker:text-subtle">
+                          {items.map((sub) => (
+                            <li key={sub}>{sub}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
+            {study.steps && (
+              <>
+                <h3 className="mt-10 text-xl font-semibold text-fg">{study.steps.title}</h3>
+                <ol className="mt-5 space-y-4">
+                  {study.steps.items.map((step, i) => (
+                    <li key={step} className="flex gap-4 leading-relaxed text-muted">
+                      <span aria-hidden="true" className="w-5 shrink-0 font-semibold tabular-nums text-accent-soft">
+                        {i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            {related.length > 0 && (
+              <>
+                <h3 className="mt-10 text-xl font-semibold text-fg">Connected case studies</h3>
+                <ul className="mt-3">
+                  {related.map((c) => (
+                    <li key={c.slug}>
+                      <Link
+                        to={`/work/${c.slug}`}
+                        className="inline-flex min-h-11 items-center font-semibold text-accent-soft underline-offset-4 hover:underline"
+                      >
+                        {c.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Block>
           )}
           <Block title="Outcome">
