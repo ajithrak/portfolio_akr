@@ -870,7 +870,7 @@ export const SKILLS: { category: string; skills: string[] }[] = [
   { category: 'Architecture', skills: ['Performance optimization', 'Server-side rendering', 'Cross-browser compatibility', 'Secure data exchange'] },
 ];
 
-/** Demo templates shown on the homepage, by TEMPLATES_DATA slug. The rest are listed as "more demos". */
+/** Demo templates shown on /work, by TEMPLATES_DATA slug. */
 export const FEATURED_DEMO_SLUGS = ['fintech', 'healthcare', 'ecommerce', 'cleaning'] as const;
 
 /** True when a case study has real screenshots to show (NDA projects have none). */

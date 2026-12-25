@@ -37,7 +37,7 @@ export const Footer: React.FC = () => (
               </Link>
             </li>
             <li>
-              <Link to="/#demos" className={LINK}>
+              <Link to="/work#demos" className={LINK}>
                 Demos
               </Link>
             </li>

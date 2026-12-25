@@ -52,7 +52,7 @@ const DemoFintechPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Nexus Bank — Fintech Template"
     description="A ready-to-use banking product template: login, account overview, transactions, and settings, built for retail banking products."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-500 text-slate-950"

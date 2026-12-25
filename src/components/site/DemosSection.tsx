@@ -7,7 +7,7 @@ const featured = FEATURED_DEMO_SLUGS.map((slug) => TEMPLATES_DATA.find((t) => t.
 
 export const DemosSection: React.FC = () => (
   <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink">
-    <div className="wrap py-16 lg:py-24">
+    <div className="wrap py-14 lg:py-20">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
         <h2
           id="demos-title"
@@ -21,7 +21,7 @@ export const DemosSection: React.FC = () => (
           and the names and data in them are made up.
         </p>
       </div>
-      <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16">
+      <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-12">
         {featured.map((demo) => (
           <li key={demo.slug}>
             <Link to={demo.href} className="group block">

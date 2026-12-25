@@ -4,7 +4,7 @@ import { PageVitals } from './PageVitals';
 
 export const ServicesSection: React.FC = () => (
   <section id="services" aria-labelledby="services-title" className="border-t border-line bg-ink">
-    <div className="wrap py-16 lg:py-24">
+    <div className="wrap py-14 lg:py-20">
       <h2
         id="services-title"
         data-spec="text"
@@ -13,7 +13,7 @@ export const ServicesSection: React.FC = () => (
       >
         You work with me, from the first call to launch.
       </h2>
-      <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+      <div className="mt-8 grid gap-14 lg:mt-12 lg:grid-cols-12 lg:gap-8">
         <ul className="lg:col-span-7 lg:pr-12">
           {SERVICES.map((service) => (
             <li key={service.title} className="grid gap-1 border-t border-line-strong py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">

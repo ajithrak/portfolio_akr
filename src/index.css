@@ -9,6 +9,36 @@
   font-display: swap;
 }
 
+/* Stand-ins while Work Sans loads, stretched to its exact width and height, so the text
+   doesn't move when it arrives. Arial covers Windows, Mac and iPhone; Roboto covers Android. */
+@font-face {
+  font-family: "Work Sans Arial";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 111.28%;
+  ascent-override: 83.58%;
+  descent-override: 21.84%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 104.1%;
+  ascent-override: 89.34%;
+  descent-override: 23.34%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Roboto";
+  src: local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 112%;
+  ascent-override: 83.04%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}
+
 /* `dark` is set permanently on <html> in index.html so the demo showcases that use
    `dark:` variants keep rendering dark. The site's own light/dark theme is separate:
    it's the data-theme attribute on <html>, set before first paint by the inline
@@ -20,7 +50,7 @@
    white 18.9:1 · slate-muted 7.3:1 · slate-subtle 4.9:1 · accent 4.9:1
    on-accent on accent: 4.9:1 */
 @theme {
-  --font-sans: "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Work Sans", "Work Sans Arial", "Work Sans Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-ink: #12111a;
@@ -222,19 +252,29 @@ html[data-view="design"] .device-bar > span {
   translate: 0 -50%;
 }
 
+/* Side margin on desktops. */
+:root {
+  --gutter: clamp(4rem, 8vw, 6.5rem);
+}
+
 /* Hero seam. --seam is how much of the hero the design layer covers. */
 @property --seam {
-  syntax: "<percentage>";
+  syntax: "<length-percentage>";
   inherits: true;
-  initial-value: 34%;
+  initial-value: 0px;
 }
+/* It rests in the side margin, clear of the headline: drag it to see the design. */
 .hero {
-  --seam: 34%;
+  --seam: 0.55rem;
 }
-/* Phones: a narrow strip, so the intro stays readable. Keep in step with START_PHONE in HeroSection.tsx. */
-@media (max-width: 47.99rem) {
+@media (min-width: 40rem) {
   .hero {
-    --seam: 3.7%;
+    --seam: 1.25rem;
+  }
+}
+@media (min-width: 64rem) {
+  .hero {
+    --seam: calc(max(0px, (100vw - 76rem) / 2) + var(--gutter) - 2.25rem);
   }
 }
 .hero-design {
@@ -265,10 +305,7 @@ html[data-view="design"] .band {
     padding-inline: 2.5rem;
   }
   @media (min-width: 64rem) {
-    padding-inline: 4rem;
-  }
-  @media (min-width: 80rem) {
-    padding-inline: 6.5rem;
+    padding-inline: var(--gutter);
   }
 }
 

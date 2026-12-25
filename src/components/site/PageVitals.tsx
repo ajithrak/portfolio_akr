@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 interface Vitals {
   /** Largest Contentful Paint, seconds. */
   lcp?: number;
-  /** Cumulative Layout Shift. */
+  /** Cumulative Layout Shift: the worst burst of shifts, as Google defines it. */
   cls?: number;
   /** Kilobytes sent over the network for this visit so far, or undefined if served from cache. */
   kb?: number;
@@ -12,6 +12,8 @@ interface Vitals {
 /** Google's "good" limits for Core Web Vitals: https://web.dev/articles/vitals */
 const GOOD_LCP = 2.5;
 const GOOD_CLS = 0.1;
+/** Below this the page came from the browser's cache, so the figure would mislead. */
+const CACHED = 100 * 1024;
 
 const useVitals = (): Vitals => {
   const [vitals, setVitals] = useState<Vitals>({});
@@ -34,10 +36,21 @@ const useVitals = (): Vitals => {
 
     if (types.includes('layout-shift')) {
       let cls = 0;
+      let burst = 0;
+      let first = 0;
+      let last = 0;
       queueMicrotask(() => setVitals((v) => ({ ...v, cls: v.cls ?? 0 })));
       watch('layout-shift', (entries) => {
         for (const e of entries as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
-          if (!e.hadRecentInput) cls += e.value;
+          if (e.hadRecentInput) continue;
+          // A burst ends after a 1 s pause or 5 s in total: https://web.dev/articles/cls
+          if (burst && e.startTime - last < 1000 && e.startTime - first < 5000) burst += e.value;
+          else {
+            burst = e.value;
+            first = e.startTime;
+          }
+          last = e.startTime;
+          cls = Math.max(cls, burst);
         }
         setVitals((v) => ({ ...v, cls }));
       });
@@ -46,7 +59,7 @@ const useVitals = (): Vitals => {
     let bytes = 0;
     const add = (entries: PerformanceEntry[]) => {
       for (const e of entries as PerformanceResourceTiming[]) bytes += e.transferSize || 0;
-      setVitals((v) => ({ ...v, kb: bytes ? bytes / 1024 : undefined }));
+      setVitals((v) => ({ ...v, kb: bytes >= CACHED ? bytes / 1024 : undefined }));
     };
     watch('navigation', add);
     watch('resource', add);

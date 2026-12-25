@@ -58,17 +58,21 @@ const CardText: React.FC<{ card: Card }> = ({ card: { study: s, text } }) => (
 
 export const SelectedWork: React.FC = () => (
   <section id="work" aria-labelledby="work-title" className="border-t border-line bg-ink">
-    <div className="wrap py-16 lg:py-24">
-      <h2
-        id="work-title"
-        data-spec="text"
-        data-gap=""
-        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
-      >
-        Selected work
-      </h2>
+    <div className="wrap py-14 lg:py-20">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+        <h2
+          id="work-title"
+          data-spec="text"
+          className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
+        >
+          Selected work
+        </h2>
+        <Link to="/work" className="inline-flex min-h-11 items-center font-semibold text-accent-soft underline-offset-4 hover:underline sm:min-h-0">
+          All case studies
+        </Link>
+      </div>
 
-      <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-12 lg:gap-x-10 lg:gap-y-14">
+      <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-8 lg:gap-x-10 lg:gap-y-14">
         {CARDS.map((card) => (
           // min-w-0: without it the carousel's row would stretch the grid column.
           <li key={card.study.slug} className="min-w-0">
@@ -98,16 +102,12 @@ export const SelectedWork: React.FC = () => (
         ))}
       </ul>
 
-      <p className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-line pt-6 text-muted">
-        <span>
-          Also:{' '}
-          <Link to={`/work/${bank.slug}`} className="inline-flex min-h-11 items-center font-semibold text-accent-soft underline-offset-4 hover:underline">
-            {bank.title}
-          </Link>
-        </span>
-        <Link to="/work" className="inline-flex min-h-11 items-center font-semibold text-accent-soft underline-offset-4 hover:underline">
-          All case studies
+      <p className="mt-8 text-muted">
+        I also worked on an{' '}
+        <Link to={`/work/${bank.slug}`} className="font-semibold text-accent-soft underline-offset-4 hover:underline">
+          enterprise banking platform
         </Link>
+        , under NDA.
       </p>
     </div>
   </section>

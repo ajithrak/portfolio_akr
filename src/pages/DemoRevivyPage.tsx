@@ -11,7 +11,7 @@ const DemoRevivyPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Revivy — Skincare Store Template"
     description="A ready-to-use botanical skincare landing page: hero with filterable tags, about, a gallery selection, a product collection, a special-offer banner, and customer stories."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-400 text-white"

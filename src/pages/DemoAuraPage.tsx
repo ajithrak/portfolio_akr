@@ -52,7 +52,7 @@ const DemoAuraPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Aura Vault — Institutional Banking Template"
     description="A ready-to-use institutional banking template: 2FA-secured login, treasury dashboard, audit-ready transaction ledger, KYC-verified profile, and compliance settings."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-slate-950"

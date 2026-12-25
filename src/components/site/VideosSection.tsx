@@ -48,7 +48,7 @@ const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
 
 export const VideosSection: React.FC = () => (
   <section id="videos" aria-labelledby="videos-title" className="border-t border-line bg-ink">
-    <div className="wrap py-16 lg:py-24">
+    <div className="wrap py-14 lg:py-20">
       <h2
         id="videos-title"
         data-spec="text"
@@ -57,7 +57,7 @@ export const VideosSection: React.FC = () => (
       >
         Watch how I work
       </h2>
-      <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16">
+      <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-12">
         {VIDEOS.map((video) => (
           <li key={video.id}>
             <LiteYouTube video={video} />

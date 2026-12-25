@@ -52,7 +52,7 @@ const DemoHealthcarePage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="VitalCare — Healthcare Template"
     description="A ready-to-use patient portal template: login, appointment booking, dashboard, and settings, reflecting the patterns built for a mental health appointment platform."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white"
