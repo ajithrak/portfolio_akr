@@ -74,7 +74,7 @@ const DEMO_SUBJECTS: Record<string, string> = {
   revivy: 'Revivy skincare store demo',
 };
 
-/** Every demo page. The build writes a client-rendered shell per entry with these head tags. */
+/** Every demo page. Prerendered like the rest, with these head tags. */
 export const DEMO_PAGES: PageMeta[] = TEMPLATES_DATA.map((t) => ({
   path: t.href,
   title: `${DEMO_SUBJECTS[t.slug] ?? `${t.name} demo`} | frontend.layer`,

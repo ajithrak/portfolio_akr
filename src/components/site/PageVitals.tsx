@@ -3,15 +3,19 @@ import React, { useEffect, useState } from 'react';
 interface Vitals {
   /** Largest Contentful Paint, seconds. */
   lcp?: number;
-  /** Cumulative Layout Shift. */
+  /** Cumulative Layout Shift: the worst burst of shifts, as Google defines it. */
   cls?: number;
   /** Kilobytes sent over the network for this visit so far, or undefined if served from cache. */
   kb?: number;
+  /** The tab was in the background while loading, so browsers record no paint time. */
+  hidden?: boolean;
 }
 
 /** Google's "good" limits for Core Web Vitals: https://web.dev/articles/vitals */
 const GOOD_LCP = 2.5;
 const GOOD_CLS = 0.1;
+/** Below this the page came from the browser's cache, so the figure would mislead. */
+const CACHED = 100 * 1024;
 
 const useVitals = (): Vitals => {
   const [vitals, setVitals] = useState<Vitals>({});
@@ -27,6 +31,10 @@ const useVitals = (): Vitals => {
       observers.push(o);
     };
 
+    const wasHidden =
+      document.visibilityState === 'hidden' || performance.getEntriesByType('visibility-state')[0]?.name === 'hidden';
+    if (wasHidden) queueMicrotask(() => setVitals((v) => ({ ...v, hidden: true })));
+
     watch('largest-contentful-paint', (entries) => {
       const last = entries.at(-1);
       if (last) setVitals((v) => ({ ...v, lcp: last.startTime / 1000 }));
@@ -34,10 +42,21 @@ const useVitals = (): Vitals => {
 
     if (types.includes('layout-shift')) {
       let cls = 0;
+      let burst = 0;
+      let first = 0;
+      let last = 0;
       queueMicrotask(() => setVitals((v) => ({ ...v, cls: v.cls ?? 0 })));
       watch('layout-shift', (entries) => {
         for (const e of entries as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
-          if (!e.hadRecentInput) cls += e.value;
+          if (e.hadRecentInput) continue;
+          // A burst ends after a 1 s pause or 5 s in total: https://web.dev/articles/cls
+          if (burst && e.startTime - last < 1000 && e.startTime - first < 5000) burst += e.value;
+          else {
+            burst = e.value;
+            first = e.startTime;
+          }
+          last = e.startTime;
+          cls = Math.max(cls, burst);
         }
         setVitals((v) => ({ ...v, cls }));
       });
@@ -46,7 +65,7 @@ const useVitals = (): Vitals => {
     let bytes = 0;
     const add = (entries: PerformanceEntry[]) => {
       for (const e of entries as PerformanceResourceTiming[]) bytes += e.transferSize || 0;
-      setVitals((v) => ({ ...v, kb: bytes ? bytes / 1024 : undefined }));
+      setVitals((v) => ({ ...v, kb: bytes >= CACHED ? bytes / 1024 : undefined }));
     };
     watch('navigation', add);
     watch('resource', add);
@@ -57,7 +76,13 @@ const useVitals = (): Vitals => {
   return vitals;
 };
 
-const Row: React.FC<{ name: string; value?: string; note: string; share?: number }> = ({ name, value, note, share }) => (
+const Row: React.FC<{ name: string; value?: string; note: string; share?: number; missing?: string }> = ({
+  name,
+  value,
+  note,
+  share,
+  missing = "Your browser doesn't report this one.",
+}) => (
   <div className="border-t border-line-strong py-5">
     <dt className="flex items-baseline justify-between gap-4">
       <span className="font-medium text-fg">{name}</span>
@@ -69,14 +94,14 @@ const Row: React.FC<{ name: string; value?: string; note: string; share?: number
           <span className="block h-full bg-accent" style={{ width: `${Math.min(100, Math.max(1, share * 100))}%` }} />
         </span>
       )}
-      <span className="text-sm text-muted">{value ? note : "Your browser doesn't report this one."}</span>
+      <span className="text-sm text-muted">{value ? note : missing}</span>
     </dd>
   </div>
 );
 
 /** This page's own speed, measured in the visitor's browser. Nothing is sent anywhere. */
 export const PageVitals: React.FC = () => {
-  const { lcp, cls, kb } = useVitals();
+  const { lcp, cls, kb, hidden } = useVitals();
   return (
     <section aria-labelledby="vitals-title">
       <h3 id="vitals-title" data-spec="text" className="text-2xl font-semibold tracking-[-0.03em] text-fg">
@@ -89,6 +114,7 @@ export const PageVitals: React.FC = () => {
           value={lcp === undefined ? undefined : `${lcp.toFixed(2)} s`}
           share={lcp === undefined ? 0 : lcp / GOOD_LCP}
           note="Google calls 2.5 s or less good. A full bar is 2.5 s."
+          missing={hidden ? 'This page loaded in a background tab, so there was nothing to time. Refresh to see it.' : undefined}
         />
         <Row
           name="Layout shift"

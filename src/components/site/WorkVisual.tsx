@@ -24,7 +24,7 @@ export const WorkVisual: React.FC<{
   /** On a work card: honours `cardShots`. */
   card?: boolean;
 }> = ({ study, className = '', priority = false, sizes, card = false }) => {
-  const frame = `relative overflow-hidden rounded-2xl bg-ink-high ring-1 ring-inset ring-line ${className}`;
+  const frame = `relative overflow-hidden rounded-2xl bg-ink ring-1 ring-inset ring-line ${className}`;
 
   if (study.illustration) {
     return (

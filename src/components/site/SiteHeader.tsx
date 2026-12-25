@@ -31,7 +31,7 @@ export const SiteHeader: React.FC = () => {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 wrap items-center justify-between gap-4">
         <Link to="/" aria-label="frontend.layer, home" className="inline-flex min-h-11 shrink-0 items-center">
           <Wordmark />
         </Link>
@@ -84,7 +84,7 @@ export const SiteHeader: React.FC = () => {
 
       {open && (
         <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-ink md:hidden">
-          <ul className="mx-auto max-w-[80rem] px-4 py-3 sm:px-6">
+          <ul className="wrap py-3">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link

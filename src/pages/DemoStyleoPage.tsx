@@ -11,7 +11,7 @@ const DemoStyleoPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Styleo — Boutique Fashion Template"
     description="A ready-to-use boutique fashion landing page: hero, value props, featured collections, new arrivals, a promo banner, best sellers, and newsletter."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-fuchsia-500 text-white"

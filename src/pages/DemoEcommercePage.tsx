@@ -52,7 +52,7 @@ const DemoEcommercePage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Urban Cart — E-commerce Template"
     description="A ready-to-use online store admin template: store login, revenue dashboard, product catalog with stock tracking, and settings — built for retail and DTC brands."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-orange-500 text-white"

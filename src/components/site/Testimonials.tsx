@@ -10,7 +10,7 @@ export const Testimonials: React.FC = () => {
   if (TESTIMONIALS.length === 0) return null;
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" className="border-t border-line">
-      <div className="mx-auto max-w-[80rem] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+      <div className="wrap py-10 sm:py-12 lg:py-14">
         <div className="max-w-2xl">
           <SectionLabel>Testimonials</SectionLabel>
           <h2 id="testimonials-title" className="mt-5 text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { CASE_STUDIES, type Shot } from '../../data/site';
 import { BookCallButton, ButtonLink } from './Button';
 import { BrowserFrame, PhoneFrame } from './Frames';
@@ -6,9 +6,8 @@ import { Specs } from './Specs';
 
 const MIN = 0;
 const MAX = 100;
-const START = 34;
-/** Phones start with a narrow strip (see .hero in index.css), so the intro stays readable. */
-const START_PHONE = 4;
+/** Where it rests, roughly: in the side margin, clear of the headline (see .hero in index.css). */
+const START = 5;
 
 const shotsOf = (slug: string): Shot[] => {
   const study = CASE_STUDIES.find((c) => c.slug === slug)!;
@@ -24,13 +23,13 @@ const shot = (slug: string, file: string) => shotsOf(slug).find((s) => s.src.end
 const HeroContent: React.FC<{ copy?: boolean }> = ({ copy = false }) => {
   const Title = copy ? 'div' : 'h1';
   return (
-    <div className="mx-auto flex h-full max-w-[80rem] flex-col px-4 pt-12 sm:px-6 sm:pt-14 lg:px-8">
+    <div className="flex h-full wrap flex-col pt-12 sm:pt-14">
       <Title
         id={copy ? undefined : 'hero-title'}
         data-spec="text"
         data-gap=""
         data-outline=""
-        className="text-[clamp(2.75rem,12.4vw,4.5rem)] font-semibold leading-[0.94] tracking-[-0.052em] text-fg [text-wrap:wrap] md:text-[min(8.7vw,7.15rem)] md:whitespace-nowrap"
+        className="text-[clamp(2.5rem,11vw,4rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg [text-wrap:wrap] md:text-[min(7.4vw,5.5rem)] md:whitespace-nowrap"
       >
         Web and mobile apps, <br className="hidden md:block" />
         designed and built by <br className="hidden md:block" />
@@ -74,13 +73,6 @@ const HeroContent: React.FC<{ copy?: boolean }> = ({ copy = false }) => {
 export const HeroSection: React.FC = () => {
   const hero = useRef<HTMLElement>(null);
   const handle = useRef<HTMLDivElement>(null);
-
-  // The static HTML carries the desktop start; tell assistive tech the phone one.
-  useEffect(() => {
-    if (!window.matchMedia('(max-width: 47.99rem)').matches) return;
-    handle.current?.setAttribute('aria-valuenow', String(START_PHONE));
-    handle.current?.setAttribute('aria-valuetext', `${START_PHONE}% design, ${100 - START_PHONE}% shipped`);
-  }, []);
 
   // Written straight to CSS, so dragging never re-renders React.
   const setSeam = (value: number) => {
@@ -127,11 +119,11 @@ export const HeroSection: React.FC = () => {
       </div>
 
       <div className="hero-seam pointer-events-none absolute inset-0 z-10">
-        <span aria-hidden="true" className="absolute inset-y-0 -left-px w-0.5 bg-white light:bg-ink-high" />
-        <span aria-hidden="true" className="absolute right-full top-3 mr-3 text-sm font-medium text-[#12111a] max-md:hidden">
+        <span aria-hidden="true" className="absolute inset-y-0 -left-px w-0.5 bg-accent" />
+        <span aria-hidden="true" className="absolute right-full top-3 mr-3 text-sm font-medium text-accent max-[1199px]:hidden">
           Design
         </span>
-        <span aria-hidden="true" className="absolute left-3 top-3 text-sm font-medium text-fg max-md:hidden">
+        <span aria-hidden="true" className="absolute left-3 top-3 text-sm font-medium text-fg max-[1199px]:hidden">
           Shipped
         </span>
         <div
@@ -149,7 +141,7 @@ export const HeroSection: React.FC = () => {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onKeyDown={onKeyDown}
-          className="pointer-events-auto absolute bottom-24 left-0 grid h-14 w-14 -translate-x-1/2 cursor-ew-resize touch-pan-y select-none place-items-center rounded-full bg-white text-[#12111a] shadow-[0_2px_14px_rgb(18_17_26/0.45)] focus-visible:rounded-full"
+          className="pointer-events-auto absolute bottom-24 left-0 grid h-14 w-14 -translate-x-1/2 cursor-ew-resize touch-pan-y select-none place-items-center rounded-full bg-accent text-on-accent focus-visible:rounded-full"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />

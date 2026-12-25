@@ -11,7 +11,7 @@ const DemoGilmorePage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Gilmore Marketing — Agency Template"
     description="A ready-to-use marketing agency landing page: hero, about, services, case studies, team, testimonials, a quote-request form, blog, and a contact map."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-purple-600 text-white"

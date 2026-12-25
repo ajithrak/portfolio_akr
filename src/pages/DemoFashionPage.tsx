@@ -11,7 +11,7 @@ const DemoFashionPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Impeccify — Fashion Store Template"
     description="A ready-to-use fashion e-commerce landing page: hero, value props, brand story, shop-by-category, seasonal promo, best sellers, newsletter, and FAQ."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-neutral-800 text-white"

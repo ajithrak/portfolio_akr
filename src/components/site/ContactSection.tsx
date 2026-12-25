@@ -36,7 +36,7 @@ const MESSAGE_WARN_AT = 900;
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const INPUT =
-  'w-full min-h-12 rounded-lg border border-line-strong bg-ink-high px-4 py-3 text-fg placeholder:text-muted transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
+  'w-full min-h-12 rounded-lg border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-muted transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
 const LABEL = 'mb-2 block text-sm font-medium text-fg';
 
 const chennai = () =>
@@ -139,10 +139,10 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
-      <div className="mx-auto grid max-w-[80rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
+      <div className="grid wrap gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
         {/* Left: pitch and direct channels */}
         <div className="flex flex-col lg:col-span-5">
-          <h2 id="contact-title" data-spec="text" className="text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-fg sm:text-7xl">
+          <h2 id="contact-title" data-spec="text" className="text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-fg sm:text-6xl">
             Tell me about your project
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
@@ -229,7 +229,7 @@ export const ContactSection: React.FC = () => {
 
         {/* Right: form */}
         <div className="lg:col-span-7">
-          <div className="rounded-2xl bg-ink-raised p-5 ring-1 ring-inset ring-line sm:p-8">
+          <div className="rounded-2xl bg-ink p-5 ring-1 ring-inset ring-line sm:p-8">
             {status === 'sent' ? (
               <div
                 ref={successRef}

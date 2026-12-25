@@ -11,7 +11,7 @@ const DemoVoltEdgePage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="VoltEdge — Electrical Services Template"
     description="A ready-to-use trades/services landing page: hero with a quick-contact form, stats, about, a services grid, an emergency-call banner, and testimonials."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-lime-500 text-slate-950"

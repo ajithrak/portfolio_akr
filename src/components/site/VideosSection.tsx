@@ -48,16 +48,16 @@ const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
 
 export const VideosSection: React.FC = () => (
   <section id="videos" aria-labelledby="videos-title" className="border-t border-line bg-ink">
-    <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div className="wrap py-14 lg:py-20">
       <h2
         id="videos-title"
         data-spec="text"
         data-gap=""
-        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl"
+        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
       >
         Watch how I work
       </h2>
-      <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16">
+      <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-12">
         {VIDEOS.map((video) => (
           <li key={video.id}>
             <LiteYouTube video={video} />

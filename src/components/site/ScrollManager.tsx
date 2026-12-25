@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 /**
  * Scrolls to `#hash` targets after navigation (including from another page to
@@ -17,10 +17,16 @@ const HASH_ALIASES: Record<string, string> = {
 export function ScrollManager() {
   // `key` changes on every click, so a second click on the same link scrolls again.
   const { pathname, hash, key } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
+      return;
+    }
+    // The demos used to be on the homepage.
+    if (pathname === '/' && (hash === '#demos' || hash === '#templates')) {
+      navigate('/work#demos', { replace: true });
       return;
     }
     let tries = 0;
@@ -39,7 +45,7 @@ export function ScrollManager() {
     };
     frame = requestAnimationFrame(scrollToTarget);
     return () => cancelAnimationFrame(frame);
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, navigate]);
 
   return null;
 }

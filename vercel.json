@@ -20,6 +20,12 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "portfolioakr.vercel.app" }],
+      "destination": "https://frontendlayer.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "portfolioakr.vercel.app" }],
       "destination": "https://frontendlayer.com/:path*",

@@ -1,5 +1,5 @@
 // Writes a static HTML file for every site page, with its own head tags, plus
-// 404.html, one client-rendered shell per demo page (demo/<slug>.html), sitemap.xml.
+// 404.html, one per demo page (demo/<slug>.html), sitemap.xml.
 // Run after `vite build` and `vite build --ssr`; see the "build" script.
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
@@ -265,25 +265,17 @@ const outFile = (path) => {
   return join(dist, `${path.slice(1)}.html`);
 };
 
-// 1. Demo pages render in the browser, but each gets its own shell file so its
-// title, description and canonical are right before JavaScript runs.
-for (const page of DEMO_PAGES) {
-  const file = outFile(page.path);
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, headFor(template, page));
-}
-console.log(`demo shells: ${DEMO_PAGES.length} -> demo/*.html`);
-
-// 2. Prerender every site page.
+// 1. Prerender every page, demos included, so none opens empty.
 const routeFor = (page) => (page.path === '/404' ? '/this-page-does-not-exist' : page.path);
 
 // Warm-up pass: the first render of a React.lazy route suspends while its module
 // loads, and React then streams a fallback plus an inline script that swaps the
 // content in. Loading every module first means the real pass renders complete,
 // script-free HTML that reads fine with JavaScript off.
-for (const page of PAGES) await render(routeFor(page));
+const ALL = [...PAGES, ...DEMO_PAGES];
+for (const page of ALL) await render(routeFor(page));
 
-for (const page of PAGES) {
+for (const page of ALL) {
   const appHtml = await render(routeFor(page));
   if (!appHtml.includes('<main')) throw new Error(`prerender: ${page.path} rendered without <main>`);
   if (/<template id="B:|\$RC|aria-busy="true"/.test(appHtml)) {
@@ -296,7 +288,7 @@ for (const page of PAGES) {
   console.log(`prerendered ${page.path} -> ${file.slice(dist.length + 1)}`);
 }
 
-// 3. Sitemap.
+// 2. Sitemap.
 // Built from the indexed site pages only; demo pages and 404 are noindex and stay out.
 const urls = PAGES.filter((p) => !p.noindex)
   .map((p) => `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${LASTMOD[p.path].slice(0, 10)}</lastmod>\n  </url>`)
@@ -306,7 +298,7 @@ await writeFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 );
 
-// 4. vercel.json must redirect every legacy URL the app knows about.
+// 3. vercel.json must redirect every legacy URL the app knows about.
 const vercel = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'));
 for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) {
   const rule = vercel.redirects?.find((r) => r.source === from);

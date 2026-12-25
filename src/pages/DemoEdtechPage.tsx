@@ -52,7 +52,7 @@ const DemoEdtechPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Learnly — EdTech Template"
     description="A ready-to-use online learning template: student login, progress dashboard, course catalog, and settings — built for course platforms and cohort-based schools."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-violet-500 text-white"

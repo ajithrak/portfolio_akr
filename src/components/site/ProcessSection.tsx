@@ -3,16 +3,16 @@ import { PROCESS } from '../../data/site';
 
 export const ProcessSection: React.FC = () => (
   <section id="process" aria-labelledby="process-title" className="border-t border-line bg-ink">
-    <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div className="wrap py-14 lg:py-20">
       <h2
         id="process-title"
         data-spec="text"
         data-gap=""
-        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl"
+        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
       >
         Four steps, no surprises
       </h2>
-      <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-8">
+      <ol className="mt-8 grid gap-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-8">
         {PROCESS.map((step, i) => (
           <li
             key={step.title}

@@ -11,7 +11,7 @@ const DemoCareerPage: React.FC = () => (
     eyebrow="Demo project, not client work"
     title="Robert Alison — Career Coaching Template"
     description="A ready-to-use personal-brand landing page: hero, about, pain-point messaging, service offerings, testimonials, and a full-bleed contact footer — built for solo coaches and consultants."
-    backHref="/#demos"
+    backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
     activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-neutral-950"
