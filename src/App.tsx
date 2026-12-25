@@ -30,7 +30,7 @@ const DemoStyleoPage = lazy(() => import('./pages/DemoStyleoPage'));
 const DemoRevivyPage = lazy(() => import('./pages/DemoRevivyPage'));
 
 export const AppRoutes: React.FC = () => (
-  <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+  <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/work" element={<WorkIndexPage />} />
