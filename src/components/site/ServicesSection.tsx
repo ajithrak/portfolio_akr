@@ -4,12 +4,12 @@ import { PageVitals } from './PageVitals';
 
 export const ServicesSection: React.FC = () => (
   <section id="services" aria-labelledby="services-title" className="border-t border-line bg-ink">
-    <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div className="wrap py-16 lg:py-24">
       <h2
         id="services-title"
         data-spec="text"
         data-gap=""
-        className="max-w-4xl text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl"
+        className="max-w-4xl text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
       >
         You work with me, from the first call to launch.
       </h2>

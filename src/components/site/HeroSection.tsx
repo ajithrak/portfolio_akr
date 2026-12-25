@@ -24,13 +24,13 @@ const shot = (slug: string, file: string) => shotsOf(slug).find((s) => s.src.end
 const HeroContent: React.FC<{ copy?: boolean }> = ({ copy = false }) => {
   const Title = copy ? 'div' : 'h1';
   return (
-    <div className="mx-auto flex h-full max-w-[80rem] flex-col px-4 pt-12 sm:px-6 sm:pt-14 lg:px-8">
+    <div className="flex h-full wrap flex-col pt-12 sm:pt-14">
       <Title
         id={copy ? undefined : 'hero-title'}
         data-spec="text"
         data-gap=""
         data-outline=""
-        className="text-[clamp(2.75rem,12.4vw,4.5rem)] font-semibold leading-[0.94] tracking-[-0.052em] text-fg [text-wrap:wrap] md:text-[min(8.7vw,7.15rem)] md:whitespace-nowrap"
+        className="text-[clamp(2.5rem,11vw,4rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg [text-wrap:wrap] md:text-[min(7.4vw,5.5rem)] md:whitespace-nowrap"
       >
         Web and mobile apps, <br className="hidden md:block" />
         designed and built by <br className="hidden md:block" />
@@ -127,8 +127,8 @@ export const HeroSection: React.FC = () => {
       </div>
 
       <div className="hero-seam pointer-events-none absolute inset-0 z-10">
-        <span aria-hidden="true" className="absolute inset-y-0 -left-px w-0.5 bg-white light:bg-ink-high" />
-        <span aria-hidden="true" className="absolute right-full top-3 mr-3 text-sm font-medium text-[#12111a] max-md:hidden">
+        <span aria-hidden="true" className="absolute inset-y-0 -left-px w-0.5 bg-accent" />
+        <span aria-hidden="true" className="absolute right-full top-3 mr-3 text-sm font-medium text-accent max-md:hidden">
           Design
         </span>
         <span aria-hidden="true" className="absolute left-3 top-3 text-sm font-medium text-fg max-md:hidden">
@@ -149,7 +149,7 @@ export const HeroSection: React.FC = () => {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onKeyDown={onKeyDown}
-          className="pointer-events-auto absolute bottom-24 left-0 grid h-14 w-14 -translate-x-1/2 cursor-ew-resize touch-pan-y select-none place-items-center rounded-full bg-white text-[#12111a] shadow-[0_2px_14px_rgb(18_17_26/0.45)] focus-visible:rounded-full"
+          className="pointer-events-auto absolute bottom-24 left-0 grid h-14 w-14 -translate-x-1/2 cursor-ew-resize touch-pan-y select-none place-items-center rounded-full bg-accent text-on-accent focus-visible:rounded-full"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />

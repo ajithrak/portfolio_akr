@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { THEME_EVENT, applyTheme, chooseTheme, currentTheme, storedTheme, systemTheme, type Theme } from '../../lib/theme';
+import { THEME_EVENT, chooseTheme, currentTheme, type Theme } from '../../lib/theme';
 
 /**
- * Switches the site between light and dark. Until the visitor picks one, the site
- * follows their system setting, including changes to it while the page is open.
+ * Switches the site between light and dark. It opens in light
+ * until the visitor picks dark, and remembers the choice.
  *
  * The icon is chosen by CSS from <html data-theme>, so the prerendered HTML is right
  * before React loads; the theme itself is only read after mount, so hydration matches.
@@ -14,16 +14,10 @@ export const ThemeToggle: React.FC = () => {
   useEffect(() => {
     const sync = () => setTheme(currentTheme());
     sync();
-    // Another toggle (header or mobile menu) or a system change may switch the theme.
+    // Another toggle (header or mobile menu) may switch the theme.
     window.addEventListener(THEME_EVENT, sync);
-    const media = window.matchMedia('(prefers-color-scheme: light)');
-    const onSystemChange = () => {
-      if (!storedTheme()) applyTheme(systemTheme());
-    };
-    media.addEventListener('change', onSystemChange);
     return () => {
       window.removeEventListener(THEME_EVENT, sync);
-      media.removeEventListener('change', onSystemChange);
     };
   }, []);
 

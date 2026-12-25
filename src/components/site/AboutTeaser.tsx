@@ -32,8 +32,8 @@ export const AboutPortrait: React.FC<{ className?: string }> = ({ className = ''
 );
 
 export const AboutTeaser: React.FC = () => (
-  <section id="about" aria-labelledby="about-title" className="border-t border-line bg-ink-raised">
-    <div className="mx-auto grid max-w-[80rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:py-24">
+  <section id="about" aria-labelledby="about-title" className="border-t border-line bg-ink">
+    <div className="grid wrap gap-10 py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-24">
       <div data-spec="box" className="w-full max-w-sm lg:col-span-4 lg:max-w-none">
         <AboutPortrait className="w-full" />
       </div>
@@ -42,7 +42,7 @@ export const AboutTeaser: React.FC = () => (
           id="about-title"
           data-spec="text"
           data-gap=""
-          className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl"
+          className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
         >
           Hi, I'm Ajith
         </h2>

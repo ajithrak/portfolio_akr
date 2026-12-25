@@ -8,9 +8,9 @@ const SHOWN = CASE_STUDIES.filter(hasWorkVisual);
 const MORE = CASE_STUDIES.filter((study) => !hasWorkVisual(study));
 
 const WorkIndexPage: React.FC = () => (
-  <div className="mx-auto max-w-[80rem] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+  <div className="wrap pb-16 pt-12 sm:pt-16">
     <header className="max-w-3xl">
-      <h1 className="mt-4 text-5xl font-semibold tracking-[-0.045em] text-fg sm:text-7xl">Case studies</h1>
+      <h1 className="mt-4 text-5xl font-semibold tracking-[-0.045em] text-fg sm:text-6xl">Case studies</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">
         Products I've built, what the problem was, what I did and how it turned out. Where a client is confidential, I
         say so and leave out the name.

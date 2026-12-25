@@ -3,12 +3,12 @@ import { PROCESS } from '../../data/site';
 
 export const ProcessSection: React.FC = () => (
   <section id="process" aria-labelledby="process-title" className="border-t border-line bg-ink">
-    <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div className="wrap py-16 lg:py-24">
       <h2
         id="process-title"
         data-spec="text"
         data-gap=""
-        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl"
+        className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl"
       >
         Four steps, no surprises
       </h2>

@@ -228,7 +228,7 @@ export interface CaseStudy {
   /** Verified, sourced figures only. */
   proof?: { label: string; source: string }[];
   links?: { label: string; href: string }[];
-  /** The product's own colour. Tints its homepage band. */
+  /** The product's own colour. Tints the opening of its case study. */
   band?: string;
   /** Shown on the homepage "Selected work" list. */
   featured: boolean;
@@ -472,7 +472,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'App Store', href: 'https://apps.apple.com/in/app/careme-health/id1553777469' },
       { label: 'careme.health', href: 'https://careme.health' },
     ],
-    band: '#cbbff7',
+    band: '#8f78ea',
     featured: true,
   },
   {

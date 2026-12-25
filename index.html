@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#12111A" />
     <script>
       // Pick the site theme before first paint so there's no flash: the visitor's
-      // saved choice, else their system setting. Kept in step with src/lib/theme.ts.
+      // saved choice, else light. Kept in step with src/lib/theme.ts.
       (function () {
         var t;
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          t = 'light';
         }
         document.documentElement.setAttribute('data-theme', t);
         if (t === 'light') {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FAFAFC');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FFFFFF');
         }
       })();
     </script>

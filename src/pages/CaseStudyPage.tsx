@@ -82,7 +82,10 @@ const CaseStudyPage: React.FC = () => {
   const wideVisual = visual && (study.hero?.frame !== 'phone' || phoneRow);
 
   return (
-    <article className="mx-auto max-w-[80rem] px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+    <article>
+      {/* The opening sits on the product's own colour. Projects without one keep the site's ground. */}
+      <div className={study.band ? 'band' : undefined} style={{ '--band': study.band } as React.CSSProperties}>
+      <div className={`wrap pt-10 sm:pt-14 ${study.band ? 'pb-12 sm:pb-16' : ''}`}>
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <li>
@@ -109,7 +112,7 @@ const CaseStudyPage: React.FC = () => {
               </span>
             )}
           </p>
-          <h1 className="mt-4 text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.045em] text-fg sm:text-7xl">
+          <h1 className="mt-4 text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.045em] text-fg sm:text-6xl">
             {study.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{study.summary}</p>
@@ -150,6 +153,10 @@ const CaseStudyPage: React.FC = () => {
           />
         )}
       </header>
+      </div>
+      </div>
+
+      <div className="wrap pb-16">
 
       <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
         <aside className="lg:col-span-4">
@@ -271,6 +278,7 @@ const CaseStudyPage: React.FC = () => {
           <ButtonLink to="/#contact">Start a project</ButtonLink>
         </div>
       </footer>
+      </div>
     </article>
   );
 };

@@ -6,13 +6,13 @@ import { FEATURED_DEMO_SLUGS } from '../../data/site';
 const featured = FEATURED_DEMO_SLUGS.map((slug) => TEMPLATES_DATA.find((t) => t.slug === slug)!).filter(Boolean);
 
 export const DemosSection: React.FC = () => (
-  <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink-raised">
-    <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+  <section id="demos" aria-labelledby="demos-title" className="border-t border-line bg-ink">
+    <div className="wrap py-16 lg:py-24">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
         <h2
           id="demos-title"
           data-spec="text"
-          className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl lg:col-span-7"
+          className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl lg:col-span-7"
         >
           Click through a working demo
         </h2>

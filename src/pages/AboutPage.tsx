@@ -5,7 +5,7 @@ import { ButtonLink } from '../components/site/Button';
 import { AboutPortrait } from '../components/site/AboutTeaser';
 
 const AboutPage: React.FC = () => (
-  <div className="mx-auto max-w-[80rem] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+  <div className="wrap pb-16 pt-12 sm:pt-16">
     <header className="grid items-end gap-8 lg:grid-cols-12">
       <div className="lg:col-span-8">
         <h1 className="mt-4 text-balance text-5xl font-semibold tracking-[-0.045em] text-fg sm:text-7xl">

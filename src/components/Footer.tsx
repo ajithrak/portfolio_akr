@@ -8,7 +8,7 @@ const LINK = 'inline-flex min-h-11 items-center text-sm text-muted transition-co
 
 export const Footer: React.FC = () => (
   <footer className="border-t border-line bg-ink">
-    <div className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8">
+    <div className="wrap py-12">
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div>
           <Link to="/" aria-label="frontend.layer, home" className="inline-flex min-h-11 items-center">

@@ -4,9 +4,9 @@ import { FAQ } from '../../data/site';
 /** Native <details>: keyboard and screen-reader accessible, and works before JavaScript loads. */
 export const FaqSection: React.FC = () => (
   <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-ink">
-    <div className="mx-auto grid max-w-[80rem] gap-8 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-24">
+    <div className="grid wrap gap-8 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
       <div className="lg:col-span-4">
-        <h2 id="faq-title" data-spec="text" className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-6xl">
+        <h2 id="faq-title" data-spec="text" className="text-4xl font-semibold leading-none tracking-[-0.045em] text-fg sm:text-5xl">
           Common questions
         </h2>
       </div>
