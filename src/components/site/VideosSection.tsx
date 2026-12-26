@@ -48,7 +48,7 @@ const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
 
 export const VideosSection: React.FC = () => (
   <section id="videos" aria-labelledby="videos-title" className="border-t border-line bg-ink">
-    <div className="wrap py-14 lg:py-20">
+    <div className="wrap py-6 lg:py-10">
       <h2
         id="videos-title"
         data-spec="text"

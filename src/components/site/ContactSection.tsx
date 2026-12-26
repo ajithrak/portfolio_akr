@@ -139,7 +139,7 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
-      <div className="grid wrap gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
+      <div className="grid wrap gap-10 py-6 lg:py-10 lg:grid-cols-12 lg:gap-8">
         {/* Left: pitch and direct channels */}
         <div className="flex flex-col lg:col-span-5">
           <h2 id="contact-title" data-spec="text" className="text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-fg sm:text-6xl">

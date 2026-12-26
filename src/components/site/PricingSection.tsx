@@ -9,7 +9,7 @@ import { BookCallButton } from './Button';
  */
 export const PricingSection: React.FC = () => (
   <section id="pricing" aria-labelledby="pricing-title" className="border-t border-line bg-ink">
-    <div className="wrap py-14 lg:py-20">
+    <div className="wrap py-6 lg:py-10">
       <h2
         id="pricing-title"
         data-spec="text"
