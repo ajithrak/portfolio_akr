@@ -3,7 +3,7 @@ import { PROCESS } from '../../data/site';
 
 export const ProcessSection: React.FC = () => (
   <section id="process" aria-labelledby="process-title" className="border-t border-line bg-ink">
-    <div className="wrap py-14 lg:py-20">
+    <div className="wrap py-6 lg:py-10">
       <h2
         id="process-title"
         data-spec="text"

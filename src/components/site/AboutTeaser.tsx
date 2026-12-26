@@ -33,7 +33,7 @@ export const AboutPortrait: React.FC<{ className?: string }> = ({ className = ''
 
 export const AboutTeaser: React.FC = () => (
   <section id="about" aria-labelledby="about-title" className="border-t border-line bg-ink">
-    <div className="grid wrap gap-10 py-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
+    <div className="grid wrap gap-10 py-6 lg:py-10 lg:grid-cols-12 lg:items-center lg:gap-8">
       <div data-spec="box" className="w-full max-w-sm lg:col-span-4 lg:max-w-none">
         <AboutPortrait className="w-full" />
       </div>

@@ -58,7 +58,7 @@ const CardText: React.FC<{ card: Card }> = ({ card: { study: s, text } }) => (
 
 export const SelectedWork: React.FC = () => (
   <section id="work" aria-labelledby="work-title" className="border-t border-line bg-ink">
-    <div className="wrap py-14 lg:py-20">
+    <div className="wrap py-6 lg:py-10">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
         <h2
           id="work-title"
