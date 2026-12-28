@@ -36,14 +36,14 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '/#contact' },
 ] as const;
 
-/** "Teams I've built for" strip under the hero. Text only, no logos. */
-export const TEAMS: string[] = [
-  'Photon Interactive',
-  'OnTrac AI',
-  'CareMe Health',
-  'Tamil Nadu Food Safety Department',
-  'Trawelmart',
-  'a large global bank (via Photon)',
+/** "Teams I've built for" row under the hero. Text and a plain sector icon, no logos. */
+export const TEAMS: { name: string; sector: string; work: string }[] = [
+  { name: 'CareMe Health', sector: 'Healthcare', work: 'Frontend developer on the therapy app, health records and CRM' },
+  { name: 'Tamil Nadu Food Safety Department', sector: 'Government', work: 'Built two mobile apps and the public website' },
+  { name: 'Trawelmart', sector: 'Travel', work: 'Built the complete website: search, itineraries and blog' },
+  { name: 'A large global bank (via Photon)', sector: 'Banking', work: 'Built customer-facing banking portals' },
+  { name: 'Photon Interactive', sector: 'IT services', work: 'Senior software engineer, frontend, 2025 to 2026' },
+  { name: 'OnTrac AI', sector: 'AI', work: 'Senior frontend developer, building web apps in React since 2026' },
 ];
 
 export interface Service {
@@ -123,6 +123,11 @@ export const FAQ: { question: string; answer: string }[] = [
   { question: 'Who owns the code?', answer: 'You do. All of the code is yours.' },
   { question: 'Will you sign an NDA?', answer: 'Yes, happy to.' },
   { question: 'How quickly do you reply?', answer: 'Within 24 hours.' },
+  {
+    question: 'Can you work on my existing app?',
+    answer:
+      'Yes. I fix bugs, polish screens and speed up existing React, Next.js and React Native apps. I can also build from your Figma file.',
+  },
 ];
 
 /**

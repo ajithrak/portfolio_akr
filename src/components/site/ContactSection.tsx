@@ -21,7 +21,6 @@ import {
   type ContactParams,
 } from '../../lib/contact';
 import { FIXED_PRICE_JOBS, SITE } from '../../data/site';
-import { SocialLinks } from './SocialLinks';
 
 // EmailJS IDs are public by design and can be overridden with VITE_EMAILJS_* env vars.
 // The template params user_name, user_email, project_type and message must match the template.
@@ -36,7 +35,7 @@ const MESSAGE_WARN_AT = 900;
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const INPUT =
-  'w-full min-h-12 rounded-lg border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-muted transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
+  'w-full min-h-12 rounded-md border border-line-strong bg-ink px-4 py-3 text-fg placeholder:text-muted transition-colors hover:border-fg/25 focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-50';
 const LABEL = 'mb-2 block text-sm font-medium text-fg';
 
 const chennai = () =>
@@ -160,9 +159,9 @@ export const ContactSection: React.FC = () => {
                 type="button"
                 onClick={copyEmail}
                 aria-label={`Copy email address ${SITE.email}`}
-                className="group flex w-full items-center gap-3 rounded-lg bg-transparent p-3 text-left ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
+                className="group flex w-full items-center gap-3 rounded-md bg-accent/10 p-3 text-left ring-1 ring-inset ring-accent transition-colors hover:bg-accent/20"
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent text-on-accent">
                   <LuMail className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -187,9 +186,9 @@ export const ContactSection: React.FC = () => {
                 href={SITE.bookCallUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-3 rounded-lg bg-transparent p-3 ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
+                className="flex min-h-12 items-center gap-3 rounded-md bg-accent/10 p-3 ring-1 ring-inset ring-accent transition-colors hover:bg-accent/20"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-soft">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-accent text-on-accent">
                   <LuCalendarClock className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -204,9 +203,9 @@ export const ContactSection: React.FC = () => {
                 href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-2.5 rounded-lg bg-transparent p-3 ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
+                className="flex min-h-12 items-center gap-2.5 rounded-md bg-accent/10 p-3 ring-1 ring-inset ring-accent transition-colors hover:bg-accent/20"
               >
-                <FaWhatsapp className="h-5 w-5 shrink-0 " aria-hidden="true" />
+                <FaWhatsapp className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 <span className="text-sm font-medium text-fg">WhatsApp</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -214,22 +213,20 @@ export const ContactSection: React.FC = () => {
                 href={SITE.linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-2.5 rounded-lg bg-transparent p-3 ring-1 ring-inset ring-line-strong transition-colors hover:bg-ink-raised"
+                className="flex min-h-12 items-center gap-2.5 rounded-md bg-accent/10 p-3 ring-1 ring-inset ring-accent transition-colors hover:bg-accent/20"
               >
-                <LuLinkedin className="h-5 w-5 shrink-0 " aria-hidden="true" />
+                <LuLinkedin className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 <span className="text-sm font-medium text-fg">LinkedIn</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </li>
           </ul>
 
-          <SocialLinks className="mt-6" />
-
         </div>
 
         {/* Right: form */}
         <div className="lg:col-span-7">
-          <div className="rounded-2xl bg-ink p-5 ring-1 ring-inset ring-line sm:p-8">
+          <div className="rounded-lg bg-ink p-5 ring-1 ring-inset ring-line sm:p-8">
             {status === 'sent' ? (
               <div
                 ref={successRef}
@@ -237,7 +234,7 @@ export const ContactSection: React.FC = () => {
                 className="flex flex-col items-center py-12 text-center focus:outline-none"
                 role="status"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-ink">
+                <span className="grid h-14 w-14 place-items-center bg-ink">
                   <LuCircleCheck className="h-7 w-7 " aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-fg">Message sent</h3>
@@ -301,10 +298,10 @@ export const ContactSection: React.FC = () => {
                           aria-pressed={active}
                           disabled={sending}
                           onClick={() => setProjectType(active ? '' : type)}
-                          className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 ring-inset transition-colors ${
+                          className={`min-h-11 rounded-md px-4 text-sm font-medium ring-1 ring-inset transition-colors ${
                             active
                               ? 'bg-accent text-on-accent ring-accent'
-                              : 'text-muted ring-line-strong hover:text-fg hover:ring-accent/50'
+                              : 'bg-accent/10 text-accent-soft ring-accent hover:bg-accent/20'
                           }`}
                         >
                           {type === job?.title ? `${type}, from ${job.price}` : type}
@@ -351,7 +348,7 @@ export const ContactSection: React.FC = () => {
                 {status === 'error' && lastParams && (
                   <div
                     role="alert"
-                    className="rounded-lg bg-[#12111a] p-4 text-sm text-white ring-1 ring-inset ring-white/20"
+                    className="rounded-md bg-[#12111a] p-4 text-sm text-white ring-1 ring-inset ring-white/20"
                   >
                     <p className="flex items-start gap-2.5 font-medium">
                       <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0 " aria-hidden="true" />
@@ -360,7 +357,7 @@ export const ContactSection: React.FC = () => {
                     <div className="mt-3 flex flex-wrap gap-2 pl-6">
                       <a
                         href={mailtoFor(lastParams)}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 font-semibold text-[#12111a]"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 font-semibold text-[#12111a]"
                       >
                         <LuMail className="h-4 w-4" aria-hidden="true" /> Email me your message
                       </a>
@@ -368,7 +365,7 @@ export const ContactSection: React.FC = () => {
                         href={SITE.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-semibold text-white ring-1 ring-inset ring-white/50"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/50"
                       >
                         <FaWhatsapp className="h-4 w-4 " aria-hidden="true" /> WhatsApp
                         <span className="sr-only">(opens in a new tab)</span>
@@ -381,7 +378,7 @@ export const ContactSection: React.FC = () => {
                   type="submit"
                   disabled={sending}
                   aria-busy={sending}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-accent bg-accent font-semibold text-on-accent transition-colors hover:bg-ink hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sending ? (
                     <>

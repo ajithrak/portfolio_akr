@@ -31,7 +31,7 @@ export const ThemeToggle: React.FC = () => {
       type="button"
       onClick={toggle}
       aria-pressed={theme === null ? undefined : theme === 'dark'}
-      className="grid h-11 w-11 place-items-center rounded-md text-muted transition-colors hover:text-fg"
+      className="grid h-11 w-11 place-items-center text-muted transition-colors hover:text-fg"
     >
       <span className="sr-only">Dark theme</span>
       {/* Moon in dark theme, sun in light theme. */}

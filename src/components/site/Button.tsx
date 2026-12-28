@@ -1,27 +1,7 @@
 import React from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 import { SITE } from '../../data/site';
-
-type Variant = 'primary' | 'secondary';
-type Size = 'sm' | 'md';
-
-// Primary text uses --color-on-accent: ink on the dark accent (4.9:1; white would be 3.8:1 and fail AA),
-// white on the darker light-theme accent (5.8:1).
-const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent hover:bg-fg hover:text-ink',
-  secondary: 'border border-line-strong text-fg hover:border-fg hover:bg-fg hover:text-ink',
-};
-
-const SIZES: Record<Size, string> = {
-  sm: 'h-11 px-4 text-sm md:h-9',
-  md: 'h-12 px-6 text-[15px]',
-};
-
-const base =
-  'inline-flex items-center gap-2 rounded-lg font-semibold transition-colors duration-200 whitespace-nowrap';
-
-const buttonClass = (variant: Variant = 'primary', size: Size = 'md', extra = '') =>
-  `${base} ${VARIANTS[variant]} ${SIZES[size]} ${extra}`.trim();
+import { buttonClass, type Size, type Variant } from './buttonClass';
 
 interface ButtonLinkProps extends Omit<LinkProps, 'className'> {
   variant?: Variant;

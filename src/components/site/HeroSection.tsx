@@ -23,47 +23,43 @@ const shot = (slug: string, file: string) => shotsOf(slug).find((s) => s.src.end
 const HeroContent: React.FC<{ copy?: boolean }> = ({ copy = false }) => {
   const Title = copy ? 'div' : 'h1';
   return (
-    <div className="flex h-full wrap flex-col pt-12 sm:pt-14">
-      <Title
-        id={copy ? undefined : 'hero-title'}
-        data-spec="text"
-        data-gap=""
-        data-outline=""
-        className="text-[clamp(2.5rem,11vw,4rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg [text-wrap:wrap] md:text-[min(7.4vw,5.5rem)] md:whitespace-nowrap"
-      >
-        Web and mobile apps, <br className="hidden md:block" />
-        designed and built by <br className="hidden md:block" />
-        one senior engineer.
-      </Title>
+    <div className="grid h-full wrap content-start items-center gap-x-8 gap-y-10 py-10 lg:grid-cols-2 lg:py-12">
+      <div>
+        <Title
+          id={copy ? undefined : 'hero-title'}
+          data-spec="text"
+          data-outline=""
+          className="text-[clamp(2.125rem,9.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-fg [text-wrap:wrap] md:whitespace-nowrap lg:text-[min(3.9vw,3rem)]"
+        >
+          Web and mobile apps, <br className="hidden md:block" />
+          designed and built by <br className="hidden md:block" />
+          one senior engineer.
+        </Title>
 
-      <div className="mt-10 grid flex-1 gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:order-2 lg:col-span-5 lg:pl-4">
-          <p data-spec="text" data-gap="" className="max-w-lg text-pretty text-lg leading-relaxed text-fg sm:text-xl sm:leading-relaxed">
+        <div className="mt-6">
+          <p data-spec="text" className="max-w-lg text-pretty text-lg leading-relaxed text-fg">
             I'm Ajith. I help AI SaaS, e-commerce and healthcare teams go from Figma to a fast, working product in
             React, Next.js and React Native.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink to="/#contact">Start a project</ButtonLink>
             <BookCallButton />
           </div>
         </div>
+      </div>
 
-        {/* Real, released products. They run off the bottom edge of the hero. */}
-        <div className="relative h-[19rem] overflow-hidden sm:h-[24rem] lg:order-1 lg:col-span-7 lg:h-[25rem]">
-          <div data-spec="box" className="absolute left-0 top-0 w-[88%]">
-            <BrowserFrame
-              shot={shot('trawelmart', 'web-home')}
-              url="trawelmart.com"
-              priority={!copy}
-              sizes="(min-width: 1024px) 640px, 88vw"
-            />
-          </div>
-          <div data-spec="box" className="absolute right-[24%] top-[26%] w-[25%] min-w-[104px]">
-            <PhoneFrame shot={shot('tn-food-safety', 'app-3')} open sizes="(min-width: 1024px) 175px, 27vw" priority={!copy} />
-          </div>
-          <div data-spec="box" className="absolute right-0 top-[12%] w-[25%] min-w-[104px]">
-            <PhoneFrame shot={shot('careme-health', 'app-home')} open sizes="(min-width: 1024px) 175px, 27vw" priority={!copy} />
-          </div>
+      {/* Real, released products: a website and an app. Both run off the panel's edges, so it is filled to the bottom. */}
+      <div className="relative aspect-[1/0.645] w-full max-w-xl overflow-hidden rounded-lg border border-accent/30 bg-accent/10">
+        <div className="absolute left-[5%] top-[7.75%] w-[122%]">
+          <BrowserFrame
+            shot={shot('trawelmart', 'web-home')}
+            url="trawelmart.com"
+            priority={!copy}
+            sizes="(min-width: 1024px) 600px, 112vw"
+          />
+        </div>
+        <div data-spec="box" className="absolute right-[5%] top-[21%] w-[27%]">
+          <PhoneFrame shot={shot('careme-health', 'app-home')} open sizes="(min-width: 1024px) 130px, 26vw" priority={!copy} />
         </div>
       </div>
     </div>
@@ -141,9 +137,9 @@ export const HeroSection: React.FC = () => {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onKeyDown={onKeyDown}
-          className="pointer-events-auto absolute bottom-24 left-0 grid h-14 w-14 -translate-x-1/2 cursor-ew-resize touch-pan-y select-none place-items-center rounded-full bg-accent text-on-accent focus-visible:rounded-full"
+          className="pointer-events-auto absolute bottom-24 left-0 grid h-11 w-11 -translate-x-1/2 cursor-ew-resize touch-pan-y select-none place-items-center rounded-md bg-accent text-on-accent "
         >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
           </svg>
         </div>

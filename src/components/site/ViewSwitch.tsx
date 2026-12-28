@@ -18,15 +18,15 @@ const OPTIONS: { view: View; label: string }[] = [
 export const ViewSwitch: React.FC<{ className?: string }> = ({ className = '' }) => {
   const view = useView();
   return (
-    <div role="group" aria-label="Site layer" className={`inline-flex rounded-lg p-0.5 ring-1 ring-inset ring-line-strong ${className}`}>
+    <div role="group" aria-label="Site layer" className={`inline-flex rounded-md p-0.5 ring-1 ring-inset ring-accent ${className}`}>
       {OPTIONS.map((o) => (
         <button
           key={o.view}
           type="button"
           aria-pressed={view === o.view}
           onClick={() => chooseView(o.view)}
-          className={`min-h-10 rounded-md px-3 text-sm font-medium transition-colors md:min-h-8 ${
-            view === o.view ? 'bg-fg text-ink' : 'text-muted hover:text-fg'
+          className={`min-h-10 rounded-[4px] px-3 text-sm font-medium transition-colors md:min-h-8 ${
+            view === o.view ? 'bg-accent text-on-accent' : 'text-muted hover:text-accent'
           }`}
         >
           {o.label}

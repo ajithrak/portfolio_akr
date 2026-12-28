@@ -55,8 +55,8 @@ const DemoFintechPage: React.FC = () => (
     backHref="/work#demos"
     backLabel="Back to demos"
     pages={PAGES}
-    activeTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-500 text-slate-950"
-    idleTabClassName="px-4 py-2 rounded-lg text-sm font-semibold bg-ink-raised text-muted ring-1 ring-inset ring-line hover:text-fg transition-colors"
+    activeTabClassName="rounded-md px-4 py-2 text-sm font-semibold bg-teal-500 text-slate-950"
+    idleTabClassName="rounded-md px-4 py-2 text-sm font-semibold bg-ink-raised text-muted ring-1 ring-inset ring-line hover:text-fg transition-colors"
     frameChromeClassName="bg-slate-800"
   />
 );

@@ -9,7 +9,7 @@ const Arrow: React.FC<{ to: 'back' | 'on'; label: string; disabled: boolean; onC
     // aria-disabled, not disabled, so keyboard focus isn't lost at either end.
     aria-disabled={disabled}
     onClick={() => !disabled && onClick()}
-    className="grid h-11 w-11 place-items-center rounded-full border border-line-strong text-fg transition-colors hover:border-accent hover:text-accent aria-disabled:cursor-default aria-disabled:border-line aria-disabled:text-fg/30"
+    className="grid h-11 w-11 place-items-center rounded-md border border-accent bg-accent/10 text-accent-soft transition-colors hover:bg-accent hover:text-on-accent aria-disabled:cursor-default aria-disabled:border-line-strong aria-disabled:bg-transparent aria-disabled:text-fg/30"
   >
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={to === 'back' ? 'm14 6-6 6 6 6' : 'm10 6 6 6-6 6'} />
@@ -64,7 +64,7 @@ export const ShotCarousel: React.FC<{
         onScroll={update}
         tabIndex={0}
         aria-label={`${title} screens, scrollable`}
-        className={`relative flex ${frame === 'phone' ? 'aspect-[4/3]' : 'aspect-[16/10]'} snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden rounded-2xl border border-line-strong px-5 pt-5 [scrollbar-width:none] sm:scroll-px-6 sm:gap-5 sm:px-6 sm:pt-6 [&::-webkit-scrollbar]:hidden`}
+        className={`relative flex ${frame === 'phone' ? 'aspect-[4/3]' : 'aspect-[16/10]'} snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden border-b border-line-strong px-5 pt-5 [scrollbar-width:none] sm:scroll-px-6 sm:gap-5 sm:px-6 sm:pt-6 [&::-webkit-scrollbar]:hidden`}
       >
         {shots.map((shot) => (
           <li key={shot.src} className={`shrink-0 snap-start ${frame === 'phone' ? 'w-[42%]' : 'w-full'}`}>
@@ -76,7 +76,7 @@ export const ShotCarousel: React.FC<{
           </li>
         ))}
       </ul>
-      <div className="mt-5 flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
         {children}
         {/* On phones the row is swiped, so the text gets the full width. */}
         <div className="hidden shrink-0 gap-2 sm:flex">
