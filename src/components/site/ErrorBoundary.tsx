@@ -59,13 +59,13 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-6 text-[15px] font-semibold text-on-accent transition-colors duration-200 hover:bg-accent-soft"
+            className="inline-flex h-12 items-center justify-center rounded-md border border-accent bg-accent px-6 text-[15px] font-semibold text-on-accent transition-colors duration-200 hover:bg-ink hover:text-accent"
           >
             Reload page
           </button>
           <a
             href="/"
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-line-strong px-6 text-[15px] font-semibold text-fg transition-colors duration-200 hover:border-accent/60 hover:bg-fg/[0.03]"
+            className="inline-flex h-12 items-center justify-center rounded-md border border-accent bg-accent/10 px-6 text-[15px] font-semibold text-accent-soft transition-colors duration-200 hover:bg-accent hover:text-on-accent"
           >
             Go to the homepage
           </a>

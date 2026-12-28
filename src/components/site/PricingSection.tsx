@@ -34,7 +34,7 @@ export const PricingSection: React.FC = () => (
             <Link
               to="/#contact"
               state={{ job: job.title }}
-              className="inline-flex h-11 items-center justify-center justify-self-end rounded-lg border border-line-strong px-4 text-sm font-semibold text-fg transition-colors hover:bg-fg hover:text-ink"
+              className="inline-flex h-11 items-center justify-center justify-self-end rounded-md border border-accent bg-accent/10 px-4 text-sm font-semibold text-accent-soft transition-colors hover:bg-accent hover:text-on-accent"
             >
               Ask for this<span className="sr-only">: {job.title}</span>
             </Link>

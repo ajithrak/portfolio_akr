@@ -25,7 +25,7 @@ export const DemosSection: React.FC = () => (
         {featured.map((demo) => (
           <li key={demo.slug}>
             <Link to={demo.href} className="group block">
-              <span data-spec="box" className="block overflow-hidden rounded-2xl ring-1 ring-line">
+              <span data-spec="box" className="block overflow-hidden ring-1 ring-line-strong">
                 <img
                   src={`/images/demos/${demo.slug}.webp`}
                   alt=""

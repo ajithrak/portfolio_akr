@@ -7,7 +7,7 @@ const HAS_ABOUT_PHOTO = true;
 
 export const AboutPortrait: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
-    className={`aspect-square overflow-hidden rounded-2xl bg-ink-raised ${className}`}
+    className={`aspect-square overflow-hidden bg-ink-raised ${className}`}
   >
     {HAS_ABOUT_PHOTO ? (
       <img

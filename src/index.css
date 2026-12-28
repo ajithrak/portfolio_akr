@@ -60,7 +60,7 @@
   --color-line-strong: rgb(255 255 255 / 0.16);
 
   --color-accent: #7c6ff7;
-  --color-accent-soft: #a69ef9;
+  --color-accent-soft: #9288f8;
 
   --color-fg: #ffffff;
   --color-muted: #a5a3b3;
@@ -71,7 +71,7 @@
 }
 
 /* Light theme, what everyone sees first: white, one dark ink and one violet.
-   Contrast on white: fg 18.7:1 · muted 7.5:1 · subtle 5.9:1 · accent 5.8:1 · accent-soft 7.5:1
+   Contrast on white: fg 18.7:1 · muted 7.5:1 · subtle 5.9:1 · accent 5.8:1
    on-accent (white) on accent: 5.8:1 */
 :root[data-theme="light"] {
   --color-ink: #ffffff;
@@ -81,7 +81,7 @@
   --color-line-strong: rgb(18 17 26 / 0.18);
 
   --color-accent: #5b4ee0;
-  --color-accent-soft: #4a3dcc;
+  --color-accent-soft: #5b4ee0;
 
   --color-fg: #12111a;
   --color-muted: #55535f;

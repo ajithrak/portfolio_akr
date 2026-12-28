@@ -27,7 +27,7 @@ export const SiteHeader: React.FC = () => {
     <header className="sticky top-0 z-50 border-b border-line bg-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent"
       >
         Skip to content
       </a>
@@ -68,7 +68,7 @@ export const SiteHeader: React.FC = () => {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="-mr-2 grid h-11 w-11 place-items-center rounded-md text-muted hover:text-fg md:hidden"
+            className="-mr-2 grid h-11 w-11 place-items-center text-muted hover:text-fg md:hidden"
           >
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
@@ -90,7 +90,7 @@ export const SiteHeader: React.FC = () => {
                 <Link
                   to={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md py-3 text-base font-medium text-muted hover:text-fg"
+                  className="block py-3 text-base font-medium text-muted hover:text-fg"
                 >
                   {link.label}
                 </Link>

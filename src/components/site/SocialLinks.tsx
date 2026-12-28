@@ -11,7 +11,7 @@ const SOCIALS = [
   { label: 'frontend.layer on Threads', href: SITE.threadsUrl, Icon: FaThreads },
 ];
 
-/** Icon buttons for every social profile. Used in the footer and the Contact section. */
+/** Icon buttons for every social profile. Used in the footer. */
 export const SocialLinks: React.FC<{ className?: string }> = ({ className = '' }) => (
   <ul aria-label="Social profiles" className={`flex flex-wrap gap-2 ${className}`}>
     {SOCIALS.map(({ label, href, Icon }) => (
@@ -21,7 +21,7 @@ export const SocialLinks: React.FC<{ className?: string }> = ({ className = '' }
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${label} (opens in a new tab)`}
-          className="grid h-11 w-11 place-items-center rounded-lg text-muted ring-1 ring-inset ring-line transition-colors hover:text-fg hover:ring-accent/60"
+          className="grid h-11 w-11 place-items-center rounded-md border border-accent bg-accent/10 text-accent-soft transition-colors hover:bg-accent hover:text-on-accent"
         >
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </a>

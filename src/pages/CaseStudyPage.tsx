@@ -107,7 +107,7 @@ const CaseStudyPage: React.FC = () => {
             <span aria-hidden="true" className="text-subtle">·</span>
             <span>{study.platforms}</span>
             {study.status && (
-              <span className="ml-1 rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent-soft">
+              <span className="ml-1 rounded-md border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent-soft">
                 {study.status}
               </span>
             )}
@@ -124,7 +124,7 @@ const CaseStudyPage: React.FC = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-fg ring-1 ring-inset ring-line-strong transition-colors hover:ring-accent/60"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-accent ring-1 ring-inset ring-accent transition-colors hover:bg-accent hover:text-on-accent"
                   >
                     {link.label} <span aria-hidden="true">↗</span>
                     <span className="sr-only">(opens in a new tab)</span>
@@ -169,7 +169,7 @@ const CaseStudyPage: React.FC = () => {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-md bg-fg/[0.04] px-2.5 py-1 text-sm text-fg ring-1 ring-inset ring-line"
+                      className="bg-fg/[0.04] px-2.5 py-1 text-sm text-fg ring-1 ring-inset ring-line"
                     >
                       {item}
                     </li>
@@ -248,7 +248,7 @@ const CaseStudyPage: React.FC = () => {
             {study.proof && (
               <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                 {study.proof.map((p) => (
-                  <div key={p.label} className="rounded-xl bg-ink-raised p-5 ring-1 ring-inset ring-line">
+                  <div key={p.label} className="bg-ink-raised p-5 ring-1 ring-inset ring-line">
                     <dt className="text-xl font-semibold text-fg">{p.label}</dt>
                     <dd className="mt-1 text-sm text-subtle">{p.source}</dd>
                   </div>

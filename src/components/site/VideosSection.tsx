@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
+import { ExternalButton } from './Button';
+import { buttonClass } from './buttonClass';
 import { SITE, VIDEOS, type Video } from '../../data/site';
 
 /**
  * A "facade" player: a thumbnail button that loads nothing from YouTube until it's clicked,
  * then swaps in the privacy-enhanced (youtube-nocookie) player with autoplay.
  */
-const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
-  const [playing, setPlaying] = useState(false);
+const LiteYouTube: React.FC<{ video: Video; playing: boolean; onPlay: () => void }> = ({ video, playing, onPlay }) => {
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl bg-ink-high ring-1 ring-line">
+    <div className="relative aspect-video overflow-hidden border-b border-line-strong bg-ink-high">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -20,7 +21,7 @@ const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
       ) : (
         <button
           type="button"
-          onClick={() => setPlaying(true)}
+          onClick={onPlay}
           className="group absolute inset-0 h-full w-full"
         >
           <img
@@ -33,7 +34,7 @@ const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
             className="h-full w-full object-cover transition-opacity group-hover:opacity-90"
           />
           <span className="absolute inset-0 grid place-items-center">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-accent text-on-accent transition-colors group-hover:bg-fg group-hover:text-ink">
+            <span className="grid h-14 w-14 place-items-center rounded-md bg-accent text-on-accent transition-colors group-hover:bg-on-accent group-hover:text-accent">
               <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -43,6 +44,24 @@ const LiteYouTube: React.FC<{ video: Video }> = ({ video }) => {
         </button>
       )}
     </div>
+  );
+};
+
+const VideoCard: React.FC<{ video: Video }> = ({ video }) => {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <li className="flex flex-col overflow-hidden rounded-lg border border-line-strong">
+      <LiteYouTube video={video} playing={playing} onPlay={() => setPlaying(true)} />
+      <h3 className="p-5 text-2xl font-semibold leading-snug tracking-[-0.03em] text-fg sm:p-6">{video.title}</h3>
+      <div className="mt-auto grid gap-3 px-5 pb-5 min-[420px]:grid-cols-2 sm:px-6 sm:pb-6">
+        <button type="button" onClick={() => setPlaying(true)} className={buttonClass('primary', 'md', 'justify-center px-3!')}>
+          Play video<span className="sr-only">: {video.title}</span>
+        </button>
+        <ExternalButton href={`https://www.youtube.com/watch?v=${video.id}`} variant="secondary" className="justify-center px-3!">
+          Watch on YouTube<span className="sr-only">: {video.title}</span>
+        </ExternalButton>
+      </div>
+    </li>
   );
 };
 
@@ -57,12 +76,9 @@ export const VideosSection: React.FC = () => (
       >
         Watch how I work
       </h2>
-      <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-12">
+      <ul className="mt-8 grid gap-x-8 gap-y-8 md:grid-cols-2">
         {VIDEOS.map((video) => (
-          <li key={video.id}>
-            <LiteYouTube video={video} />
-            <h3 className="mt-4 max-w-lg text-2xl font-semibold leading-snug tracking-[-0.03em] text-fg">{video.title}</h3>
-          </li>
+          <VideoCard key={video.id} video={video} />
         ))}
       </ul>
       <a

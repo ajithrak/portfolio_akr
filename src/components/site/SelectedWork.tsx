@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { CASE_STUDIES, type CaseStudy, type Shot } from '../../data/site';
+import { StudyActions } from './StudyActions';
 import { ShotCarousel } from './ShotCarousel';
 import { ThemedImage } from './ThemedImage';
 
@@ -47,12 +48,6 @@ const CardText: React.FC<{ card: Card }> = ({ card: { study: s, text } }) => (
       </Link>
     </h3>
     <p className="mt-2 max-w-md leading-relaxed text-muted">{text}</p>
-    <Link
-      to={`/work/${s.slug}`}
-      className="mt-1 inline-flex min-h-11 items-center font-semibold text-accent-soft underline-offset-4 hover:underline"
-    >
-      Read the case study<span className="sr-only">: {s.title}</span>
-    </Link>
   </div>
 );
 
@@ -72,10 +67,10 @@ export const SelectedWork: React.FC = () => (
         </Link>
       </div>
 
-      <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-8 lg:gap-x-10 lg:gap-y-14">
+      <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:mt-8">
         {CARDS.map((card) => (
           // min-w-0: without it the carousel's row would stretch the grid column.
-          <li key={card.study.slug} className="min-w-0">
+          <li key={card.study.slug} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-line-strong">
             {card.screens ? (
               <ShotCarousel
                 title={card.study.title}
@@ -87,17 +82,20 @@ export const SelectedWork: React.FC = () => (
               </ShotCarousel>
             ) : (
               <>
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-line-strong">
+                <div className="aspect-[16/10] overflow-hidden border-b border-line-strong">
                   <ThemedImage
                     picture={card.study.illustration!}
                     sizes="(min-width: 1024px) 480px, (min-width: 768px) 44vw, 90vw"
                   />
                 </div>
-                <div className="mt-5">
+                <div className="p-5 sm:p-6">
                   <CardText card={card} />
                 </div>
               </>
             )}
+            <div className="mt-auto px-5 pb-5 sm:px-6 sm:pb-6">
+              <StudyActions study={card.study} />
+            </div>
           </li>
         ))}
       </ul>
